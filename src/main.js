@@ -44,7 +44,7 @@ function render(){
 }
 const DEMO=DS;
 function saveUi(){try{localStorage.setItem('re-ui',JSON.stringify({view:S.view,base:S.base,area:S.areaKey,vkey:S.vkey,dataMode:S.dataMode,pitch:S.pitch,spaceTypes:S.spaceTypes}))}catch(e){}}
-function loadUi(){try{const u=JSON.parse(localStorage.getItem('re-ui')||'{}');if(u.view)S.view=u.view;if(u.base)S.base=u.base;if(u.area&&AREAS[u.area]&&!u.area.startsWith('view:'))S.areaKey=u.area;if(u.vkey)S.vkey=u.vkey;if(u.dataMode)S.dataMode=u.dataMode;if(u.pitch!=null)S.pitch=u.pitch;if(u.spaceTypes)S.spaceTypes={...S.spaceTypes,...u.spaceTypes};if(!['basic','street','sat','vw','vws'].includes(S.base))S.base='basic'}catch(e){}}
+function loadUi(){try{const u=JSON.parse(localStorage.getItem('re-ui')||'{}');if(u.view)S.view=u.view;if(u.base)S.base=u.base;if(u.area&&AREAS[u.area]&&!u.area.startsWith('view:'))S.areaKey=u.area;if(u.vkey)S.vkey=u.vkey;if(u.dataMode)S.dataMode=u.dataMode;S.pitch=55;if(u.spaceTypes)S.spaceTypes={...S.spaceTypes,...u.spaceTypes};if(!['basic','street','sat','vw','vws'].includes(S.base))S.base='basic'}catch(e){}}
 function pill(html,kind){const p=$('#loadpill');if(!p)return;if(!html){p.style.display='none';return}p.className='lp '+(kind||'');p.innerHTML=html;p.style.display='flex'}
 async function flow(key,force,noNav){
   const tok=++S._loadTok,t0=Date.now();
