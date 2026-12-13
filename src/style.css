@@ -546,3 +546,5 @@ select option:checked{background:var(--btn-bg);color:var(--btn-fg)}
 /* 메뉴 시작을 지도 컨트롤(왼쪽 패널 오른쪽 가장자리 + 24px, x=420) 세로선에 맞춤 */
 .brand{width:349px;flex:none}
 .hint{text-decoration:none!important;cursor:default}
+.bf-sh .tag,.sc-h .tag{align-self:center}
+.tag{display:inline-block!important;box-sizing:border-box;height:24px;padding:3px 9px 0!important;vertical-align:middle}.tag.lg{height:30px;padding:5px 12px 0!important}
