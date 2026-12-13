@@ -1,6 +1,6 @@
 /* ============ segment detail / compare / scenarios ============ */
 function shell(crumbs,title,sub,right,body){
-  return `<div class="pg"><div class="pg-h"><div>${crumbs.length<2?'':`<div class="crumb">${crumbs.map((c,i)=>c[1]?`<a data-go="${c[1]}">${c[0]}</a>`:`<span>${c[0]}</span>`).join('<span>›</span>')}</div>`}<h1>${title}</h1>${sub?`<p>${sub}</p>`:''}</div><div style="display:flex;gap:10px">${right||''}</div></div><div class="pg-b">${body}</div></div>`}
+  return `<div class="pg"><div class="pg-h"><div>${true?'':`<div class="crumb">${crumbs.map((c,i)=>c[1]?`<a data-go="${c[1]}">${c[0]}</a>`:`<span>${c[0]}</span>`).join('<span>›</span>')}</div>`}<h1>${title}</h1>${sub?`<p>${sub}</p>`:''}</div><div style="display:flex;gap:10px">${right||''}</div></div><div class="pg-b">${body}</div></div>`}
 function fixLines(r,c){const L=[];r.fails.forEach(f=>{
   if(f.k==='w')L.push(`유효 폭을 ${c.w.toFixed(1)}m 이상으로 (현재 ${r.v.w.toFixed(1)}m, ${Math.abs(f.diff).toFixed(1)}m 부족)`);
   if(f.k==='s')L.push(`경사를 ${c.s.toFixed(1)}% 이하로 (현재 ${r.v.s.toFixed(1)}%, ${f.diff.toFixed(1)}%p 초과)`);
