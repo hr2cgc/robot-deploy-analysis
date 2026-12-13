@@ -12,9 +12,9 @@ function baseDef(k){
   if(k==='vw')return {n:'VWorld',url:`https://api.vworld.kr/req/wmts/1.0.0/${S.vkey}/Base/{z}/{y}/{x}.png`,att:'© VWorld(국토교통부)',max:18};
   if(k==='vws')return {n:'VWorld 위성',url:`https://api.vworld.kr/req/wmts/1.0.0/${S.vkey}/Satellite/{z}/{y}/{x}.jpeg`,att:'© VWorld(국토교통부)',max:18};
   return BASES[k]||BASES.gray}
-function curBase(){let k=S.base;if(!['basic','sat'].includes(k))k='basic';if(k==='basic')return S._omFail?'gray':(S.theme==='dark'?'dark3d':'light3d');return k}
-const BASEOPT=()=>[['basic','기본 지도'],['sat','위성 지도']];
-const curBaseKey=()=>S.base==='sat'?'sat':'basic';
+function curBase(){let k=S.base;if(!['basic','street','sat'].includes(k))k='basic';if(k==='basic')return S._omFail?'gray':(S.theme==='dark'?'dark3d':'light3d');return k}
+const BASEOPT=()=>[['basic','기본 지도'],['street','일반 지도'],['sat','위성 지도']];
+const curBaseKey=()=>['street','sat'].includes(S.base)?S.base:'basic';
 const CV=()=>{const g=n=>getComputedStyle(document.body).getPropertyValue(n).trim();return {ok:g('--ok'),bad:g('--bad'),unk:g('--unk'),halo:g('--halo')||'#fff'}};
 function vecStyle(dark){
   const c=dark?{bg:'#05080d',water:'#08243a',park:'#0a2b22',land:'#0a1019',road:'#1c2c40',major:'#28425f',path:'#2d4a6b',bA:'#15202f',bB:'#26425f',bC:'#4676a6',op:.95}
