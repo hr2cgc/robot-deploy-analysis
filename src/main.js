@@ -4,7 +4,7 @@ function areaMgr(){const favs=Object.entries(AREAS).filter(([k])=>k.startsWith('
   <div class="f"><label>저장한 분석 지역</label><div style="display:grid;gap:8px">${favs.length?favs.map(([k,a])=>`<div class="fact" style="display:flex;align-items:center;gap:10px"><div style="flex:1;min-width:0"><b>${esc(a.n)}</b>${a.why?`<div class="sub">${esc(a.why)}</div>`:''}</div><button class="btn sm" data-act="openFav" data-arg="${k}">열기</button><button class="btn sm ghost" data-act="delFav" data-arg="${k}">삭제</button></div>`).join(''):'<div class="ph" style="padding:14px">저장한 지역이 없습니다</div>'}</div></div>
   ${DS.kind==='real'&&DS.src!=='seoul'?`<div class="f"><label>현재 분석 범위 저장 · ${esc(cur.n||'')}</label><div style="display:flex;gap:8px"><input class="field" id="favN" placeholder="예: 공영주차장 주변"><button class="btn solid" data-act="saveFavGo">저장</button></div></div>`:''}
   <div class="btns"><button class="btn" data-act="closeModal">닫기</button></div>`)}
-const NAV=[['sites','실증 후보지','#/sites'],['survey','현장 확인','#/survey'],['scenarios','개선 시나리오','#/scenarios'],['reports','리포트','#/reports'],['|'],['analysis','구간 분석','#/analysis',1],['data','데이터·기준','#/data',1],['setup','도입 설정','#/setup',1]];
+const NAV=[['brief','보고 요약','#/brief'],['sites','실증 후보지','#/sites'],['survey','현장 확인','#/survey'],['scenarios','개선 시나리오','#/scenarios'],['reports','리포트','#/reports'],['|'],['analysis','구간 분석','#/analysis',1],['data','데이터·기준','#/data',1],['setup','도입 설정','#/setup',1]];
 function route(){const h=(location.hash.slice(1)||'/sites').split('?');const p=h[0].split('/').filter(Boolean);const q=new URLSearchParams(h[1]||'');return {p,q}}
 function render(){
   miniReset();

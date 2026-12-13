@@ -391,3 +391,10 @@ body.brief #top,body.brief #loadpill,body.brief #pop,body.brief #toast{display:n
 body.brief #attr{bottom:72px;right:540px}
 
 .bf-link{margin-left:14px;color:var(--dim);cursor:pointer;text-decoration:none}.bf-link:hover{color:var(--text)}
+
+.bf-hr{display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex:none;padding-left:24px}
+.bf-nav{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--chip);border:1px solid var(--line2)}
+.bf-nav a{font-size:15px;padding:7px 14px;border-radius:9px;color:var(--muted);cursor:pointer;white-space:nowrap;text-decoration:none}
+.bf-nav a:hover{color:var(--text);background:var(--line2)}.bf-nav a.on{color:var(--text);background:var(--panel-solid);font-weight:600;cursor:default}
+.bf-hr .bf-badge{flex-direction:row;gap:10px;align-items:baseline;padding-left:0}
+#page.mapmode .bf-head,#page.mapmode .bf-col,#page.mapmode .bf-foot{pointer-events:auto}
