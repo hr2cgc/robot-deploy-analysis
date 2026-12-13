@@ -91,7 +91,7 @@ function modal(html,after){const m=$('#modal');m.innerHTML=`<div class="dlg">${h
 function closeModal(){$('#modal').classList.remove('on');$('#modal').innerHTML=''}
 function applyTheme(){if(typeof applyBase==='function')setTimeout(()=>{try{applyBase(curBase()==='gray')}catch(e){}},0);document.body.dataset.theme=S.theme;document.documentElement.dataset.theme=S.theme;document.documentElement.dataset.size=S.size;
   try{localStorage.setItem('re-theme',S.theme);localStorage.setItem('re-size',S.size)}catch(e){}}
-function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);const f=$('#fit');f.style.transform=`scale(${s})`;f.style.left=((innerWidth-1920*s)/2)+'px';f.style.top=((innerHeight-1080*s)/2)+'px'}
+function fit(){/* 화면을 꽉 채움: 기준 폭 1920(최소 높이 900) 비율로 축소·확대하고 남는 높이/폭은 레이아웃이 늘어나 채운다 */const s=Math.min(innerWidth/1920,innerHeight/900);const f=$('#fit');f.style.width=(innerWidth/s)+'px';f.style.height=(innerHeight/s)+'px';f.style.transform=`scale(${s})`;f.style.left='0px';f.style.top='0px';if(typeof LM!=='undefined'&&LM)LM.resize()}
 const fmtV=(v,u,dec=1)=>v==null?'<span style="color:var(--unk)">미확인</span>':`${(+v).toFixed(dec)}<small style="font-size:.7em;color:var(--muted);margin-left:2px">${u}</small>`;
 const today='2026.12.13';
 let BASE=null;
