@@ -1,0 +1,40 @@
+name: 서울 보행 데이터 갱신
+
+# 서울 25개 구 보행 선형을 다시 받아 data/ 에 커밋한다(커밋되면 '앱 배포'가 자동 실행).
+# 수동 실행: Actions → 서울 보행 데이터 갱신 → Run workflow (특정 구만: only=강남구,종로구)
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: '특정 구만 다시 받기 (쉼표 구분, 비우면 25개 구 전체)'
+        required: false
+        default: ''
+  schedule:
+    - cron: '17 18 * * 0'   # 매주 월요일 03:17 KST
+
+permissions:
+  contents: write
+
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 데이터 생성
+        run: |
+          if [ -n "${{ github.event.inputs.only }}" ]; then
+            node tools/build-seoul-data.mjs data --only=${{ github.event.inputs.only }}
+          else
+            node tools/build-seoul-data.mjs data
+          fi
+      - name: 커밋
+        run: |
+          git config user.name "data-bot"
+          git config user.email "data-bot@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && echo "변경 없음" || git commit -m "데이터 갱신 $(date +%Y-%m-%d)"
+          git push
