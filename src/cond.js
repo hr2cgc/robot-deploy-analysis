@@ -10,9 +10,9 @@ const critVal=k=>k==='minLen'?S.minLen/1000:S[k];
 function numRow(k){const [lab,u,a,b,st]=CRIT_UI[k];
   return `<div class="nrow"><label for="ci-${k}">${lab}</label><div class="stp"><button data-act="nudge" data-arg="${k}:-1" aria-label="${lab} 낮추기">−</button><input id="ci-${k}" type="number" data-crit="${k}" min="${a}" max="${b}" step="${st}" value="${critVal(k).toFixed(1)}"><span class="u">${u}</span><button data-act="nudge" data-arg="${k}:1" aria-label="${lab} 높이기">+</button></div></div>`}
 function areaOptions(){const sc=S.scope;
-  if(DS.key==='seoul:all')return `<option value="scope:all" ${!sc?'selected':''}>서울특별시 전체</option>${sc&&sc.bbox?`<option value="" selected>${esc(sc.n||'지도 범위')} (직접 지정)</option>`:''}<optgroup label="자치구">${GU.map(([n])=>`<option value="gu:${n}" ${sc&&sc.gu===n?'selected':''}>${n}</option>`).join('')}</optgroup>`;
+  if(DS.key==='seoul:all')return `<option value="scope:all" ${!sc?'selected':''}>서울특별시 전체</option>${sc&&sc.bbox?`<option value="" selected>${esc(sc.n||'지도 범위')} (직접 지정)</option>`:''}${GU.map(([n])=>`<option value="gu:${n}" ${sc&&sc.gu===n?'selected':''}>${n}</option>`).join('')}`;
   const ak=S.areaKey,real=DS.kind==='real';
-  return `${!real?'<option value="" selected>분석 지역 선택</option>':''}${ak.startsWith('view:')?'<option value="" selected>지도 범위 (직접 지정)</option>':''}<optgroup label="자치구">${GU.map(([n])=>`<option value="gu:${n}" ${real&&ak==='gu:'+n?'selected':''}>${n}</option>`).join('')}</optgroup>`}
+  return `${!real?'<option value="" selected>분석 지역 선택</option>':''}${ak.startsWith('view:')?'<option value="" selected>지도 범위 (직접 지정)</option>':''}${GU.map(([n])=>`<option value="gu:${n}" ${real&&ak==='gu:'+n?'selected':''}>${n}</option>`).join('')}`}
 function condPanel(){
   return `<aside class="panel" id="left">
    <div class="cp-h">분석 조건</div>

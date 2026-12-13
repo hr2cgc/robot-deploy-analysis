@@ -490,3 +490,14 @@ body.brief #attr{bottom:24px;right:520px}
 .paper th{white-space:nowrap}
 body{word-break:keep-all;overflow-wrap:break-word}
 .t td.mono,.t td.mono b{white-space:nowrap}
+.mapblk{flex:1;min-width:0;min-height:0;padding:10px 12px;display:flex;flex-direction:column}
+.mapblk .mcv{flex:1;min-height:0;width:100%;display:block;border-radius:10px}
+.pg{bottom:24px}
+/* 드롭다운 목록도 테마 색으로 */
+[data-theme=dark] select,[data-theme=dark] .field{color-scheme:dark}
+[data-theme=light] select,[data-theme=contrast] select{color-scheme:light}
+select option,select optgroup{background:var(--panel-solid);color:var(--text)}
+select option:checked{background:var(--btn-bg);color:var(--btn-fg)}
+/* 분석 요약: 낮은 화면에서 잘리지 않게 */
+.bf-col{overflow-y:auto;scrollbar-width:thin}
+@media (max-height:980px){.bf-col{gap:14px;padding:18px 24px}.bf-col section{padding-bottom:12px}.bf-site{padding:8px 0}.bf-big{font-size:38px}.bf-steps{line-height:1.6}}

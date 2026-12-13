@@ -34,7 +34,7 @@ function pgSiteDetail(rid){
      <div class="blk" style="padding:8px 8px 14px"><div class="h2" style="padding:14px 16px 4px">현장 확인 목록 <span class="sub">충족 시 연결망 증가가 큰 순</span></div>${si.survey.length?`<table class="t"><thead><tr><th>구간</th><th>비어 있는 값</th><th>연장</th><th>충족 확인 시 예상 증가</th><th></th></tr></thead><tbody>${surveyRows}</tbody></table>`:'<div class="ph" style="margin:10px 14px;padding:22px">확인이 필요한 구간이 없습니다</div>'}</div>
      <div class="blk" style="padding:8px 8px 14px"><div class="h2" style="padding:14px 16px 4px">고치면 넓어지는 구간 <span class="sub">후보지 가장자리</span></div>${edges.length?`<table class="t"><thead><tr><th>구간</th><th>제약 사유</th><th>개선 시 연결망 증가</th></tr></thead><tbody>${edgeRows}</tbody></table>`:'<div class="ph" style="margin:10px 14px;padding:22px">가장자리에 제약 구간이 없습니다</div>'}</div></div>
    </div>
-   <div style="width:812px;display:flex;flex-direction:column;gap:16px;min-height:0"><div class="blk" style="padding:14px 15px"><div style="display:flex;justify-content:space-between;padding:4px 8px 8px"><b>후보지 범위</b><span class="sub">밝은 띠 = 후보지 · 흐린 선 = 그 외 구간</span></div>${mp}</div>
+   <div class="scroll" style="width:812px;display:flex;flex-direction:column;gap:16px;min-height:0;padding-right:4px"><div class="blk" style="padding:14px 15px"><div style="display:flex;justify-content:space-between;padding:4px 8px 8px"><b>후보지 범위</b><span class="sub">밝은 띠 = 후보지 · 흐린 선 = 그 외 구간</span></div>${mp}</div>
     <div class="blk" style="padding:20px 24px;flex:1"><div class="h2">미확인 값은 이렇게 다룹니다</div><ol style="margin:12px 0 0 20px;line-height:1.9;font-size:14px"><li>값이 없는 항목은 <b>통과로 보지 않습니다</b>. 현재 조건 충족 연장에서 뺍니다.</li><li>미확인 구간이 충족으로 확인될 경우의 <b>추가 조건 충족 시 예상 연장</b>을 함께 보여 범위로 판단합니다.</li><li>판정이 바뀔 수 있는 구간을 <b>우선 조사</b>로 추천합니다(최적 순서를 보장하지는 않습니다).</li><li>현장 값이나 조사 CSV를 넣으면 <b>즉시 다시 판정</b>합니다.</li><li>임시 적치물처럼 시기마다 바뀌는 값은 <b>실증 직전 재점검</b> 대상으로 남깁니다.</li></ol></div></div>`);
 }
 function pgSurvey(){
@@ -53,7 +53,7 @@ function pgSurvey(){
     <div><div class="sub">현재 조건 충족 후보지</div><div class="bigfig" style="font-size:30px">${go}<span style="font-size:16px;color:var(--muted)">곳</span></div></div>
     <div><div class="sub">모두 충족으로 확인되면</div><div class="bigfig" style="font-size:30px">${after}<span style="font-size:16px;color:var(--muted)">곳까지</span></div></div></div>
     ${c?csvReport(c):''}<div class="blk scroll" style="flex:1;padding:6px 8px 14px">${tb}</div></div>
-   <div class="blk" style="width:520px;padding:22px 26px"><div class="h2">확인할 수 없는 값의 처리 원칙</div>
+   <div class="blk scroll" style="width:520px;padding:22px 26px;flex:none"><div class="h2">확인할 수 없는 값의 처리 원칙</div>
     <ol style="margin:14px 0 0 20px;line-height:1.85;font-size:14px"><li><b>통과로 보지 않음</b> — 비어 있는 값은 미확인이며 현재 조건 충족 연장에 넣지 않습니다.</li><li><b>범위로 보여줌</b> — 현재 조건 충족 연장과 추가 조건 충족 시 예상 연장을 함께 표시합니다.</li><li><b>최소 조사</b> — 후보지 판정이 바뀔 수 있는 구간부터 조사합니다.</li><li><b>즉시 반영</b> — 현장 값·조사 CSV를 넣으면 바로 다시 판정합니다.</li><li><b>변동 값 재점검</b> — 동절기 적치물처럼 시기마다 바뀌는 값은 실증 직전에 다시 확인합니다.</li></ol>
     <div class="hr"></div><div class="h2">값을 얻는 방법</div>
     <ul style="margin:12px 0 0 20px;line-height:1.8;font-size:14px;color:var(--muted)"><li>서울시 교통약자 이동편의시설 전수조사 결과 요청 (보도 평탄성·지장물)</li><li>담당자 현장 실측 — 이 목록을 CSV로 받아 채운 뒤 ‘조사 결과 올리기’</li><li>거리뷰·차량 영상 판독 (Project Sidewalk 방식)</li></ul></div>`);

@@ -99,9 +99,9 @@ function positionCallout(){if(route().p[0]!=='analysis')return;const sel=BYID[S.
 /* minimaps */
 const MINIS=[];let MINIQ=[];
 function miniReset(){MINIS.forEach(m=>{try{m.remove()}catch(e){}});MINIS.length=0;MINIQ=[]}
-function miniHTML(W,H,items,opt){const id='mini'+MINIQ.length;MINIQ.push({id,items,opt,W,H});return opt.canvas?`<canvas id="${id}" class="minimap" width="${W*2}" height="${H*2}" style="width:${W}px;height:${H}px"></canvas>`:`<div id="${id}" class="minimap" style="width:${W}px;height:${H}px"></div>`}
+function miniHTML(W,H,items,opt){const id='mini'+MINIQ.length;MINIQ.push({id,items,opt,W,H});return opt.canvas?`<canvas id="${id}" class="minimap mcv"></canvas>`:`<div id="${id}" class="minimap" style="width:${W}px;height:${H}px"></div>`}
 /* 서울 전체 비교용 평면 지도: WebGL 지도를 여러 개 띄우지 않고 캔버스에 선만 그린다(빠르고 동일 축척) */
-function miniCanvas(q,el){const c=CV(),ctx=el.getContext('2d'),W=el.width,H=el.height,pad=24;let a=[90,180,-90,-180];
+function miniCanvas(q,el){el.width=Math.max(200,el.clientWidth*2);el.height=Math.max(150,el.clientHeight*2);const c=CV(),ctx=el.getContext('2d'),W=el.width,H=el.height,pad=24;let a=[90,180,-90,-180];
   q.items.forEach(it=>it.seg.geo.forEach(p=>{if(p[0]<a[0])a[0]=p[0];if(p[1]<a[1])a[1]=p[1];if(p[0]>a[2])a[2]=p[0];if(p[1]>a[3])a[3]=p[1]}));
   const kx=Math.cos((a[0]+a[2])/2*Math.PI/180),sw=(a[3]-a[1])*kx,sh=a[2]-a[0],k=Math.min((W-2*pad)/sw,(H-2*pad)/sh),ox=(W-sw*k)/2,oy=(H-sh*k)/2;
   const X=p=>ox+(p[1]-a[1])*kx*k,Y=p=>H-oy-(p[0]-a[0])*k;
