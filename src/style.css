@@ -549,3 +549,7 @@ select option:checked{background:var(--btn-bg);color:var(--btn-fg)}
 .bf-sh .tag,.sc-h .tag{align-self:center}
 .tag{display:inline-block!important;box-sizing:border-box;height:24px;padding:3px 9px 0!important;vertical-align:middle}.tag.lg{height:30px;padding:5px 12px 0!important}
 .topr{display:flex;gap:8px;flex:none}
+.bf-head h1 em.u{color:var(--unk)}
+.bf-right section:first-child h3{margin-bottom:10px}
+.bf-site{padding:12px 0 14px}
+.bf-sn{margin-top:10px}

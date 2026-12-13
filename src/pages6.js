@@ -16,7 +16,7 @@ function updBrief(){
   const mods=['width','step'],aft=siteList(c,mods),aftC=aft.cur,sumGo=x=>x.filter(s=>s.status==='go').reduce((a,s)=>a+s.conf,0),nGo=x=>x.filter(s=>s.status==='go').length;
   const tm=trustMix(cur.okIds,cur.res),tt=tm.real+tm.est+tm.demo||1,demoPct=Math.round(tm.demo/tt*100);
   const scope=scopeName();
-  $('#bfTitle').innerHTML=`${esc(scope)}에서 운행조건을 충족하는 후보지 <em>${fmtN(go.length)}곳</em>, 추가 확인 필요 ${fmtN(cd.length)}곳`;
+  $('#bfTitle').innerHTML=`${esc(scope)}에서 운행조건을 충족하는 <em>후보지 ${fmtN(go.length)}곳</em>, <em class="u">추가 확인 필요 ${fmtN(cd.length)}곳</em>`;
   $('#bfSub').innerHTML=`운행조건 ${condText(c)} · 충족 구간이 ${(S.minLen/1000).toFixed(1)}km 이상 이어진 곳을 후보지로 봄`;
   const ml=modeLabel();
   const bar=(k,l)=>`<div class="bf-bar"><span>${l}</span><i><u style="width:${Math.round(cur.rs[k]/Math.max(1,...Object.values(cur.rs))*100)}%"></u></i><b>${fmtN(cur.rs[k])}</b></div>`;
