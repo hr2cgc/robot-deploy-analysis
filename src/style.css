@@ -515,3 +515,20 @@ select option:checked{background:var(--btn-bg);color:var(--btn-fg)}
 .gd h4{font-size:16px;margin-bottom:6px}.gd p,.gd li{font-size:14px;line-height:1.65;color:var(--muted)}.gd b{color:var(--text)}
 .gd ul{margin-left:18px;display:grid;gap:4px}.gd .tag{vertical-align:middle;margin-right:4px}
 .dlg:has(.gd){width:720px}
+
+/* Pretendard 글자가 상자 위쪽으로 붙어 보이던 것 보정 */
+.tag{padding:3px 9px 0}
+.tag.lg{padding:3px 12px 0}
+/* 범례 아이콘과 글자 간격 */
+.a3 span .gl,.bf-leg .gl,.legend3 .gl,#maplegend .gl{margin-right:6px;vertical-align:middle}
+.bf-leg{gap:22px}
+.a3 span{display:inline-flex;align-items:center}
+.gd section{padding:16px 0}
+.gd h4{margin-bottom:8px}
+.gd p{color:var(--muted)}
+.gdl{display:grid;grid-template-columns:150px 1fr;gap:8px 16px;font-size:14px;line-height:1.5;align-items:center}
+.gdl dt{color:var(--text);font-weight:600;white-space:nowrap}.gdl dd{color:var(--muted)}
+.dlg:has(.gd){width:640px}
+.gd{max-height:calc(100vh - 220px)}
+.gd section{padding:12px 0}
+.dlg:has(.gd) h3{margin-bottom:4px}

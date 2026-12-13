@@ -20,7 +20,7 @@ function updBrief(){
   $('#bfTitle').innerHTML=`${esc(scope)}에서 운행조건을 충족하는 후보지 <em>${fmtN(go.length)}곳</em>, 추가 확인 필요 ${fmtN(cd.length)}곳`;
   $('#bfSub').innerHTML=`운행조건 ${condText(c)} · 충족 구간이 ${(S.minLen/1000).toFixed(1)}km 이상 이어진 곳을 후보지로 봄 (기본값은 데모용 예시)`;
   const ml=modeLabel();
-  $('#bfBadge').innerHTML=`<span class="bf-mode w">데모 데이터 활용</span><span>${DS.kind==='real'?'폭·단차·장애물은 샘플 데이터 · 실제 조사 결과 아님':ml[1]}</span>`;
+  $('#bfBadge').innerHTML='';
   const bar=(k,l)=>`<div class="bf-bar"><span>${l}</span><i><u style="width:${Math.round(cur.rs[k]/Math.max(1,...Object.values(cur.rs))*100)}%"></u></i><b>${fmtN(cur.rs[k])}</b></div>`;
   $('#bfLeft').innerHTML=`
    <section><h3>분석 규모</h3><div class="bf-big">${fmtN(n)}<small>개 구간</small></div><div class="bf-note">보행 공간 총 ${fmtN(+(tot/1000).toFixed(1))}km · ${esc(scope)}</div></section>

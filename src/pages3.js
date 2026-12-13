@@ -85,5 +85,4 @@ function pgReport(id){
 /* ---- settings popover ---- */
 function popHTML(){return `<h4>설정<button class="btn sm ghost" data-act="closePop">닫기</button></h4>
  <div class="g"><div>화면 모드</div><div class="seg">${[['dark','다크'],['light','라이트'],['contrast','고대비']].map(([k,n])=>`<button class="${S.theme===k?'on':''}" data-act="theme" data-arg="${k}">${n}</button>`).join('')}</div></div>
- <div class="g"><div>글자 크기</div><div class="seg">${[['base','기본'],['large','크게']].map(([k,n])=>`<button class="${S.size===k?'on':''}" data-act="size" data-arg="${k}">${n}</button>`).join('')}</div></div>
  <div class="g"><div>공유</div><button class="btn" style="width:100%" data-act="reportFile">보고용 HTML 파일 만들기</button><div class="note" style="margin-top:8px">서울 전체 데이터를 넣은 HTML 한 파일을 저장합니다. 받는 사람이 열면 바로 분석 요약이 뜹니다(배경 지도만 인터넷 필요). 기본 운행조건으로 열리며, 이 브라우저에서 입력한 조사값은 들어가지 않습니다.</div></div>`}
