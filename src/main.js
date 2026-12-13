@@ -24,7 +24,7 @@ function render(){
     default:h=notFound('화면');
   }
   $pg.innerHTML=h;$pg.classList.toggle('mapmode',map);
-  if(pg==='brief'){S._briefFit=null;updBrief()}
+  if(pg==='brief'){S._briefFit=null;S._bfFocus=false;updBrief()}
   else if(pg==='sites'){S._flySite=null;updSites()}
   else if(map){updAnalysis();const sl=$('#sortSel');sl.onchange=()=>{S.sort=sl.value;updAnalysis()};
     const el=$(`.item[data-id="${S.sel}"]`);el&&el.scrollIntoView({block:'nearest'})}
@@ -106,6 +106,7 @@ const ACT={
   openBrief:()=>{$('#pop').classList.remove('on');location.hash='#/brief'},
   closePop:()=>$('#pop').classList.remove('on'),
   guide:()=>guideModal(),
+  bfSite:rid=>bfFocus(rid),bfAll:()=>bfAll(),
   nudge:a=>{const [k,d]=a.split(':'),st=CRIT_UI[k][4];setCrit(k,critVal(k)+(+d)*st)},
   resetCrit:()=>{S.w=DEFC.w;S.s=DEFC.s;S.d=DEFC.d;S.minLen=DEFC.minLen;updCond();recalc()},
   csvPick:()=>{const i=$('#csvIn');i&&i.click()}

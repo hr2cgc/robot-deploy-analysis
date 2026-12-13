@@ -83,7 +83,7 @@ function isoSiteTags(P,K){const m=siteMapInfo();if(!m)return '';let t='';
 /* 후보지 표시 위치: 후보지 구간들의 무게중심(연장 가중)에 가장 가까운 구간 중점 — 실제 선 위에 놓이도록 */
 function siteCenter(si){let y=0,x=0,t=0;si.ids.forEach(i=>{const s=BYID[i],m=midOf(s);y+=m[0]*s.len;x+=m[1]*s.len;t+=s.len});y/=t;x/=t;let best=null,bd=1e9;si.ids.forEach(i=>{const m=midOf(BYID[i]),d=(m[0]-y)**2+(m[1]-x)**2;if(d<bd){bd=d;best=m}});return best}
 function siteMarkers(map,list){const m=siteMapInfo();if(!m)return;
-  const isB=route().p[0]==='brief';SL.sites.slice(0,isB?12:40).forEach((si,ix)=>{const best=siteCenter(si);const sel=!isB&&si.rid===S.site;
+  const isB=route().p[0]==='brief';SL.sites.slice(0,isB?12:40).forEach((si,ix)=>{const best=siteCenter(si);const sel=(!isB||S._bfFocus)&&si.rid===S.site;
     const e=document.createElement('div');e.className='stag-anchor';const full=isB?false:(sel||SL.sites.length<=5);e.innerHTML=`<div class="stag mk ${SCOL[si.status]}${sel?' sel':''}${full?'':' mini'}" title="후보지 ${si.key} · ${SST[si.status]}"><b>${si.key}</b>${full?`<span>${SST[si.status]}</span><em title="현재 조건 충족 – 추가 충족 시 예상">${km2(si.conf)}${si.maxLen>si.conf?'–'+km2(si.maxLen):''}km</em>`:''}</div>`;
     e.onclick=ev=>{ev.stopPropagation();pickSite(si.rid)};list.push(new maplibregl.Marker({element:e,anchor:'bottom',offset:[0,-4]}).setLngLat([best[1],best[0]]).addTo(map))})}
-function pickSite(rid){S.site=rid;if(route().p[0]==='sites'){updSites();const el=$(`.scard.sel`);el&&el.scrollIntoView({block:'nearest'})}}
+function pickSite(rid){if(route().p[0]==='brief'){bfFocus(rid);return}S.site=rid;if(route().p[0]==='sites'){updSites();const el=$(`.scard.sel`);el&&el.scrollIntoView({block:'nearest'})}}

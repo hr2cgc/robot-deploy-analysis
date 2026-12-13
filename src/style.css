@@ -553,3 +553,11 @@ select option:checked{background:var(--btn-bg);color:var(--btn-fg)}
 .bf-right section:first-child h3{margin-bottom:10px}
 .bf-site{padding:12px 0 14px}
 .bf-sn{margin-top:10px}
+/* 분석 요약: 지도 유형 선택·후보지 포커스 */
+.bf-map{position:absolute;left:544px;top:156px;z-index:12;display:flex;gap:8px;align-items:center;pointer-events:auto}
+.bf-all{height:38px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(12px);color:var(--text);font:inherit;font-size:14px;font-weight:600;cursor:pointer;box-shadow:var(--shadow)}
+.bf-all:hover,.bf-site:hover{border-color:var(--line)}
+.bf-site{cursor:pointer;margin:0 -12px;padding:12px 12px 14px;border-radius:12px;border:1px solid transparent;border-bottom:1px dashed var(--line2)}
+.bf-site:hover{background:var(--line2)}
+.bf-site.sel{border:1px solid var(--text);background:var(--hover)}
+#page.mapmode .bf-map{pointer-events:auto}
