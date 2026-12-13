@@ -541,3 +541,4 @@ select option:checked{background:var(--btn-bg);color:var(--btn-fg)}
 .bf-dl{display:grid;grid-template-columns:120px 1fr;gap:6px 12px;margin-top:10px;font-size:14px}
 .bf-dl dt{color:var(--muted)}.bf-dl dd{color:var(--text)}
 .bf-big small{margin-left:8px}
+.rs-big b.ok{color:var(--ok)}
