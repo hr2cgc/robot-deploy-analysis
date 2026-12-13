@@ -62,7 +62,7 @@ function updSites(){if(!$('#sSum'))return;
   if(!siteByRid(S.site))S.site=sl.sites[0]?sl.sites[0].rid:null;
   const go=sl.sites.filter(s=>s.status==='go'),cond=sl.sites.filter(s=>s.status==='cond');
   const tot=sl.sites.reduce((a,s)=>a+s.need.length,0),L=(S.minLen/1000).toFixed(1);
-  $('#sSum').innerHTML=`<div class="rs-big"><div><b class="num ok">${fmtN(go.length)}</b><span class="hint" title="${HELP.go}">조건 충족 후보지</span></div><div><b class="num unk">${fmtN(cond.length)}</b><span class="hint" title="${HELP.cond}">추가 확인 필요</span></div></div>
+  $('#sSum').innerHTML=`<div class="rs-big"><div><b class="num ok">${fmtN(go.length)}</b><span class="hint ok" title="${HELP.go}">조건 충족 후보지</span></div><div><b class="num unk">${fmtN(cond.length)}</b><span class="hint unk" title="${HELP.cond}">추가 확인 필요</span></div></div>
    <p class="rs-note">${sl.sites.length?`충족 구간이 ${L}km 이상 이어진 곳이 조건 충족 후보지입니다.${cond.length?` 추가 확인 필요 후보지는 미확인 <b>${fmtN(tot)}구간</b>이 충족으로 확인되면 조건을 충족할 수 있습니다.`:''}`:`이 조건으로 ${L}km 이상 이어지는 곳이 없습니다. 최소 연결망 규모를 줄여 보세요.`}</p>
    <div class="rs-leg"><span><i class="rbk c"></i>현재 충족 연장</span><span><i class="rbk m"></i>추가 충족 시</span><span><i class="rbk u"></i>최소 규모</span></div>`;
   const scale=Math.max(S.minLen*1.15,...sl.sites.map(s=>s.maxLen),1);

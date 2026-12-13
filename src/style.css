@@ -542,3 +542,4 @@ select option:checked{background:var(--btn-bg);color:var(--btn-fg)}
 .bf-dl dt{color:var(--muted)}.bf-dl dd{color:var(--text)}
 .bf-big small{margin-left:8px}
 .rs-big b.ok{color:var(--ok)}
+.rs-big span.ok{color:var(--ok);text-decoration-color:var(--ok)}.rs-big span.unk{color:var(--unk);text-decoration-color:var(--unk)}
