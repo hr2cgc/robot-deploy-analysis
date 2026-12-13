@@ -1,0 +1,59 @@
+name: 서울 보행 데이터 빠른 생성
+
+# 25개 구를 동시에 받아 합친 뒤 data/ 에 커밋한다(커밋되면 '앱 배포'가 자동 실행).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  gu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 25
+      matrix:
+        gu: [종로구,중구,용산구,성동구,광진구,동대문구,중랑구,성북구,강북구,도봉구,노원구,은평구,서대문구,마포구,양천구,강서구,구로구,금천구,영등포구,동작구,관악구,서초구,강남구,송파구,강동구]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 구 데이터 생성
+        run: node tools/build-seoul-data.mjs out --only=${{ matrix.gu }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gu-${{ strategy.job-index }}
+          path: out/
+  merge:
+    needs: gu
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+      - name: 합치기
+        run: |
+          mkdir -p data
+          node -e '
+          const fs=require("fs"),p=require("path");
+          const GU="종로구,중구,용산구,성동구,광진구,동대문구,중랑구,성북구,강북구,도봉구,노원구,은평구,서대문구,마포구,양천구,강서구,구로구,금천구,영등포구,동작구,관악구,서초구,강남구,송파구,강동구".split(",");
+          let idx=null; const all=[];
+          for(const d of fs.readdirSync("parts")){const dir=p.join("parts",d);
+            const ix=JSON.parse(fs.readFileSync(p.join(dir,"index.json"),"utf8")); idx=idx||ix;
+            for(const g of ix.gu){fs.copyFileSync(p.join(dir,g.file),p.join("data",g.file)); all.push(g); console.log(g.name,g.n);} }
+          all.sort((a,b)=>GU.indexOf(a.name)-GU.indexOf(b.name)); idx.gu=all;
+          fs.writeFileSync("data/index.json",JSON.stringify(idx));
+          console.log("합계",all.length,"개 구",all.reduce((a,g)=>a+g.n,0),"개 구간");
+          if(all.length<25) console.log("::warning::빠진 구:",GU.filter(g=>!all.find(x=>x.name===g)).join(","));'
+      - name: 커밋
+        run: |
+          git config user.name "data-bot"
+          git config user.email "data-bot@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && echo "변경 없음" || git commit -m "데이터 갱신(병렬) $(date +%Y-%m-%d)"
+          git pull --rebase && git push
