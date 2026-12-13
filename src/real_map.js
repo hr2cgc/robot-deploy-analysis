@@ -12,8 +12,9 @@ function baseDef(k){
   if(k==='vw')return {n:'VWorld',url:`https://api.vworld.kr/req/wmts/1.0.0/${S.vkey}/Base/{z}/{y}/{x}.png`,att:'© VWorld(국토교통부)',max:18};
   if(k==='vws')return {n:'VWorld 위성',url:`https://api.vworld.kr/req/wmts/1.0.0/${S.vkey}/Satellite/{z}/{y}/{x}.jpeg`,att:'© VWorld(국토교통부)',max:18};
   return BASES[k]||BASES.gray}
-function curBase(){let k=S.base;if(!['basic','street','sat','vw','vws'].includes(k))k='basic';if((k==='vw'||k==='vws')&&!S.vkey)k='basic';if(k==='basic')return S._omFail?'gray':(S.theme==='dark'?'dark3d':'light3d');return k}
-const BASEOPT=()=>[['basic','기본 지도'],['street','일반 지도'],['sat','위성 지도']].concat(S.vkey?[['vw','VWorld 일반'],['vws','VWorld 위성']]:[]);
+function curBase(){let k=S.base;if(!['basic','sat'].includes(k))k='basic';if(k==='basic')return S._omFail?'gray':(S.theme==='dark'?'dark3d':'light3d');return k}
+const BASEOPT=()=>[['basic','기본 지도'],['sat','위성 지도']];
+const curBaseKey=()=>S.base==='sat'?'sat':'basic';
 const CV=()=>{const g=n=>getComputedStyle(document.body).getPropertyValue(n).trim();return {ok:g('--ok'),bad:g('--bad'),unk:g('--unk'),halo:g('--halo')||'#fff'}};
 function vecStyle(dark){
   const c=dark?{bg:'#05080d',water:'#08243a',park:'#0a2b22',land:'#0a1019',road:'#1c2c40',major:'#28425f',path:'#2d4a6b',bA:'#15202f',bB:'#26425f',bC:'#4676a6',op:.95}
@@ -36,14 +37,14 @@ const segFC=items=>({type:'FeatureCollection',features:items.map(it=>({type:'Fea
 const FLOWSEQ=[[0,4,3],[.5,4,2.5],[1,4,2],[1.5,4,1.5],[2,4,1],[2.5,4,.5],[3,4,0],[0,.5,3,3.5],[0,1,3,3],[0,1.5,3,2.5],[0,2,3,2],[0,2.5,3,1.5],[0,3,3,1],[0,3.5,3,.5]];
 function addSegLayers(map,fc){
   const c=CV(),col=['match',['get','st'],'bad',c.bad,'ok',c.ok,c.unk],cap={'line-cap':'round','line-join':'round'};
-  const zw=(a,b)=>['interpolate',['linear'],['zoom'],14,a,19,b];
+  const zw=(a,b)=>['interpolate',['linear'],['zoom'],10,Math.max(.6,a*.3),14,a,19,b];
   map.addSource('range',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
   map.addLayer({id:'range-line',type:'line',source:'range',paint:{'line-color':c.halo,'line-width':1.5,'line-dasharray':[3,3],'line-opacity':.7}});
   map.addSource('excl',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
   map.addLayer({id:'excl-line',type:'line',source:'excl',paint:{'line-color':'#8C9BAE','line-width':['interpolate',['linear'],['zoom'],14,1,19,3],'line-dasharray':[1,2],'line-opacity':.55}});
   map.addSource('segs',{type:'geojson',data:fc});
-  map.addLayer({id:'site-zone',type:'line',source:'segs',filter:['!=',['get','site'],''],layout:cap,paint:{'line-color':['match',['get','sst'],'go',c.ok,c.unk],'line-width':zw(34,110),'line-blur':8,'line-opacity':['case',['==',['get','ssel'],1],.32,.13]}});
-  if(S.theme!=='contrast')map.addLayer({id:'seg-halo',type:'line',source:'segs',layout:cap,paint:{'line-color':col,'line-width':zw(12,40),'line-blur':9,'line-opacity':['*',.6,['get','op']]}});
+  map.addLayer({id:'site-zone',type:'line',source:'segs',filter:['!=',['get','site'],''],layout:cap,paint:{'line-color':['match',['get','sst'],'go',c.ok,c.unk],'line-width':['interpolate',['linear'],['zoom'],10,6,14,30,19,100],'line-blur':4,'line-opacity':['case',['==',['get','ssel'],1],.30,.10]}});
+  if(S.theme!=='contrast')map.addLayer({id:'seg-halo',type:'line',source:'segs',layout:cap,paint:{'line-color':col,'line-width':zw(8,26),'line-blur':6,'line-opacity':['interpolate',['linear'],['zoom'],12,0,15,['*',.35,['get','op']]]}});
   map.addLayer({id:'seg-selb',type:'line',source:'segs',filter:['==',['get','sel'],1],layout:cap,paint:{'line-color':c.halo,'line-width':zw(10,28),'line-blur':1.2,'line-opacity':.95}});
   map.addLayer({id:'seg-ok',type:'line',source:'segs',filter:['==',['get','st'],'ok'],layout:cap,paint:{'line-color':c.ok,'line-width':zw(3.2,10),'line-opacity':['get','op']}});
   map.addLayer({id:'seg-bad',type:'line',source:'segs',filter:['==',['get','st'],'bad'],layout:cap,paint:{'line-color':c.bad,'line-width':zw(5,15),'line-opacity':['get','op']}});
@@ -98,8 +99,16 @@ function positionCallout(){if(route().p[0]!=='analysis')return;const sel=BYID[S.
 /* minimaps */
 const MINIS=[];let MINIQ=[];
 function miniReset(){MINIS.forEach(m=>{try{m.remove()}catch(e){}});MINIS.length=0;MINIQ=[]}
-function miniHTML(W,H,items,opt){const id='mini'+MINIQ.length;MINIQ.push({id,items,opt});return `<div id="${id}" class="minimap" style="width:${W}px;height:${H}px"></div>`}
-function miniInit(){if(typeof maplibregl==='undefined')return;MINIQ.forEach(q=>{const el=document.getElementById(q.id);if(!el)return;
+function miniHTML(W,H,items,opt){const id='mini'+MINIQ.length;MINIQ.push({id,items,opt,W,H});return opt.canvas?`<canvas id="${id}" class="minimap" width="${W*2}" height="${H*2}" style="width:${W}px;height:${H}px"></canvas>`:`<div id="${id}" class="minimap" style="width:${W}px;height:${H}px"></div>`}
+/* 서울 전체 비교용 평면 지도: WebGL 지도를 여러 개 띄우지 않고 캔버스에 선만 그린다(빠르고 동일 축척) */
+function miniCanvas(q,el){const c=CV(),ctx=el.getContext('2d'),W=el.width,H=el.height,pad=24;let a=[90,180,-90,-180];
+  q.items.forEach(it=>it.seg.geo.forEach(p=>{if(p[0]<a[0])a[0]=p[0];if(p[1]<a[1])a[1]=p[1];if(p[0]>a[2])a[2]=p[0];if(p[1]>a[3])a[3]=p[1]}));
+  const kx=Math.cos((a[0]+a[2])/2*Math.PI/180),sw=(a[3]-a[1])*kx,sh=a[2]-a[0],k=Math.min((W-2*pad)/sw,(H-2*pad)/sh),ox=(W-sw*k)/2,oy=(H-sh*k)/2;
+  const X=p=>ox+(p[1]-a[1])*kx*k,Y=p=>H-oy-(p[0]-a[0])*k;
+  ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--stage')||'#0b1016';ctx.fillRect(0,0,W,H);ctx.lineCap='round';ctx.lineJoin='round';
+  const draw=(f,col,w,al,dash)=>{ctx.beginPath();q.items.forEach(it=>{if(!f(it))return;const g=it.seg.geo;ctx.moveTo(X(g[0]),Y(g[0]));for(let i=1;i<g.length;i++)ctx.lineTo(X(g[i]),Y(g[i]))});ctx.strokeStyle=col;ctx.lineWidth=w;ctx.globalAlpha=al;ctx.setLineDash(dash||[]);ctx.stroke()};
+  draw(it=>it.st==='bad',c.bad,1.4,.55);draw(it=>it.st==='unk',c.unk,1.4,.6,[3,2]);draw(it=>it.st==='ok'&&!(it.w>1),c.ok,1.8,.9);draw(it=>it.st==='ok'&&it.w>1,c.ok,3.6,1);draw(it=>it.flow,'#ffffff',2,.95,[4,3]);ctx.globalAlpha=1;ctx.setLineDash([])}
+function miniInit(){MINIQ.forEach(q=>{const el=document.getElementById(q.id);if(!el)return;if(q.opt.canvas){try{miniCanvas(q,el)}catch(e){}return}if(typeof maplibregl==='undefined')return;
   const k=curBase(),b=new maplibregl.LngLatBounds(),sb=new maplibregl.LngLatBounds();
   q.items.forEach(it=>{it.seg.geo.forEach(p=>{b.extend([p[1],p[0]]);if(q.opt.sel===it.seg.id)sb.extend([p[1],p[0]])})});
   let m;try{m=mkMap(el,k,{pitch:q.opt.flat?0:50,bearing:-25})}catch(e){return}

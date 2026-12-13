@@ -76,7 +76,6 @@ function components(ids){
   return Object.values(g);
 }
 const kmf=m=>(m/1000).toFixed(1);
-function baseline(){return compute(PRESETS.snow&&{w:1.2,s:5,d:2.0},[])}
 function neighbors(seg){
   const ends=[seg.a.join(','),seg.b.join(',')];
   return SEGS.filter(o=>o.id!==seg.id&&(ends.includes(o.a.join(','))||ends.includes(o.b.join(','))));
@@ -106,7 +105,7 @@ const dsKey=ds=>ds?(ds.kind==='demo'?'demo':(ds.key||'x')):null;
 function persistSurvey(){if(DS)S.surveyBy[dsKey(DS)]={survey:S.survey,memos:S.memos,hist:S.extraHist};try{localStorage.setItem('re-surveyBy',JSON.stringify(S.surveyBy))}catch(e){}}
 function applyMode(ds){if(ds.kind!=='real')return;ds.segs.forEach(s=>{s.src={};['w','s','d','o'].forEach(k=>{const r=s.rv?s.rv[k]:null;
   if(r!=null){s[k]=r;s.src[k]=s.rsrc[k]}else if(S.dataMode!=='real'&&s.dv&&s.dv[k]!=null){s[k]=s.dv[k];s.src[k]='demo'}else{s[k]=null;s.src[k]=null}})})}
-function useDataset(ds){if(DS&&DS!==ds){persistSurvey();S.scope=null}DS=ds;applyMode(ds);S.minLen=ds.kind==='demo'?3000:800;S.site=null;applySpace();
+function useDataset(ds){const nw=DS!==ds;if(DS&&nw){persistSurvey();S.scope=null}DS=ds;applyMode(ds);if(nw)S.minLen=ds.kind==='demo'?3000:800;S.site=null;applySpace();
   const sb=S.surveyBy[dsKey(ds)]||{};S.survey=sb.survey||{};S.extraHist=sb.hist||{};S.memos=sb.memos||{};BASE=compute({w:1.2,s:5,d:2.0},[]);S.cart=[];const b=SEGS.find(s=>BASE.res[s.id].st==='bad')||SEGS[0];S.sel=b?b.id:null}
 
 /* provenance helpers */

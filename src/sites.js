@@ -1,6 +1,6 @@
 /* ============ 실증 후보지 (결과의 기본 단위) ============ */
 S.minLen=S.minLen||800;S.site=null;
-const SST={go:'우선 검토 후보',cond:'추가 확인 후보',small:'규모 부족'};
+const SST={go:'조건 충족 후보지',cond:'추가 확인 필요',small:'규모 부족'};
 const SCOL={go:'ok',cond:'unk',small:'bad'};
 const nk=p=>p.join(',');
 function siteName(si){
@@ -36,77 +36,38 @@ function siteList(c=crit(),mods=[]){
   const main=sites.filter(s=>s.status!=='small').sort((a,b)=>(a.status===b.status?0:a.status==='go'?-1:1)||b.conf-a.conf||b.maxLen-a.maxLen);
   const lk=i=>{let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
   main.forEach((s,i)=>{s.key=lk(i);s.name=siteName(s)});
+  if(DS.key==='seoul:all'){const cnt={};main.forEach(s=>cnt[s.name]=(cnt[s.name]||0)+1);main.forEach(s=>{if(cnt[s.name]>1){const w=siteWhere(s);if(w)s.name+=' · '+w}})}
   return {cur,sites:main,small:sites.filter(s=>s.status==='small')}}
 let SL=null;
 const siteBySeg=id=>SL&&SL.sites.find(s=>s.ids.includes(id));
 const siteByRid=rid=>SL&&SL.sites.find(s=>s.rid===rid);
-function mapMods(){return S.scenOn?activeMods():[]}
+function mapMods(){return []}
 function refreshSL(){SL=siteList(crit(),mapMods());return SL}
 const km2=m=>(m/1000).toFixed(m<10000?2:1).replace(/0$/,'');
 function rangeBar(si,scale){const a=si.conf/scale*100,b=si.maxLen/scale*100;
   return `<div class="rb"><i class="c" style="width:${a}%"></i>${b-a>0.3?`<i class="m" style="left:${a}%;width:${b-a}%"></i>`:''}<u style="left:${S.minLen/scale*100}%" title="최소 연결망 규모 ${S.minLen}m"></u></div>`}
 function orgName(){return ORGS[(S.setup&&S.setup.org)||'sisul'][0]}
 function pgSites(){
-  return `<div id="tags"></div><div id="mapctl"></div><div id="areactl"></div><div id="dsline" class="dsstat"></div><div id="mapload"></div><div id="attr"></div><div id="cond"></div><div id="callout"></div>
-  <aside class="panel" id="left">
-    <div class="lbl"><span>실증 후보지</span><a class="sub" data-go="#/data" style="cursor:pointer;text-decoration:underline">판정 기준·데이터</a></div>
-    <div class="hero" style="gap:18px"><div><span class="big num" id="sGo">0</span><div class="sub" style="margin-top:2px">우선 검토 후보</div></div><div><span class="big num" id="sCond" style="font-size:60px">0</span><div class="sub" style="margin-top:2px">추가 확인 후보</div></div></div>
-    <p class="note" id="sLead" style="margin-top:10px;font-size:14px;line-height:1.6"></p>
-    <div class="sec" style="margin-top:14px;padding-top:14px">
-      <div class="lbl"><span>로봇 유형</span><a class="sub" data-go="#/analysis" style="cursor:pointer;text-decoration:underline">세부 기준</a></div>
-      <div class="seg" id="presetSeg" style="margin-top:8px"><button data-act="presetS" data-arg="snow">제설</button><button data-act="presetS" data-arg="patrol">순찰</button><button data-act="presetS" data-arg="clean">청소</button></div>
-      <div class="preset" id="sCrit"></div>
-      <div class="slider" style="margin-top:14px"><div class="row"><span>최소 연결망 규모 <span class="sub">(충족 구간 총연장)</span></span><b id="vL"></b></div><input type="range" id="rL" min="200" max="3000" step="100"></div>
-    </div>
-    <div class="sec" style="margin-top:14px;padding-top:12px">
-      <div class="lbl" style="margin-bottom:8px"><span>대상 공간</span><span class="sub">계단·실내는 항상 제외</span></div>
-      <div id="spaceChips" style="display:flex;flex-wrap:wrap;gap:6px"></div>
-    </div>
-    <div class="sec" style="margin-top:14px;padding-top:12px">
-      <div class="note" style="font-size:14px;line-height:1.6">미확인 값은 통과로 보지 않습니다.</div>
-      <div class="legend3" style="margin-top:8px;justify-content:flex-start;gap:14px"><span><i class="rbk c"></i>현재 조건 충족</span><span><i class="rbk m"></i>추가 조건 충족 시 예상</span><span><i class="rbk u"></i>최소 규모</span></div>
-    </div>
-    <div class="foot-btns"><button class="btn" data-go="#/survey">현장 확인 목록</button><button class="btn solid" data-act="newReport">검토 리포트 만들기</button></div>
-  </aside>
-  <aside class="panel" id="right"><div class="rhead"><h3>후보지 목록</h3><span id="sCount"></span></div><div class="note" style="padding:6px 22px 0">정렬: 현재 조건 충족 연장 순(물리적 운행환경 기준) · 이름은 위치로 자동 생성<br>얇은 막대: 충족 값 근거 <span style="color:#6FA8FF">■</span>확보·실측 <span style="color:#A99BFF">■</span>추정 <span>▨</span>가상</div>
-    <div class="list" id="sList" style="padding-top:12px"></div>
-    <div class="rfoot"><button class="btn" style="width:100%;height:44px" data-go="#/analysis">구간 단위로 보기</button></div></aside>
-  <div id="dock"><div class="tg" data-act="scenOnS"><span class="sw" id="scenSw"></span><span>개선 시나리오 적용</span></div><div id="dockInfo" class="sub" style="max-width:190px;line-height:1.4"></div><div class="kp" id="kp"></div></div>
-  <div class="fl" id="flTxt"></div><div class="fr" id="frTxt"></div>`}
+  return `<div id="tags"></div><div id="mapctl"></div><div id="mapload"></div><div id="attr"></div><div id="callout"></div>${condPanel()}
+  <aside class="panel" id="right">${resTabs('sites')}<div class="rsum" id="sSum"></div><div class="list" id="sList"></div>${rFoot()}</aside>`}
 function siteCard(si,scale,sel){
   const st=si.status;
   return `<div class="scard ${sel?'sel':''}" data-act="pickSite" data-arg="${si.rid}">
-   <div class="sc-h"><span class="sc-k ${SCOL[st]}">${si.key}</span><div style="flex:1;min-width:0"><b>${esc(si.name)}</b><div class="sub">${si.ids.length}개 구간</div></div><span class="tag ${SCOL[st]}">${SST[st]}</span></div>
+   <div class="sc-h"><span class="sc-k ${SCOL[st]}">${si.key}</span><div style="flex:1;min-width:0"><b title="${esc(si.name)}">${esc(si.name)}</b><span class="tag ${SCOL[st]}">${SST[st]}</span></div></div>
    ${rangeBar(si,scale)}
-   ${(()=>{const m=trustMix(si.ok,SL.cur.res),tot=m.real+m.est+m.demo;return tot?`<div class="tmix" title="충족 구간의 값 근거" style="height:6px;margin-top:8px"><i class="r" style="width:${m.real/tot*100}%"></i><i class="e" style="width:${m.est/tot*100}%"></i><i class="d" style="width:${m.demo/tot*100}%"></i></div>`:''})()}
-   <div class="sc-n"><span title="현재 조건 충족 연장">현재 충족 <b>${km2(si.conf)}</b>km</span><span title="추가 조건 충족 시 예상 연장">추가 충족 시 <b>${km2(si.maxLen)}</b>km</span>${st==='cond'?`<span style="color:var(--unk)">우선 조사 ${si.need.length}구간</span>`:si.unk.length?`<span>미확인 ${si.unk.length}구간</span>`:'<span>미확인 없음</span>'}</div>
-   ${sel?`<div style="margin-top:12px"><button class="btn sm" style="width:100%" data-go="#/site/${si.rid}">후보지 상세 · 근거 · 보고서</button></div>`:''}</div>`}
-function updSites(){if(!$('#sGo'))return;
-  const mods=mapMods(),sl=refreshSL(),cur=sl.cur,bef=S.scenOn?compute(crit(),[]):cur;
+   <div class="sc-n"><span>현재 충족 <b>${km2(si.conf)}</b>km</span><span>추가 충족 시 <b>${km2(si.maxLen)}</b>km</span><span>${fmtN(si.ids.length)}구간${st==='cond'?` · <em>우선 조사 ${si.need.length}</em>`:si.unk.length?` · 미확인 ${si.unk.length}`:''}</span></div>
+   ${sel?`<button class="btn sm" style="width:100%;margin-top:12px" data-go="#/site/${si.rid}">후보지 상세 보기</button>`:''}</div>`}
+function updSites(){if(!$('#sSum'))return;
+  const sl=refreshSL(),cur=sl.cur;updCond();
   if(!siteByRid(S.site))S.site=sl.sites[0]?sl.sites[0].rid:null;
   const go=sl.sites.filter(s=>s.status==='go'),cond=sl.sites.filter(s=>s.status==='cond');
-  $('#sGo').textContent=go.length;$('#sCond').textContent=cond.length;
-  const pk=['snow','patrol','clean'].find(k=>PRESETS[k].w===S.w&&PRESETS[k].s===S.s&&PRESETS[k].d===S.d);S.preset=pk||'custom';
-  $$('#presetSeg button').forEach(b=>b.classList.toggle('on',b.dataset.arg===pk));
-  $('#sCrit').textContent=`폭 ≥ ${S.w.toFixed(1)}m · 경사 ≤ ${S.s.toFixed(1)}% · 단차 ≤ ${S.d.toFixed(1)}cm · 예시 운행조건`;
-  $('#cond').innerHTML=`<b>${pk?PRESETS[pk].name+' 로봇':'사용자 조정'}</b><i>|</i>폭 ≥ ${S.w.toFixed(1)}m<i>·</i>경사 ≤ ${S.s.toFixed(1)}%<i>·</i>단차 ≤ ${S.d.toFixed(1)}cm<i>|</i>최소 연결망 ${(S.minLen/1000).toFixed(1)}km${mods.length?`<i>|</i>시나리오 ${mods.length}개 적용 중`:''}`;
-  const rl=$('#rL');rl.value=S.minLen;rl.style.setProperty('--p',((S.minLen-200)/2800*100)+'%');$('#vL').innerHTML=`${(S.minLen/1000).toFixed(1)}<small>km</small>`;
-  const kc={};DS.segs.forEach(s=>{const k=s.kind||'sidewalk';kc[k]=(kc[k]||0)+1});
-  $('#spaceChips').innerHTML=['sidewalk','plaza','park','trail'].filter(k=>kc[k]||k==='sidewalk').map(k=>`<button class="chip ${S.spaceTypes[k]!==false?'on':''}" data-act="spaceType" data-arg="${k}" style="height:30px">${KIND[k]} <b>${kc[k]||0}</b></button>`).join('')+((kc.steps||kc.indoor)?`<span class="sub" style="align-self:center">제외 ${(kc.steps||0)+(kc.indoor||0)}</span>`:'');
-  const tot=sl.sites.reduce((a,s)=>a+s.need.length,0);
-  $('#sLead').innerHTML=sl.sites.length?`충족 구간이 ${(S.minLen/1000).toFixed(1)}km 이상 연결된 곳을 찾았습니다. ${cond.length?`추가 확인 후보 ${cond.length}곳은 우선 조사 <b>${tot}개 구간</b>이 충족으로 확인되면 우선 검토 후보로 바뀔 수 있습니다.`:(()=>{const u=sl.sites.reduce((a,s)=>a+s.unk.length,0);return u?`미확인 ${u}개 구간을 확인하면 후보지 범위를 더 넓힐 수 있습니다.`:'모든 후보지가 확인된 값으로 판정됐습니다.'})()}`:`이 기준으로 ${(S.minLen/1000).toFixed(1)}km 이상 이어지는 곳이 없습니다. 최소 연결망 규모를 줄이거나 개선 시나리오를 적용해 보세요.`;
+  const tot=sl.sites.reduce((a,s)=>a+s.need.length,0),L=(S.minLen/1000).toFixed(1);
+  $('#sSum').innerHTML=`<div class="rs-big"><div><b class="num">${fmtN(go.length)}</b><span>조건 충족 후보지</span></div><div><b class="num unk">${fmtN(cond.length)}</b><span>추가 확인 필요</span></div></div>
+   <p class="rs-note">${sl.sites.length?`충족 구간이 ${L}km 이상 이어진 곳이 조건 충족 후보지입니다.${cond.length?` 추가 확인 필요 후보지는 미확인 <b>${fmtN(tot)}구간</b>이 충족으로 확인되면 조건을 충족할 수 있습니다.`:''}`:`이 조건으로 ${L}km 이상 이어지는 곳이 없습니다. 최소 연결망 규모를 줄여 보세요.`}</p>
+   <div class="rs-leg"><span><i class="rbk c"></i>현재 충족 연장</span><span><i class="rbk m"></i>추가 충족 시</span><span><i class="rbk u"></i>최소 규모</span></div>`;
   const scale=Math.max(S.minLen*1.15,...sl.sites.map(s=>s.maxLen),1);
-  $('#sCount').textContent=`${sl.sites.length}곳 · 규모 부족 ${sl.small.length}곳 제외`;
-  $('#sList').innerHTML=sl.sites.length?sl.sites.slice(0,60).map(s=>siteCard(s,scale,s.rid===S.site)).join(''):emptyBox('후보지가 없습니다','최소 연결망 규모를 줄여 보세요.','0.5km로 낮추기','minLen','500');
-  $('#scenSw').classList.toggle('on',!!S.scenOn);
-  const ac=activeMods();$('#dockInfo').innerHTML=ac.length?ac.map(k=>SCEN.find(x=>x.key===k).short).join(' · ')+(S.scenOn?' <span class="pv p-plan">가정</span>':''):'선택한 시나리오 없음';
-  const on0=S.scenOn&&ac.length,b0=on0?siteList(crit(),[]):null,a0=on0?siteList(crit(),ac):null;const g=x=>x.sites.filter(s=>s.status==='go'),sum=x=>g(x).reduce((a,s)=>a+s.conf,0);
-  const on=S.scenOn&&ac.length;const sh=(a,b,f=x=>x,u='')=>on?`${f(a)}<i>→</i>${f(b)}${u?`<span>${u}</span>`:''}<u>${b>=a?'+':'−'}${f(Math.abs(b-a))}</u>`:`${f(a)}${u?`<span>${u}</span>`:''}`;
-  $('#kp').className='kp';
-  $('#kp').innerHTML=on0?`<div><small>우선 검토 후보</small><b>${sh(g(b0).length,g(a0).length,x=>x,'곳')}</b></div><div><small>추가 확인 후보</small><b>${sh(b0.sites.length-g(b0).length,a0.sites.length-g(a0).length,x=>x,'곳')}</b></div><div><small>현재 조건 충족 연장 합계</small><b>${sh(sum(b0),sum(a0),kmf,'km')}</b></div>`
-    :`<div class="sub" style="max-width:420px;line-height:1.5">켜면 같은 데이터·같은 운행조건에서 개선을 가정했을 때 후보지가 어떻게 달라지는지 비교합니다.</div>`;
-  $('#frTxt').textContent=`기준일 ${today} · ${scopeName()} · ${SEGS.length.toLocaleString()}개 구간 분석`;
-  drawMap(cur,mods,bef);
+  $('#sList').innerHTML=sl.sites.length?sl.sites.slice(0,60).map(s=>siteCard(s,scale,s.rid===S.site)).join('')+(sl.sites.length>60?`<div class="note" style="padding:6px 12px 14px">상위 60곳만 표시합니다 (전체 ${fmtN(sl.sites.length)}곳, 현재 충족 연장 순)</div>`:''):emptyBox('후보지가 없습니다','최소 연결망 규모를 줄여 보세요.','0.5km로 낮추기','minLen','500');
+  drawMap(cur,[],cur);
   if(DS.kind==='real'&&S._flySite!==S.site){S._flySite=S.site;flySite()}
 }
 function flySite(){const si=siteByRid(S.site);if(!si||!LM)return;const b=new maplibregl.LngLatBounds();si.ids.forEach(i=>BYID[i].geo.forEach(p=>b.extend([p[1],p[0]])));
