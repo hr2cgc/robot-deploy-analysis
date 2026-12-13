@@ -53,16 +53,16 @@ function pgSites(){
 function siteCard(si,scale,sel){
   const st=si.status;
   return `<div class="scard ${sel?'sel':''}" data-act="pickSite" data-arg="${si.rid}">
-   <div class="sc-h"><span class="sc-k ${SCOL[st]}">${si.key}</span><div style="flex:1;min-width:0"><b title="${esc(si.name)}">${esc(si.name)}</b><span class="tag ${SCOL[st]}">${SST[st]}</span></div></div>
+   <div class="sc-h"><span class="sc-k ${SCOL[st]}">${si.key}</span><div style="flex:1;min-width:0"><b title="${esc(si.name)}">${esc(si.name)}</b></div><span class="tag ${SCOL[st]}" title="${HELP[st]||''}">${SST[st]}</span></div>
    ${rangeBar(si,scale)}
-   <div class="sc-n"><span>현재 충족 <b>${km2(si.conf)}</b>km</span><span>추가 충족 시 <b>${km2(si.maxLen)}</b>km</span><span>${fmtN(si.ids.length)}구간${st==='cond'?` · <em>우선 조사 ${si.need.length}</em>`:si.unk.length?` · 미확인 ${si.unk.length}`:''}</span></div>
+   <div class="sc-n"><span>현재 충족 <b>${km2(si.conf)}</b>km</span><span>추가 충족 시 <b>${km2(si.maxLen)}</b>km</span><span class="sc-c">${fmtN(si.ids.length)}구간${st==='cond'?` · <em>우선 조사 ${si.need.length}</em>`:si.unk.length?` · 미확인 ${si.unk.length}`:''}</span></div>
    ${sel?`<button class="btn sm" style="width:100%;margin-top:12px" data-go="#/site/${si.rid}">후보지 상세 보기</button>`:''}</div>`}
 function updSites(){if(!$('#sSum'))return;
   const sl=refreshSL(),cur=sl.cur;updCond();
   if(!siteByRid(S.site))S.site=sl.sites[0]?sl.sites[0].rid:null;
   const go=sl.sites.filter(s=>s.status==='go'),cond=sl.sites.filter(s=>s.status==='cond');
   const tot=sl.sites.reduce((a,s)=>a+s.need.length,0),L=(S.minLen/1000).toFixed(1);
-  $('#sSum').innerHTML=`<div class="rs-big"><div><b class="num">${fmtN(go.length)}</b><span>조건 충족 후보지</span></div><div><b class="num unk">${fmtN(cond.length)}</b><span>추가 확인 필요</span></div></div>
+  $('#sSum').innerHTML=`<div class="rs-big"><div><b class="num">${fmtN(go.length)}</b><span class="hint" title="${HELP.go}">조건 충족 후보지</span></div><div><b class="num unk">${fmtN(cond.length)}</b><span class="hint" title="${HELP.cond}">추가 확인 필요</span></div></div>
    <p class="rs-note">${sl.sites.length?`충족 구간이 ${L}km 이상 이어진 곳이 조건 충족 후보지입니다.${cond.length?` 추가 확인 필요 후보지는 미확인 <b>${fmtN(tot)}구간</b>이 충족으로 확인되면 조건을 충족할 수 있습니다.`:''}`:`이 조건으로 ${L}km 이상 이어지는 곳이 없습니다. 최소 연결망 규모를 줄여 보세요.`}</p>
    <div class="rs-leg"><span><i class="rbk c"></i>현재 충족 연장</span><span><i class="rbk m"></i>추가 충족 시</span><span><i class="rbk u"></i>최소 규모</span></div>`;
   const scale=Math.max(S.minLen*1.15,...sl.sites.map(s=>s.maxLen),1);

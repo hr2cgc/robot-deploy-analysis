@@ -38,36 +38,7 @@ function nowUse(d){
     if(false)return DS.kind==='demo'?'가상 격자 (시연용)':DS.src==='seoul'?`업로드 파일 링크 ${SEGS.length.toLocaleString()}개`:`OpenStreetMap 보행 선형 ${SEGS.length.toLocaleString()}개 (도로 부속 보도는 차도 중심선 근사)`;
     if(d.id==='cross')return DS.kind==='demo'?'가상 격자 교차점':DS.src==='seoul'?'업로드 링크의 끝점 좌표가 같은 곳':'OSM 노드 ID가 같은 곳 (횡단시설 통행 가능 여부는 미확인)';
     if(d.id==='robot')return `시연용 기본값 (폭 ${DEFC.w.toFixed(1)}m · 경사 ${DEFC.s.toFixed(1)}% · 단차 ${DEFC.d.toFixed(1)}cm) · 현재 ${condText()}`;return '—'}
-  const m=srcCount(d.key),n=SEGS.length,parts=[];[['field','현장 실측'],['obs','확보'],['est','추정'],['demo','가상'],['none','미확인']].forEach(([k,l])=>{if(m[k])parts.push(`${pv(k==='none'?null:k)} <span class="mono">${fmtN(m[k])}</span>`)});return parts.join(' ')}
-function pgData(){
-  const rows=DATA.map(d=>`<tr><td><b>${d.name}</b><div class="sub" style="margin-top:2px">${d.feeds}</div></td><td style="line-height:2">${nowUse(d)}</td><td style="max-width:420px">${d.src}<div class="sub" style="margin-top:2px">${d.future}</div></td></tr>`).join('');
-  const ml=modeLabel(),c=crit();
-  return shell([['데이터·기준']],'데이터와 판정 기준','분석 결과가 어떤 데이터와 기준으로 나왔는지 확인합니다. 지금 분석에 쓰는 값과, 실제 구축 시 확보를 검토할 자료를 나눠 보여 줍니다.','',
-   `<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:16px">
-   <div class="blk" style="padding:18px 26px;display:grid;grid-template-columns:1.1fr 1.2fr 1fr;gap:26px;align-items:start">
-    <div><div class="sub">현재 분석</div><div style="margin-top:6px;font-size:17px;font-weight:700">${esc(scopeName())} · ${DS.kind==='real'?(S.dataMode==='real'?'가상값 제외':'가상값 포함'):ml[0]}</div><div class="note" style="margin-top:4px">데이터 기준일 ${DS.at||today} · ${DS.kind==='real'?'보행 선형 OpenStreetMap(ODbL) · 고도 Open-Meteo':'시연용 가상 격자'}</div></div>
-    <div><div class="sub">값의 근거 표시</div><div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px">${pv('field')}${pv('obs')}${pv('est')}${pv('plan')}${pv('demo')}${pv(null)}</div><div class="note" style="margin-top:6px">현장 실측 &gt; 확보(공개 데이터) &gt; 추정 &gt; 계획값(개선 가정에서만) &gt; 가상(시연용) · 미확인은 값 없음</div></div>
-    <div class="note" style="font-size:14px;line-height:1.6"><b>분석 범위</b> 폭·경사·단차·장애물 같은 물리적 공간조건만 본 사전 검토입니다. 최종 운행 여부는 안전성·법적 요건과 현장 실증으로 정합니다.</div></div>
-   <div class="blk scroll" style="flex:1;padding:6px 8px 14px"><table class="t"><thead><tr><th style="width:240px">데이터 항목</th><th>현재 분석에서 쓰는 값 (구간 수)</th><th>실제 구축 시 활용 후보 · 확보 검토 대상</th></tr></thead><tbody>${rows}</tbody></table></div></div>
-   <div class="scroll" style="width:640px;display:flex;flex-direction:column;gap:16px;min-height:0;padding-right:4px">
-   <div class="blk" style="padding:20px 24px"><div class="h2">판정 규칙 <span class="sub">현재 ${condText(c)}</span></div>
-    <div style="margin-top:14px;display:grid;gap:10px;font-size:14px">
-     <div style="display:grid;grid-template-columns:90px 1fr;gap:14px;align-items:center"><span>${tag('ok')}</span><span>폭·경사·단차·장애물 <b>모두 값이 있고 기준 통과</b></span></div>
-     <div style="display:grid;grid-template-columns:90px 1fr;gap:14px;align-items:center"><span>${tag('bad')}</span><span>한 항목이라도 <b>기준을 넘음</b> (다른 항목이 비어 있어도)</span></div>
-     <div style="display:grid;grid-template-columns:90px 1fr;gap:14px;align-items:center"><span>${tag('unk')}</span><span>넘는 항목은 없지만 <b>값이 비어 있음</b> — 통과로 보지 않음</span></div></div>
-    <div class="note" style="margin-top:12px">운행조건 기본값(폭 ${DEFC.w.toFixed(1)}m 이상 · 경사 ${DEFC.s.toFixed(1)}% 이하 · 단차 ${DEFC.d.toFixed(1)}cm 이하)은 시연용 예시입니다. 실제 분석에는 도입할 로봇의 제원과 실증조건을 입력합니다.</div></div>
-   <div class="blk" style="padding:20px 24px"><div class="h2">연결망과 후보지</div><ul class="dl">
-    <li><b>연결망</b> 끝점(교차로 노드)을 공유하는 충족 구간끼리의 묶음입니다. 연결망 연장은 묶음 안 구간 길이의 합이며, 끊김 없이 달릴 수 있는 거리가 아닙니다.</li>
-    <li><b>조건 충족 후보지</b> 충족 구간만으로 이어진 연결망이 최소 연결망 규모(기본 0.8km) 이상인 곳</li>
-    <li><b>추가 확인 필요</b> 지금은 모자라지만, 미확인 구간이 충족으로 확인되면 규모를 넘는 곳</li>
-    <li><b>현재 충족 / 추가 충족 시</b> 현재 충족 구간만의 연장 / 미확인 구간까지 충족일 때의 연장</li>
-    <li>후보지 이름은 구와 대표 도로명으로 자동 생성하며, 같은 이름이 겹치면 구청 기준 방향·거리를 덧붙입니다.</li></ul></div>
-   <div class="blk" style="padding:20px 24px"><div class="h2">분석의 한계</div><ul class="dl">
-    <li>폭·단차·장애물은 공개 자료가 거의 없어, 현재는 대부분 시연용 가상값이거나 미확인입니다.</li>
-    <li>경사는 구간 양 끝 고도차로 낸 평균 추정값이라 국부 경사는 실측이 필요합니다.</li>
-    <li>도로에 딸린 보도는 차도 중심선 위치로 근사했고, 횡단시설 통행 가능 여부는 반영하지 않았습니다.</li>
-    <li>실외이동로봇 운행안전인증 시험항목(경사로 5°≈8.7%, 단차 30mm)을 대체하지 않습니다.</li></ul></div></div>`);
-}
+  const m=srcCount(d.key),n=SEGS.length,parts=[];[['field','현장 실측'],['obs','확보'],['est','추정'],['demo','샘플'],['none','미확인']].forEach(([k,l])=>{if(m[k])parts.push(`${pv(k==='none'?null:k)} <span class="mono">${fmtN(m[k])}</span>`)});return parts.join(' ')}
 /* ---- benchmark ---- */
 /* ---- reports (작성 시점 결과를 스냅샷으로 보존) ---- */
 function mkSnap(o){const keepMin=S.minLen;S.minLen=o.minLen;
@@ -83,7 +54,7 @@ function mkSnap(o){const keepMin=S.minLen;S.minLen=o.minLen;
 const SEEDR=[];
 function seedSnaps(){}
 const allReports=()=>S.reports;
-const mk=(s)=>s.mix?(s.mix.demo>0?`가상 포함 ${Math.round(s.mix.demo/Math.max(1,s.mix.real+s.mix.est+s.mix.demo)*100)}%`:'확보·추정 값'):'';
+const mk=(s)=>s.mix?(s.mix.demo>0?`샘플 포함 ${Math.round(s.mix.demo/Math.max(1,s.mix.real+s.mix.est+s.mix.demo)*100)}%`:'확보·추정 값'):'';
 function reportTitle(){const si=typeof siteByRid==='function'&&S.site?siteByRid(S.site):null,m=S._repMods||[];
   return `${scopeName()} 로봇 운행 적합지역 검토${m.length?' · 시설 개선 가정':''}${si&&!m.length?' (후보지 '+si.key+' 중심)':''}`}
 function newReportModal(){const am=S._repMods||[];
@@ -98,7 +69,7 @@ function pgReport(id){
   const srcRow=k=>{const m=s.src[k];return `<tr><td>${KN[k]}</td>${['field','obs','est','demo','none'].map(x=>`<td style="text-align:right;${mono}">${m[x]||'—'}</td>`).join('')}</tr>`};
   const doc=`<div class="paper"><div style="display:flex;justify-content:space-between;color:#51627A;font-size:14px"><span>${r.id}</span><span>${s.mode[0]} · ${s.mode[1]}</span></div>
    <h1 style="margin-top:22px">${esc(r.title)}</h1><div class="meta" style="margin-top:12px;flex-wrap:wrap"><span>작성일 ${r.date}</span><span>작성 ${r.by}</span><span>대상 ${esc(s.ds)} ${s.n.toLocaleString()}개 구간</span></div>
-   ${s.tm.demo>0?`<div style="border:1.5px dashed #B45309;color:#7C3A00;border-radius:6px;padding:10px 14px;margin:6px 0 4px;line-height:1.6">이 보고서의 충족 판정 중 <b>${Math.round(s.tm.demo/tot*100)}%(연장 기준)</b>는 시연용 가상값 또는 계획값에 기댄 결과입니다. 실제 운행환경 검증 결과가 아닙니다.</div>`:''}
+   ${s.tm.demo>0?`<div style="border:1.5px dashed #B45309;color:#7C3A00;border-radius:6px;padding:10px 14px;margin:6px 0 4px;line-height:1.6">데모 데이터 활용 보고서입니다. 충족 판정 중 <b>${Math.round(s.tm.demo/tot*100)}%(연장 기준)</b>는 보도 폭·단차·장애물 샘플 데이터(또는 개선 계획값)에 기댄 결과로, 실제 서울시 운행 적합성 조사 결과가 아닙니다. 실제 구축 시 샘플 데이터는 확보 데이터와 현장 실측으로 대체합니다.</div>`:''}
    <h2>1. 실증 후보지 <small>${s.sites.length>30?'상위 30곳 표시 · ':''}최소 연결망 규모 ${(s.minLen/1000).toFixed(1)}km · 정렬: 현재 조건 충족 연장 순(물리적 운행환경 기준)</small></h2>
    <p style="line-height:1.8;margin-bottom:12px">조건 충족 후보지 <b>${g}곳</b>, 추가 확인 필요 후보지 <b>${s.sites.length-g}곳</b>입니다. 추가 확인 필요 후보지는 ‘우선 조사’ 구간이 충족으로 확인되면 조건 충족 후보지가 될 수 있습니다. 후보지 이름은 위치를 바탕으로 자동 생성했습니다.</p>
    <table><thead><tr><th>후보지</th><th>위치(자동 명칭)</th><th>판정</th><th style="text-align:right">현재 조건 충족 연장</th><th style="text-align:right">추가 조건 충족 시 예상 연장</th><th>우선 조사</th><th>값 근거</th></tr></thead><tbody>${s.sites.slice(0,30).map(x=>`<tr style="${x.focus?'background:#F3F6FA':''}"><td><b>${x.key}</b></td><td>${esc(x.name)}</td><td><span class="st ${SCOL[x.status]}">${SST[x.status]}</span></td><td style="text-align:right;${mono}">${km2(x.conf)}km</td><td style="text-align:right;${mono}">${km2(x.max)}km</td><td>${x.need.length?x.need.join(', '):'—'}</td><td>${mk(x)}</td></tr>`).join('')||'<tr><td colspan="7" style="color:#51627A">기준을 만족하는 후보지가 없습니다</td></tr>'}</tbody></table>
@@ -106,7 +77,7 @@ function pgReport(id){
    <p style="margin-top:12px;line-height:1.8">폭 ${c.w.toFixed(1)}m 이상, 경사 ${c.s.toFixed(1)}% 이하, 단차 ${c.d.toFixed(1)}cm 이하, 장애물 없음으로 판정했습니다. 충족 구간은 ${s.comps}개 연결망으로 나뉘며, 가장 큰 연결망의 총연장은 ${kmf(s.largest)}km입니다. 연결망 총연장은 이어진 구간 길이의 합이며, 한 번에 이어서 달릴 수 있는 거리가 아닙니다.</p>
    ${s.before?`<h2>3. 시설 개선 가정 <small>${s.mods.map(m=>SCEN.find(x=>x.key===m).name).join(' · ')} (가정 적용)</small></h2><div class="grid4"><div><small>충족 구간</small><b>${s.before.cnt.ok} → ${s.cnt.ok}</b></div><div><small>충족 구간 총연장</small><b>${kmf(s.before.km)} → ${kmf(s.km)}km</b></div><div><small>최대 연결망 총연장</small><b>${kmf(s.before.largest)} → ${kmf(s.largest)}km</b></div><div><small>연결망 수</small><b>${s.before.comps} → ${s.comps}</b></div></div><p style="margin-top:10px;color:#51627A;line-height:1.7">시설 개선을 가정한 충족 예상 결과이며, 같은 데이터·같은 운행조건으로 계산했습니다. 계획값이 들어간 충족 구간 ${s.plan}개는 실제 확인값이 아닙니다. 공사 가능 여부와 비용은 포함하지 않았습니다.</p>`:`<h2>3. 시설 개선 가정</h2><p style="color:#51627A">개선 가정 없이 현재 상태로 분석했습니다.</p>`}
    <h2>4. 제약·미확인 구간 <small>${s.nonOk}개${s.nonOk>s.rows.length?' 중 '+s.rows.length+'개 표시':''}</small></h2><table><thead><tr><th>구간</th><th>판정</th><th>사유</th><th style="text-align:right">연장</th></tr></thead><tbody>${s.rows.map(x=>`<tr><td style="${mono}"><b>${x.id}</b></td><td><span class="st ${x.st}">${ST[x.st]}</span></td><td>${esc(x.reason)}</td><td style="text-align:right;${mono}">${x.len}m</td></tr>`).join('')||'<tr><td colspan="4" style="color:#51627A">해당 구간 없음</td></tr>'}</tbody></table>
-   <h2>5. 데이터 근거와 한계</h2><table><thead><tr><th>항목 (구간 수)</th><th style="text-align:right">현장 실측</th><th style="text-align:right">확보</th><th style="text-align:right">추정</th><th style="text-align:right">가상</th><th style="text-align:right">미확인</th></tr></thead><tbody>${['w','s','d','o'].map(srcRow).join('')}</tbody></table>
+   <h2>5. 데이터 근거와 한계</h2><table><thead><tr><th>항목 (구간 수)</th><th style="text-align:right">현장 실측</th><th style="text-align:right">확보</th><th style="text-align:right">추정</th><th style="text-align:right">샘플</th><th style="text-align:right">미확인</th></tr></thead><tbody>${['w','s','d','o'].map(srcRow).join('')}</tbody></table>
    <ul style="font-size:14px;margin-top:12px"><li>구간 위치: ${s.dsKind==='demo'?'가상 격자(시연용)':'OpenStreetMap 보행 선형 또는 업로드 파일 — 도로 부속 보도는 차도 중심선으로 근사'}</li><li>대상 공간: ${s.space||'보도'} (계단·실내 및 제외한 유형 ${s.excl||0}개 구간은 분석에서 뺐습니다)</li><li>구간 연결은 공간정보상 노드 기준이며, 횡단시설 등 실제 통행 가능 여부는 현장 확인이 필요합니다.</li><li>경사 추정값은 구간 양끝 고도차로 계산한 평균이며, 구간 안의 최대 경사는 실측이 필요합니다.</li><li>값이 없는 항목은 통과로 보지 않고 미확인으로 처리했습니다.</li><li>본 분석은 물리적 공간조건 기반 사전 적합성 검토이며, <b>최종 운행 여부는 안전성·법적 요건과 현장 실증으로 결정</b>합니다.</li></ul></div>`;
   return shell([['운행 적합성 분석','#/sites'],['보고서']],esc(r.title),`${r.date} 작성 시점의 결과입니다. 이후 조건이나 조사값이 바뀌어도 이 보고서는 바뀌지 않습니다.`,`<button class="btn" data-go="#/sites">분석으로 돌아가기</button><button class="btn solid" data-act="print">PDF로 저장 (인쇄)</button>`,`<div class="scroll" style="flex:1;padding:0 0 24px">${doc}</div>`);
 }

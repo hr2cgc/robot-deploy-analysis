@@ -1,16 +1,15 @@
 /* ============ shell / router ============ */
-const NAV=[['brief','분석 요약','#/brief'],['fit','운행 적합성 분석','#/sites'],['scenarios','개선 시뮬레이션','#/scenarios'],['data','데이터·기준','#/data']];
-const GONE={compare:'#/analysis',scenario:'#/scenarios',bench:'#/data',reports:'#/sites',states:'#/sites',setup:'#/sites'};
+const NAV=[['brief','분석 요약','#/brief'],['fit','운행 적합성 분석','#/sites'],['scenarios','개선 시뮬레이션','#/scenarios']];
+const GONE={compare:'#/analysis',scenario:'#/scenarios',bench:'#/sites',data:'#/sites',reports:'#/sites',states:'#/sites',setup:'#/sites'};
 function route(){const h=(location.hash.slice(1)||'/sites').split('?');const p=h[0].split('/').filter(Boolean).map(x=>{try{return decodeURIComponent(x)}catch(e){return x}});const q=new URLSearchParams(h[1]||'');return {p,q}}
 function render(){
   miniReset();
   const {p,q}=route(),pg=p[0]||'sites',$pg=$('#page');
-  if(GONE[pg]){location.replace(GONE[pg]);return}
-  if(pg==='data'&&p[1]){location.replace('#/data');return}
+  if(GONE[pg]){location.replace(GONE[pg]);if(pg==='data'||pg==='bench')setTimeout(guideModal,300);return}
   const map=pg==='analysis'||pg==='sites'||pg==='brief';document.body.classList.toggle('brief',pg==='brief');if(!map){$('#map').style.display='none';$('#lmap').style.display='none'}
   const navKey=({sites:'fit',analysis:'fit',segment:'fit',site:'fit',survey:'fit',report:'fit'})[pg]||pg;
   $('#navs').innerHTML=NAV.map(n=>`<a class="${n[0]===navKey?'on':''}" data-go="${n[2]}">${n[1]}</a>`).join('');
-  const mb=$('#modeBadge');if(mb){const ml=modeLabel();mb.className='mbadge'+(DS.kind==='real'&&S.dataMode==='real'?' real':'');mb.innerHTML=DS.kind==='real'?(S.dataMode==='real'?'<b>가상값 제외 분석</b><span>확보·추정 값만 사용</span>':'<b>가상값 포함 분석</b><span>없는 속성은 시연용 가상값</span>'):`<b>${ml[0]}</b><span>${ml[1]}</span>`;mb.title='분석 조건의 ‘비어 있는 속성값’에서 바꿀 수 있습니다'}
+  const mb=$('#modeBadge');if(mb){const ml=modeLabel();mb.className='mbadge';mb.innerHTML='<b>데모 데이터 활용</b><span>폭·단차·장애물은 샘플 데이터</span>';mb.title='보행 네트워크와 경사는 공개 데이터, 보도 폭·단차·장애물은 데모용 샘플 데이터입니다. 실제 구축 시 확보 데이터와 현장 실측으로 대체합니다.'}
   persistSurvey();
   let h;
   switch(pg){
@@ -21,7 +20,6 @@ function render(){
     case 'analysis':h=pgAnalysis();break;
     case 'segment':h=pgSegment(p[1],q.get('tab'));break;
     case 'scenarios':h=pgScenarios();break;
-    case 'data':h=pgData();break;
     case 'report':h=pgReport(p[1]);break;
     default:h=notFound('화면');
   }
@@ -34,7 +32,7 @@ function render(){
 }
 const DEMO=DS;
 function saveUi(){try{localStorage.setItem('re-ui',JSON.stringify({view:S.view,base:S.base,area:S.areaKey,vkey:S.vkey,dataMode:S.dataMode,pitch:S.pitch,spaceTypes:S.spaceTypes}))}catch(e){}}
-function loadUi(){try{const u=JSON.parse(localStorage.getItem('re-ui')||'{}');if(u.view)S.view=u.view;if(u.base)S.base=u.base;if(u.area&&AREAS[u.area]&&!u.area.startsWith('view:'))S.areaKey=u.area;if(u.vkey)S.vkey=u.vkey;if(u.dataMode)S.dataMode=u.dataMode;S.pitch=55;if(u.spaceTypes)S.spaceTypes={...S.spaceTypes,...u.spaceTypes};if(!['basic','street','sat'].includes(S.base))S.base='basic'}catch(e){}}
+function loadUi(){try{const u=JSON.parse(localStorage.getItem('re-ui')||'{}');if(u.view)S.view=u.view;if(u.base)S.base=u.base;if(u.area&&AREAS[u.area]&&!u.area.startsWith('view:'))S.areaKey=u.area;if(u.vkey)S.vkey=u.vkey;S.dataMode='demo';S.pitch=55;if(u.spaceTypes)S.spaceTypes={...S.spaceTypes,...u.spaceTypes};if(!['basic','street','sat'].includes(S.base))S.base='basic'}catch(e){}}
 function pill(html,kind){const p=$('#loadpill');if(!p)return;if(!html){p.style.display='none';return}p.className='lp '+(kind||'');p.innerHTML=html;p.style.display='flex'}
 async function flow(key,force,noNav){
   const tok=++S._loadTok,t0=Date.now();
@@ -43,7 +41,7 @@ async function flow(key,force,noNav){
   const draw=()=>{if(tok!==S._loadTok)return;pill(`<span class="spin sm"></span><b>${esc(AREAS[key].n)}</b><span>${step}</span><span class="mono">${sec()}초</span><button class="btn sm ghost" data-act="cancelLoad">취소</button>`)};
   const timer=setInterval(draw,1000);draw();
   const onStep=(k,ds,d,n)=>{if(k==='demprog'){if(DS===ds)pill(`<span class="spin sm"></span><span>경사 추정 반영 중</span><span class="mono">${d}/${n}</span>`,'quiet')}
-    if(k==='demfail'&&DS===ds){pill(null);toast('고도 자료를 받지 못해 경사는 '+(S.dataMode==='real'?'미확인':'가상값')+'으로 둡니다')}
+    if(k==='demfail'&&DS===ds){pill(null);toast('고도 자료를 받지 못해 경사는 샘플 데이터로 둡니다')}
     if(k==='dem'&&DS===ds){persistSurvey();applyMode(ds);BASE=compute({w:1.2,s:5,d:2.0},[]);render();pill(null)}};
   try{const ds=await loadArea(key,force,onStep);clearInterval(timer);if(tok!==S._loadTok)return;pill(null);S.view='map';useDataset(ds);render();initLeaflet();applyBase();fitData();positionCallout();
     if(!ds.dem&&!ds.embedded)pill(`<span class="spin sm"></span><span>경사 추정 반영 중</span>`,'quiet');
@@ -106,13 +104,10 @@ const ACT={
   cancelLoad:()=>{S._loadTok++;pill(null);if(S.view!=='map'||DS.kind==='demo'){S.view='iso';render()}},
   reportFile:()=>makeReportFile(),
   openBrief:()=>{$('#pop').classList.remove('on');location.hash='#/brief'},
-  dataMode:()=>{if(DS.kind==='demo')return;
-    persistSurvey();S.dataMode=S.dataMode==='real'?'demo':'real';saveUi();useDataset(DS);render();
-    toast(S.dataMode==='real'?'가상값 제외: 확보·추정 값만 쓰고, 없는 값은 미확인으로 판정합니다':'가상값 포함: 없는 속성을 시연용 가상값으로 채웁니다')},
   closePop:()=>$('#pop').classList.remove('on'),
+  guide:()=>guideModal(),
   nudge:a=>{const [k,d]=a.split(':'),st=CRIT_UI[k][4];setCrit(k,critVal(k)+(+d)*st)},
   resetCrit:()=>{S.w=DEFC.w;S.s=DEFC.s;S.d=DEFC.d;S.minLen=DEFC.minLen;updCond();recalc()},
-  setMode:v=>{if((S.dataMode==='real'?'real':'demo')!==v)ACT.dataMode()},
   csvPick:()=>{const i=$('#csvIn');i&&i.click()}
 };
 async function boot(){

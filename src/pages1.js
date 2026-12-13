@@ -35,8 +35,8 @@ function updAnalysis(){if(!$('#aSum'))return;
   const n=SEGS.length,[po,pb,pu]=pct3([cur.cnt.ok,cur.cnt.bad,cur.cnt.unk]);
   const mx=Math.max(1,...Object.values(cur.rs));
   $('#aSum').innerHTML=`<div class="stack">${[['a',cur.cnt.ok],['b',cur.cnt.bad],['c',cur.cnt.unk]].map(([k,v])=>`<i class="${k}" style="flex:${v};${v?'':'display:none'}"></i>`).join('')}</div>
-   <div class="a3"><div><span><i class="gl"></i>충족</span><b class="num">${fmtN(cur.cnt.ok)}</b><small>${po}%</small></div><div><span><i class="gl bad"></i>제약</span><b class="num">${fmtN(cur.cnt.bad)}</b><small>${pb}%</small></div><div><span><i class="gl unk"></i>미확인</span><b class="num">${fmtN(cur.cnt.unk)}</b><small>${pu}%</small></div></div>
-   <div class="a2"><div><small>충족 구간 총연장</small><b class="num">${kmf(cur.km)}<em>km</em></b></div><div><small title="충족 구간끼리 이어진 묶음 중 가장 큰 것의 구간 길이 합(연속 주행 거리 아님)">가장 큰 충족 연결망</small><b class="num">${kmf(cur.largest)}<em>km</em></b></div></div>
+   <div class="a3"><div><span class="hint" title="${HELP.ok}"><i class="gl"></i>충족</span><b class="num">${fmtN(cur.cnt.ok)}</b><small>${po}%</small></div><div><span class="hint" title="${HELP.bad}"><i class="gl bad"></i>제약</span><b class="num">${fmtN(cur.cnt.bad)}</b><small>${pb}%</small></div><div><span class="hint" title="${HELP.unk}"><i class="gl unk"></i>미확인</span><b class="num">${fmtN(cur.cnt.unk)}</b><small>${pu}%</small></div></div>
+   <div class="a2"><div><small class="hint" title="${HELP.km}">충족 구간 총연장</small><b class="num">${kmf(cur.km)}<em>km</em></b></div><div><small class="hint" title="${HELP.net}">가장 큰 충족 연결망</small><b class="num">${kmf(cur.largest)}<em>km</em></b></div></div>
    <div class="why2"><small>제약 사유 <span>(한 구간에 여러 사유 가능)</span></small>${[['w','보도 폭'],['s','경사'],['d','단차'],['o','장애물']].map(([k,nm])=>`<div><span>${nm}</span><i><u style="width:${cur.rs[k]/mx*100}%"></u></i><b class="num">${fmtN(cur.rs[k])}</b></div>`).join('')}</div>`;
   const ord={bad:0,unk:1,ok:2};
   let arr=SEGS.map(s=>cur.res[s.id]);

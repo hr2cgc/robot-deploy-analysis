@@ -22,12 +22,9 @@ function condPanel(){
      <div class="cp-n" id="cpScope"></div></div>
    <div class="cp-g"><div class="cp-l"><span>운행조건</span><button class="lnk" data-act="resetCrit">기본값 복원</button></div>
      ${numRow('w')}${numRow('s')}${numRow('d')}
-     <div class="cp-n">장애물은 ‘없음’일 때만 통과합니다. 기본값(폭 1.2m·경사 5%·단차 2cm)은 시연용 예시이며 제조사 제원이나 법정 기준이 아닙니다.</div></div>
+     <div class="cp-n">장애물은 ‘없음’일 때만 통과합니다. 기본값(폭 1.2m·경사 5%·단차 2cm)은 데모용 예시이며 제조사 제원이나 법정 기준이 아닙니다.</div></div>
    <div class="cp-g"><div class="cp-l">대상 공간</div><div id="cpSpace" class="cp-checks"></div><div class="cp-n">계단·육교·실내·지하는 항상 제외합니다.</div></div>
-   <div class="cp-g">${numRow('minLen')}<div class="cp-n">충족 구간이 이 길이 이상 이어진 곳을 후보지로 봅니다.</div></div>
-   <div class="cp-g" style="border-bottom:0"><div class="cp-l">비어 있는 속성값</div>
-     <div class="seg" id="cpMode"><button data-act="setMode" data-arg="demo">가상값으로 채움</button><button data-act="setMode" data-arg="real">미확인으로 둠</button></div>
-     <div class="cp-n" id="cpModeN"></div></div>
+   <div class="cp-g" style="border-bottom:0">${numRow('minLen')}<div class="cp-n">충족 구간이 이 길이 이상 이어진 곳을 후보지로 봅니다.</div></div>
   </aside>`}
 function updCond(){if(!$('#cpSpace'))return;
   ['w','s','d','minLen'].forEach(k=>{const e=$('#ci-'+k);if(e&&document.activeElement!==e)e.value=critVal(k).toFixed(1);
@@ -36,9 +33,7 @@ function updCond(){if(!$('#cpSpace'))return;
   const tot=SEGS.reduce((a,s)=>a+s.len,0);
   $('#cpScope').innerHTML=DS.kind==='real'?`분석 대상 <b>${fmtN(SEGS.length)}</b>구간 · ${fmtN(+(tot/1000).toFixed(1))}km${EXCL.length?` <span>(제외 ${fmtN(EXCL.length)})</span>`:''}`:'시연용 가상 격자';
   const kc={};DS.segs.forEach(s=>{if(!inScope(s))return;const k=s.kind||'sidewalk';kc[k]=(kc[k]||0)+1});
-  $('#cpSpace').innerHTML=['sidewalk','plaza','park','trail'].filter(k=>kc[k]||k==='sidewalk').map(k=>{const on=S.spaceTypes[k]!==false;return `<button class="ck ${on?'on':''}" data-act="spaceType" data-arg="${k}" role="checkbox" aria-checked="${on}"><span class="cb ${on?'on':''}"></span>${KIND[k]}<b>${fmtN(kc[k]||0)}</b></button>`}).join('');
-  $$('#cpMode button').forEach(b=>b.classList.toggle('on',b.dataset.arg===(S.dataMode==='real'?'real':'demo')));
-  $('#cpModeN').textContent=DS.kind!=='real'?'시연용 가상 격자에서는 바꿀 수 없습니다.':S.dataMode==='real'?'폭·단차·장애물 값이 없는 구간은 미확인으로 판정합니다. 충족 결과가 적은 것이 정상입니다.':'폭·단차·장애물 값이 없는 구간을 시연용 가상값으로 채웁니다. 실제 확인값이 아닙니다.'}
+  $('#cpSpace').innerHTML=['sidewalk','plaza','park','trail'].filter(k=>kc[k]||k==='sidewalk').map(k=>{const on=S.spaceTypes[k]!==false;return `<button class="ck ${on?'on':''}" data-act="spaceType" data-arg="${k}" role="checkbox" aria-checked="${on}"><span class="cb ${on?'on':''}"></span>${KIND[k]}<b>${fmtN(kc[k]||0)}</b></button>`}).join('');}
 let _rc=null;
 function recalc(){clearTimeout(_rc);_rc=setTimeout(()=>{const p=route().p[0];if(p==='sites')updSites();else if(p==='analysis')updAnalysis()},260)}
 function setCrit(k,v){const [,,a,b]=CRIT_UI[k];if(isNaN(v))return;v=Math.min(b,Math.max(a,Math.round(v*10)/10));if(k==='minLen')S.minLen=Math.round(v*1000);else S[k]=v;updCond();recalc()}

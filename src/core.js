@@ -30,7 +30,7 @@ function scenTargets(key,c=crit()){return SEGS.filter(s=>{const v=effVals(s,[],c
 SCEN.forEach(x=>Object.defineProperty(x,'targets',{get(){return scenTargets(x.key)},configurable:true}));
 D.segs.forEach(s=>{s.src={};['w','s','d','o'].forEach(k=>s.src[k]=s[k]==null?null:'demo')});
 const TRK={field:4,obs:3,est:2,plan:1,demo:0};
-const SRCL={field:'현장 실측',obs:'확보',est:'추정',plan:'계획값',demo:'가상'};
+const SRCL={field:'현장 실측',obs:'확보',est:'추정',plan:'계획값',demo:'샘플'};
 function effVals(seg,mods=[],c=crit()){
   const sv=S.survey[seg.id]||{},src={},v={p:seg.p},E=1e-9;
   ['w','s','d','o'].forEach(k=>{if(sv[k]!==undefined&&sv[k]!==null){v[k]=sv[k];src[k]='field'}else{v[k]=seg[k]??null;src[k]=v[k]==null?null:((seg.src&&seg.src[k])||'demo')}});
@@ -82,7 +82,7 @@ function neighbors(seg){
 }
 
 /* ---- ui helpers ---- */
-const tag=(st,lg)=>`<span class="tag ${st} ${lg?'lg':''}">${ST[st]}</span>`;
+const tag=(st,lg)=>`<span class="tag ${st} ${lg?'lg':''}" title="${typeof HELP!=='undefined'?HELP[st]:''}">${ST[st]}</span>`;
 const gl=st=>`<span class="gl ${st==='ok'?'':st}"></span>`;
 const nearTag=r=>r&&r.near?'<span class="near">기준 근접</span>':'';
 let toastT;function toast(msg){if(document.body.classList.contains('brief'))return;const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),3200)}
@@ -115,14 +115,14 @@ function srcDesc(seg,k,src){
   if(src==='obs')return seg.role==='seoul'?'업로드 파일의 속성값':(k==='w'?'OpenStreetMap 폭 태그 — 지장물을 뺀 유효 폭은 현장 확인 필요':'OpenStreetMap 태그 값');
   if(src==='est')return '고도 API(약 90m 격자)로 계산한 구간 평균 경사 추정값 — 구간 안의 최대 종단경사는 실측 필요';
   if(src==='plan')return '개선 시나리오 계획값 — 실제 확인값 아님';
-  if(src==='demo')return '시연용 가상값 — 실제 운행환경 값이 아님';
+  if(src==='demo')return '데모용 샘플 데이터 — 실제 구축 시 확보 데이터·현장 실측으로 대체';
   return '미확인 — 현장조사 또는 자료 확보 필요';}
 function noteOf(seg){const r=judge(seg),a=[];if(seg.kind&&seg.kind!=='sidewalk')a.push('공간 유형: '+KIND[seg.kind]);
   if(seg.road)a.push('도로에 딸린 보도로, 지도에는 차도 중심선 위치로 근사해 표시');
   if(DS.kind==='demo'&&D.notes&&D.notes[seg.id]&&D.notes[seg.id]!=='특이사항 없음')a.push('[가상 서사] '+D.notes[seg.id]);
-  r.fails.forEach(f=>a.push(`${KN[f.k]} ${f.k==='w'?'기준 미달':f.k==='o'?'있음':'기준 초과'} — 원인은 현장 확인 필요${r.v.src[f.k]==='demo'?' (값 자체가 가상)':''}`));
+  r.fails.forEach(f=>a.push(`${KN[f.k]} ${f.k==='w'?'기준 미달':f.k==='o'?'있음':'기준 초과'} — 원인은 현장 확인 필요${r.v.src[f.k]==='demo'?' (샘플 데이터 기준)':''}`));
   r.unks.forEach(k=>a.push(`${KN[k]} 미확인 — 현장조사 필요`));
   return a.length?a.join(' · '):'특이사항 없음'}
 function trustMix(ids,res){const m={real:0,est:0,demo:0};ids.forEach(i=>{const t=res[i].trust,l=BYID[i].len;if(t==='field'||t==='obs')m.real+=l;else if(t==='est')m.est+=l;else m.demo+=l});return m}
 function modeLabel(){if(DS.kind==='demo')return ['시연 모드','가상 개념도 · 모든 속성이 가상값'];
-  return S.dataMode==='real'?['실데이터 모드','확보·추정 값만 사용 · 없는 값은 미확인']:['시연 모드','실제 지도 + 없는 속성은 가상값으로 채움']}
+  return ['데모 데이터 활용','보행 네트워크·경사는 공개 데이터, 폭·단차·장애물은 샘플 데이터']}
