@@ -51,6 +51,7 @@ async function flow(key,force,noNav){
   catch(e){clearInterval(timer);if(tok!==S._loadTok)return;
     pill(`<b style="color:var(--bad)">실제 지도 데이터를 불러오지 못했습니다</b><span>${esc(e.message||'네트워크 오류')}</span><button class="btn sm" data-act="retry">다시 시도</button><button class="btn sm ghost" data-act="cancelLoad">닫기</button>`,'err')}}
 async function makeReportFile(){
+  if(DS.key==='seoul:all'&&/^https?:$/.test(location.protocol)){const a=document.createElement('a');a.href='seoul-report.html';a.download='robot-env-seoul-report.html';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),500);toast('서울 전체 데이터를 넣은 보고용 HTML을 내려받습니다(기본 운행조건 기준)');return}
   const areas=Object.values(REAL).filter(d=>d&&d.kind==='real'&&d.segs&&d.segs.length);
   if(!areas.length){toast('먼저 ‘실제 지도’에서 보고할 지역을 한 번 불러와 주세요');return}
   persistSurvey();
@@ -129,7 +130,6 @@ async function boot(){
     if(t.dataset.go&&!(t.dataset.act&&t.dataset.act==='cart')){if(location.hash!==t.dataset.go)location.hash=t.dataset.go;else render()}
   });
   $('#settingsBtn').onclick=e=>{e.stopPropagation();$('#pop').classList.toggle('on')};
-  $('#pop').onclick=e=>e.stopPropagation();
   document.addEventListener('click',e=>{if(!e.target.closest('#settingsBtn')&&!e.target.closest('#pop')&&!e.target.closest('[data-act="theme"]'))$('#pop').classList.remove('on')});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&route().p[0]==='brief'){location.hash='#/sites';return}if(e.key==='Escape'){closeModal();$('#pop').classList.remove('on')}});
   document.addEventListener('change',e=>{
