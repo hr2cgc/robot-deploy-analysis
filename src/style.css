@@ -561,3 +561,18 @@ select option:checked{background:var(--btn-bg);color:var(--btn-fg)}
 .bf-site:hover{background:var(--line2)}
 .bf-site.sel{border:1px solid var(--text);background:var(--hover)}
 #page.mapmode .bf-map{pointer-events:auto}
+/* 이용 안내 팝업 정리 */
+.dlg:has(.gd){width:620px;padding:24px 28px 10px}
+.gd-h{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.gd-h h3{font-size:19px;margin:0}
+.gd-x{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.gd-x:hover{color:var(--text);background:var(--line2)}
+.gd{max-height:calc(100vh - 200px);padding-right:0}
+.gd section{padding:18px 0;border-bottom:1px solid var(--line2)}
+.gd section:last-child{border-bottom:0;padding-bottom:16px}
+.gd h4{font-size:15px;margin:0 0 10px}
+.gd p{font-size:14px;line-height:1.7;margin:0}
+.gdl{grid-template-columns:132px 1fr;gap:8px 12px;align-items:center}
+.gdl dt{font-weight:600}
+.gdl dt .tag{min-width:58px;text-align:center}
+.gd-note{margin-top:12px!important}
