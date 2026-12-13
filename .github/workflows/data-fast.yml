@@ -3,12 +3,19 @@ name: 서울 보행 데이터 빠른 생성
 # 25개 구를 동시에 받아 합친 뒤 data/ 에 커밋한다(커밋되면 '앱 배포'가 자동 실행).
 on:
   workflow_dispatch:
+    inputs:
+      from_run:
+        description: '이미 받은 실행 번호에서 결과만 합치기(비우면 새로 받기)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   gu:
+    if: github.event.inputs.from_run == ''
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
@@ -36,6 +43,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: parts
+          run-id: ${{ github.event.inputs.from_run || github.run_id }}
+          github-token: ${{ github.token }}
       - name: 합치기
         run: |
           mkdir -p data
@@ -56,4 +65,4 @@ jobs:
           git config user.email "data-bot@users.noreply.github.com"
           git add data
           git diff --cached --quiet && echo "변경 없음" || git commit -m "데이터 갱신(병렬) $(date +%Y-%m-%d)"
-          git pull --rebase && git push
+          git pull --rebase -X theirs && git push
