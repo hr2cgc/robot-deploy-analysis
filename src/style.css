@@ -398,3 +398,10 @@ body.brief #attr{bottom:72px;right:540px}
 .bf-nav a:hover{color:var(--text);background:var(--line2)}.bf-nav a.on{color:var(--text);background:var(--panel-solid);font-weight:600;cursor:default}
 .bf-hr .bf-badge{flex-direction:row;gap:10px;align-items:baseline;padding-left:0}
 #page.mapmode .bf-head,#page.mapmode .bf-col,#page.mapmode .bf-foot{pointer-events:auto}
+/* 긴 ID·큰 숫자에서 글자가 세로로 쪼개지지 않게 */
+.chip{white-space:nowrap;flex:none}
+.chips{flex-wrap:wrap;row-gap:8px}
+.item .r{grid-template-columns:20px 34px max-content minmax(0,1fr) auto}
+.item .id{white-space:nowrap}
+.item .rs{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.hero .of{white-space:nowrap}
