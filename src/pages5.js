@@ -15,7 +15,7 @@ function pgSiteDetail(rid){
   const pcHTML=pc.map(x=>`<div class="fact" style="padding:14px 16px"><small><span style="color:var(--text);font-weight:700">${x.p.name}</span><span>폭 ${x.p.w}m · 경사 ${x.p.s}% · 단차 ${x.p.d}cm</span></small><div style="margin-top:8px;display:flex;align-items:center;gap:10px">${x.hit?`<span class="tag ${SCOL[x.hit.status]}">${SST[x.hit.status]}</span><span class="mono">확정 ${km2(x.hit.conf)}km</span>`:'<span class="tag bad">후보 아님</span><span class="sub">이어지는 구간이 짧음</span>'}</div></div>`).join('');
   const kc={};si.ids.forEach(i=>{const k=BYID[i].kind||'sidewalk';kc[k]=(kc[k]||0)+BYID[i].len});
   const kindLine=Object.entries(kc).map(([k,l])=>`${KIND[k]} ${km2(l)}km`).join(' · ');
-  const items=SEGS.map(s=>({seg:s,st:cur.res[s.id].st,op:si.ids.includes(s.id)?1:si.edgeBad.includes(s)?.8:.22,site:si.ids.includes(s.id)?si.key:'',sst:st,ssel:true}));
+  const IS=new Set(si.ids),EB=new Set(si.edgeBad);const items=SEGS.map(s=>({seg:s,st:cur.res[s.id].st,op:IS.has(s.id)?1:EB.has(s)?.8:.22,site:IS.has(s.id)?si.key:'',sst:st,ssel:true}));
   const under=(P,K)=>{let s='';si.ids.forEach(i=>{const sd=BYID[i],a=P(sd.a[0]*GX,sd.a[1]*GY,1.5),b=P(sd.b[0]*GX,sd.b[1]*GY,1.5);s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--${SCOL[st]})" stroke-opacity=".28" stroke-width="${58*K/.7}" stroke-linecap="round"/>`});return s};
   const mp=isoBox(780,470,items,{pad:20,padT:20,padB:20,under,focus:true});
   const lead=st==='go'?(si.unk.length?`충족 구간만으로 ${km2(si.conf)}km 규모의 연결망이 이어져 후보 조건(${(S.minLen/1000).toFixed(1)}km)을 넘습니다. 미확인 ${si.unk.length}개 구간(${lenOf(si.unk)}m)이 충족으로 확인되면 연결망이 최대 ${km2(si.maxLen)}km까지 늘어날 수 있습니다.`:`네 항목이 모두 값으로 충족돼 ${km2(si.conf)}km 규모의 연결망을 이룹니다.`)

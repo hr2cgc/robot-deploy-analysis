@@ -115,7 +115,8 @@ function pgScenarios(){
   const remain=SEGS.filter(s=>aft.res[s.id].st==='bad');
   const lgB=new Set(),lgA=new Set();bef.cs.forEach(c=>c.len===bef.largest&&c.ids.forEach(i=>lgB.add(i)));aft.cs.forEach(c=>c.len===aft.largest&&c.ids.forEach(i=>lgA.add(i)));
   const mB=isoBox(600,430,SEGS.map(s=>({seg:s,st:bef.res[s.id].st,flow:lgB.has(s.id)})),{pad:14,padT:20,padB:16});
-  const mA=isoBox(600,430,SEGS.map(s=>({seg:s,st:aft.res[s.id].st,flow:lgA.has(s.id),w:gained.includes(s)?1.4:1})),{pad:14,padT:20,padB:16});
+  const GS=new Set(gained);
+  const mA=isoBox(600,430,SEGS.map(s=>({seg:s,st:aft.res[s.id].st,flow:lgA.has(s.id),w:GS.has(s)?1.4:1})),{pad:14,padT:20,padB:16});
   const kp=(lab,a,b,f=x=>x,u='')=>`<div><div class="sub">${lab}</div><div class="bigfig" style="font-size:30px;margin-top:2px">${f(a)}<span style="font-size:16px;color:var(--muted)">${u}</span><span style="color:var(--dim);margin:0 10px;font-size:22px">→</span>${f(b)}<span style="font-size:16px;color:var(--muted)">${u}</span><span style="font-size:15px;margin-left:12px;color:var(--${b>=a?'ok':'bad'})">${b>=a?'+':'−'}${f(Math.abs(b-a))}${u}</span></div></div>`;
   const comp=(a,b)=>`<div><div class="sub">연결 덩어리</div><div class="bigfig" style="font-size:30px;margin-top:2px">${a}<span style="color:var(--dim);margin:0 10px;font-size:22px">→</span>${b}<span style="font-size:16px;color:var(--muted)">개</span></div></div>`;
   return shell([['실증 후보지','#/sites'],['개선 시나리오']],'개선 시나리오','시설 개선을 가정했을 때 운행조건 충족 예상 구간과 연결망이 얼마나 달라지는지 비교합니다. 같은 데이터·같은 운행조건으로 계산하며, 비용과 공사 가능 여부는 다루지 않습니다.',
@@ -132,12 +133,12 @@ function pgScenarios(){
 function pgScenarioDetail(key){
   const c=SCEN.find(x=>x.key===key);if(!c)return notFound('시나리오');
   const bef=compute(crit(),[]),one=compute(crit(),[key]);
-  const tgt=c.targets.map(i=>BYID[i]);
+  const tgt=c.targets.map(i=>BYID[i]),TS=new Set(c.targets);
   const v0=s=>effVals(s),v1=s=>effVals(s,[key]);
   const fmt=(s,vv)=>c.item==='w'?(vv.w==null?'미확인':vv.w.toFixed(1)+'m'):c.item==='s'?(vv.s==null?'미확인':vv.s.toFixed(1)+'%'):c.item==='d'?(vv.d==null?'미확인(실측 필요)':vv.d.toFixed(1)+'cm'):(vv.o??'미확인');
-  const mp=isoBox(780,440,SEGS.map(s=>({seg:s,st:one.res[s.id].st,op:c.targets.includes(s.id)?1:.3,w:c.targets.includes(s.id)?1.4:1})),{pad:20,padT:20,padB:20});
+  const mp=isoBox(780,440,SEGS.map(s=>({seg:s,st:one.res[s.id].st,op:TS.has(s.id)?1:.3,w:TS.has(s.id)?1.4:1})),{pad:20,padT:20,padB:20});
   return shell([['실증 후보지','#/sites'],['개선 시나리오','#/scenarios'],[c.name]],c.name,c.desc,`<button class="btn" data-go="#/scenarios">전체 시나리오</button>`,
    `<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:16px"><div class="blk" style="padding:18px 26px;display:flex;gap:52px;align-items:center"><div><div class="sub">대상 구간</div><div class="bigfig" style="font-size:30px">${tgt.length}<span style="font-size:16px;color:var(--muted)">개</span></div></div><div><div class="sub">이 시나리오만 적용 시 충족</div><div class="bigfig" style="font-size:30px">${bef.cnt.ok}<span style="color:var(--dim);margin:0 8px">→</span>${one.cnt.ok}<span style="font-size:16px;margin-left:10px;color:var(--${one.cnt.ok>=bef.cnt.ok?'ok':'bad'})">+${one.cnt.ok-bef.cnt.ok}</span></div></div><div><div class="sub">충족 구간 총연장</div><div class="bigfig" style="font-size:30px">${kmf(bef.km)}<span style="color:var(--dim);margin:0 8px">→</span>${kmf(one.km)}<span style="font-size:16px;color:var(--muted)">km</span></div></div><div style="flex:1;max-width:520px;margin-left:auto" class="note"><b>확인 필요</b><br>${c.check}</div></div>
-   <div class="blk scroll" style="flex:1;padding:6px 8px 14px"><table class="t"><thead><tr><th>구간</th><th>현재 값</th><th>가정 값</th><th>판정 변화(단독 적용)</th><th>연장</th></tr></thead><tbody>${tgt.map(s=>{const a=bef.res[s.id].st,b=one.res[s.id].st;return `<tr class="click" data-go="#/segment/${s.id}"><td class="mono"><b>${s.id}</b></td><td class="mono">${fmt(s,v0(s))}</td><td class="mono"><b>${fmt(s,v1(s))}</b></td><td>${tag(a)} <span style="margin:0 6px">→</span> ${tag(b)}${a===b?'<span class="sub" style="margin-left:8px">다른 제약이 남음</span>':''}</td><td class="mono">${s.len}m</td></tr>`}).join('')}</tbody></table></div></div>
+   <div class="blk scroll" style="flex:1;padding:6px 8px 14px"><table class="t"><thead><tr><th>구간</th><th>현재 값</th><th>가정 값</th><th>판정 변화(단독 적용)</th><th>연장</th></tr></thead><tbody>${tgt.slice(0,500).map(s=>{const a=bef.res[s.id].st,b=one.res[s.id].st;return `<tr class="click" data-go="#/segment/${s.id}"><td class="mono"><b>${s.id}</b></td><td class="mono">${fmt(s,v0(s))}</td><td class="mono"><b>${fmt(s,v1(s))}</b></td><td>${tag(a)} <span style="margin:0 6px">→</span> ${tag(b)}${a===b?'<span class="sub" style="margin-left:8px">다른 제약이 남음</span>':''}</td><td class="mono">${s.len}m</td></tr>`}).join('')}</tbody></table>${tgt.length>500?`<div class="note" style="padding:12px">대상 ${tgt.length.toLocaleString()}개 중 500개만 표시합니다.</div>`:''}</div></div>
    <div class="blk" style="width:810px;padding:14px 15px"><div style="padding:4px 8px 8px;display:flex;justify-content:space-between"><b>대상 구간 위치</b><span class="sub">밝게 표시 = 대상</span></div>${mp}</div>`);
 }
