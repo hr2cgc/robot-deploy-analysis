@@ -1,6 +1,6 @@
 name: 앱 배포
 
-# 화면(src/)을 고쳐 main 에 올리면 1~2분 안에 GitHub Pages 에 반영된다.
+# 화면(src/)을 고쳐 main 에 올리면 1~2분 안에 GitHub Pages(gh-pages 브랜치)에 반영된다.
 # 데이터는 data/ 에 커밋된 것을 그대로 쓴다(없으면 앱이 지역별 실시간 조회로 동작).
 on:
   push:
@@ -8,16 +8,14 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -28,25 +26,19 @@ jobs:
         run: |
           mkdir -p _site
           node tools/build-app.mjs _site/index.html
-          cp _site/index.html index.html
           touch _site/.nojekyll
       - name: 데이터 복사 + 오프라인 보고용 HTML
         run: |
           if [ -f data/index.json ]; then
             cp -r data _site/data
+            cp _site/index.html index.html
             node tools/make-offline.mjs _site/data _site/seoul-report.html
           else
-            echo "data/ 없음 — 데이터 갱신 워크플로를 먼저 실행하세요"
+            echo "data/ 없음 — '서울 보행 데이터 갱신'을 먼저 실행하세요"
           fi
-      - uses: actions/upload-pages-artifact@v3
+      - name: gh-pages 브랜치에 게시
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          path: _site
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./_site
+          force_orphan: true
