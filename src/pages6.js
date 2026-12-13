@@ -2,7 +2,7 @@
 function pgBrief(){
   return `<div id="tags"></div><div id="mapctl" style="display:none"></div><div id="mapload"></div><div id="attr"></div><div id="callout" style="display:none"></div>
   <header class="bf-head"><div class="bf-ht"><h1 id="bfTitle"></h1><div class="bf-sub" id="bfSub"></div></div>
-   <div class="bf-hr"><nav class="bf-nav">${NAV.map(n=>`<a class="${n[0]==='brief'?'on':''}" ${n[0]==='brief'?'':`data-go="${n[2]}"`}>${n[1]}</a>`).join('')}<a data-act="guide">이용 안내</a></nav></div></header>
+   <div class="bf-hr"><nav class="bf-nav">${NAV.map(n=>`<a class="${n[0]==='brief'?'on':''}" ${n[0]==='brief'?'':`data-go="${n[2]}"`}>${n[1]}</a>`).join('')}</nav></div></header>
   <aside class="bf-col bf-left" id="bfLeft"></aside>
   <aside class="bf-col bf-right" id="bfRight"></aside>
   <div class="bf-wait" id="bfWait"><span class="spin"></span><b>서울 25개 구 데이터를 준비하고 있습니다</b></div>`}
