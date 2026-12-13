@@ -6,6 +6,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_run:   # 데이터 커밋(봇)은 push 이벤트를 만들지 않으므로 데이터 작업 완료 후 다시 배포
+    workflows: ['서울 보행 데이터 갱신', '서울 보행 데이터 빠른 생성']
+    types: [completed]
 
 permissions:
   contents: write
