@@ -545,3 +545,4 @@ select option:checked{background:var(--btn-bg);color:var(--btn-fg)}
 .rs-big span.ok{color:var(--ok);text-decoration-color:var(--ok)}.rs-big span.unk{color:var(--unk);text-decoration-color:var(--unk)}
 /* 메뉴 시작을 지도 컨트롤(왼쪽 패널 오른쪽 가장자리 + 24px, x=420) 세로선에 맞춤 */
 .brand{width:349px;flex:none}
+.hint{text-decoration:none!important;cursor:default}
