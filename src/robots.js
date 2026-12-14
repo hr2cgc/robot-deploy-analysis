@@ -25,7 +25,7 @@ function rbNext(r,g){/* 구간 끝에 닿으면 이어진 충족 구간으로 �
   if(nb.length){const id=nb[(Math.random()*nb.length)|0],g2=rbGeo(id);if(g2){const startAtHead=rbKey(g2.pts[0])===rbKey(end);r.id=id;r.dir=startAtHead?1:-1;r.d=startAtHead?0:g2.len;return}}
   r.dir*=-1;r.d=r.dir>0?0:g.len}
 function rbTick(ts){requestAnimationFrame(rbTick);if(document.hidden)return;const on=rbOn();
-  rbChip(on&&route().p[0]==='sites');if(!on){if(RB.on){RB.on=false;RB.bots.forEach(r=>r.mk&&r.mk.remove());RB.bots=[];RB.key='';try{LM.getSource('robots').setData({type:'FeatureCollection',features:[]});LM.getSource('robotTrail').setData({type:'FeatureCollection',features:[]})}catch(e){}}RB.last=ts;return}
+  rbChip(false);if(!on){if(RB.on){RB.on=false;RB.bots.forEach(r=>r.mk&&r.mk.remove());RB.bots=[];RB.key='';try{LM.getSource('robots').setData({type:'FeatureCollection',features:[]});LM.getSource('robotTrail').setData({type:'FeatureCollection',features:[]})}catch(e){}}RB.last=ts;return}
   RB.on=true;if(ts-RB.last<33)return;const dt=Math.min(.1,(ts-RB.last)/1000);RB.last=ts;
   const z=LM.getZoom(),mpp=62000/Math.pow(2,z),v=1.4;const pts=[],trs=[];/* 실제 배송로봇 속도 1.4m/s(시속 약 5km) */
   RB.bots.forEach(r=>{let g=rbGeo(r.id);if(!g)return;
