@@ -93,7 +93,7 @@ function renderData(){
   const sel=BYID[S.sel],co=$('#callout');
   if(sel){const m=midOf(sel),rr=cur.res[S.sel];LMK.push(new maplibregl.Marker({element:tagEl(rr,sel,true),anchor:'bottom'}).setLngLat([m[1],m[0]]).addTo(LM));
     co.innerHTML=`<div class="h"><span>분석 요약 · ${sel.id}</span><span class="tag ${rr.st}">${ST[rr.st]}</span></div><p>${summaryText(rr,crit())}</p>`;co.style.display='block';positionCallout()}else co.style.display='none'}
-function flySeg(id){const s=BYID[id];if(!LM||!s||DS.kind!=='real')return;const b=new maplibregl.LngLatBounds();s.geo.forEach(p=>b.extend([p[1],p[0]]));
+function flySeg(id){const s=BYID[id];if(!LM||!s||DS.kind!=='real')return;typeof PPIN!=='undefined'&&PPIN&&(PPIN.remove(),PPIN=null);const b=new maplibregl.LngLatBounds();s.geo.forEach(p=>b.extend([p[1],p[0]]));
   LM.fitBounds(b,{padding:{left:470,right:490,top:180,bottom:150},maxZoom:17,duration:800});LM.once('moveend',positionCallout)}
 function positionCallout(){if(route().p[0]!=='analysis')return;const sel=BYID[S.sel],co=$('#callout');if(!LM||!sel||!co||DS.kind!=='real'||$('#lmap').style.display==='none')return;
   const f=$('#fit'),W=parseFloat(f.style.width)||1920,H=parseFloat(f.style.height)||1080,cw=co.offsetWidth||352,ch=co.offsetHeight||110;

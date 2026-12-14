@@ -70,7 +70,7 @@ function updSites(){if(!$('#sSum'))return;
   drawMap(cur,[],cur);
   if(DS.kind==='real'&&S._flySite!==S.site){S._flySite=S.site;flySite()}
 }
-function flySite(){const si=siteByRid(S.site);if(!si||!LM)return;const b=new maplibregl.LngLatBounds();si.ids.forEach(i=>BYID[i].geo.forEach(p=>b.extend([p[1],p[0]])));
+function flySite(){const si=siteByRid(S.site);if(!si||!LM)return;typeof PPIN!=='undefined'&&PPIN&&(PPIN.remove(),PPIN=null);const b=new maplibregl.LngLatBounds();si.ids.forEach(i=>BYID[i].geo.forEach(p=>b.extend([p[1],p[0]])));
   LM.fitBounds(b,{padding:{left:470,right:490,top:260,bottom:260},maxZoom:18,pitch:LM.getPitch(),bearing:LM.getBearing(),duration:900})}
 /* map overlay hooks */
 function siteMapInfo(){if(!['sites','brief'].includes(route().p[0])||!SL)return null;const m={};SL.sites.forEach(s=>s.ids.forEach(i=>m[i]=s));return m}
@@ -86,4 +86,4 @@ function siteMarkers(map,list){const m=siteMapInfo();if(!m)return;
   const isB=route().p[0]==='brief';SL.sites.slice(0,isB?12:40).forEach((si,ix)=>{const best=siteCenter(si);const sel=(!isB||S._bfFocus)&&si.rid===S.site;
     const e=document.createElement('div');e.className='stag-anchor';const full=isB?false:(sel||SL.sites.length<=5);e.innerHTML=`<div class="stag mk ${SCOL[si.status]}${sel?' sel':''}${full?'':' mini'}" title="후보지 ${si.key} · ${SST[si.status]}"><b>${si.key}</b>${full?`<span>${SST[si.status]}</span><em title="현재 조건 충족 – 추가 충족 시 예상">${km2(si.conf)}${si.maxLen>si.conf?'–'+km2(si.maxLen):''}km</em>`:''}</div>`;
     e.onclick=ev=>{ev.stopPropagation();pickSite(si.rid)};list.push(new maplibregl.Marker({element:e,anchor:'bottom',offset:[0,-4]}).setLngLat([best[1],best[0]]).addTo(map))})}
-function pickSite(rid){if(route().p[0]==='brief'){bfFocus(rid);return}S.site=rid;if(route().p[0]==='sites'){updSites();const el=$(`.scard.sel`);el&&el.scrollIntoView({block:'nearest'})}}
+function pickSite(rid){if(route().p[0]==='brief'){bfFocus(rid);return}S.site=rid;if(route().p[0]==='sites'){S._flySite=null;updSites();const el=$(`.scard.sel`);el&&el.scrollIntoView({block:'nearest'})}}
