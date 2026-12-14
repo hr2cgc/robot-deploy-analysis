@@ -5,7 +5,7 @@ const BASES={
   light3d:{n:'3D 밝은',att:'© OpenStreetMap contributors · OpenFreeMap'},
   gray:{n:'2D 회색',url:()=>ESRI(S.theme==='dark'?'Canvas/World_Dark_Gray_Base':'Canvas/World_Light_Gray_Base'),att:'Esri, HERE, Garmin, © OpenStreetMap contributors',max:16},
   street:{n:'일반',style:'https://tiles.openfreemap.org/styles/liberty',att:'© OpenStreetMap contributors · OpenFreeMap · OpenMapTiles'},
-  sat:{n:'위성',url:ESRI('World_Imagery'),att:'Esri, Maxar, Earthstar Geographics',max:18}
+  sat:{n:'위성',lbl:'sat',url:ESRI('World_Imagery'),att:'Esri, Maxar, Earthstar Geographics',max:18}
 };
 function baseKeys(){const k=['dark3d','light3d','gray','street','sat'];if(S.vkey)k.push('vw','vws');return k}
 function baseDef(k){
@@ -21,7 +21,7 @@ function vecStyle(dark){
               :{bg:'#e3e9f0',water:'#b5d3ee',park:'#cde8d9',land:'#edf0f4',road:'#ffffff',major:'#ffffff',path:'#aab6c4',bA:'#e1e7ee',bB:'#c2cddb',bC:'#9fb0c4',op:.97};
   const cls=(a)=>['in',['get','class'],['literal',a]];
   const rw=(a,b,c2)=>['interpolate',['exponential',1.4],['zoom'],12,['match',['get','class'],['motorway','trunk','primary'],1.2,['secondary','tertiary'],.8,.4],17,['match',['get','class'],['motorway','trunk','primary'],a,['secondary','tertiary'],b,c2],20,['match',['get','class'],['motorway','trunk','primary'],a*4,['secondary','tertiary'],b*4,c2*4]];
-  return {version:8,sources:{om:{type:'vector',url:'https://tiles.openfreemap.org/planet'}},layers:[
+  return {version:8,glyphs:GLY,sources:{om:OMS},layers:[
    {id:'bg',type:'background',paint:{'background-color':c.bg}},
    {id:'land',type:'fill',source:'om','source-layer':'landuse',paint:{'fill-color':c.land}},
    {id:'wood',type:'fill',source:'om','source-layer':'landcover',filter:cls(['wood','grass']),paint:{'fill-color':c.park,'fill-opacity':.8}},
@@ -29,9 +29,24 @@ function vecStyle(dark){
    {id:'water',type:'fill',source:'om','source-layer':'water',paint:{'fill-color':c.water}},
    {id:'road',type:'line',source:'om','source-layer':'transportation',filter:['!',cls(['rail','transit','path','pier','ferry'])],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['match',['get','class'],['motorway','trunk','primary','secondary'],c.major,c.road],'line-width':rw(10,7,4)}},
    {id:'path',type:'line',source:'om','source-layer':'transportation',filter:cls(['path']),paint:{'line-color':c.path,'line-width':['interpolate',['linear'],['zoom'],15,.5,19,2.5],'line-dasharray':[2,2]}},
-   {id:'bld',type:'fill-extrusion',source:'om','source-layer':'building',minzoom:14,paint:{'fill-extrusion-color':['interpolate',['linear'],['max',['coalesce',['get','render_height'],6],6],6,c.bA,40,c.bB,160,c.bC],'fill-extrusion-height':['max',['coalesce',['get','render_height'],6],6],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':c.op}}
+   {id:'bld',type:'fill-extrusion',source:'om','source-layer':'building',minzoom:14,paint:{'fill-extrusion-color':['interpolate',['linear'],['max',['coalesce',['get','render_height'],6],6],6,c.bA,40,c.bB,160,c.bC],'fill-extrusion-height':['max',['coalesce',['get','render_height'],6],6],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':c.op}},
+   ...lblLayers(dark?'dark':'light')
   ]}}
-function rasterStyle(d){const u=typeof d.url==='function'?d.url():d.url;return {version:8,sources:{r:{type:'raster',tiles:[u],tileSize:256,maxzoom:d.max||19}},layers:[{id:'bg',type:'background',paint:{'background-color':S.theme==='dark'?'#0b0f14':'#e6ebf1'}},{id:'r',type:'raster',source:'r'}]}}
+const OMS={type:'vector',url:'https://tiles.openfreemap.org/planet'},GLY='https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf';
+const LBLIDS=['lbl-road','lbl-poi','lbl-place-s','lbl-place-m','lbl-place-l'];
+function lblLayers(t){/* t: dark|light|sat */
+  const fc=t==='light'?'#334155':t==='sat'?'#ffffff':'#c7d3e0',hc=t==='light'?'rgba(255,255,255,.92)':'rgba(4,8,14,.88)',hw=t==='sat'?1.6:1.3;
+  const nm=['coalesce',['get','name:ko'],['get','name']],F=['Noto Sans Regular'],FB=['Noto Sans Bold'];
+  const pc=a=>['in',['get','class'],['literal',a]];
+  return [
+   {id:'lbl-road',type:'symbol',source:'om','source-layer':'transportation_name',minzoom:15,filter:['!',pc(['rail','transit','path','service','track'])],layout:{'symbol-placement':'line','text-field':nm,'text-font':F,'text-size':12,'text-max-angle':30,'symbol-spacing':320},paint:{'text-color':fc,'text-halo-color':hc,'text-halo-width':hw,'text-opacity':.85}},
+   {id:'lbl-poi',type:'symbol',source:'om','source-layer':'poi',minzoom:14,filter:['any',['==',['get','subclass'],'subway'],['==',['get','class'],'railway'],['all',pc(['park','college','school','hospital','town_hall','stadium']),['<=',['coalesce',['get','rank'],99],12]]],layout:{'text-field':nm,'text-font':F,'text-size':['interpolate',['linear'],['zoom'],14,12,17,14],'text-max-width':8,'text-padding':6},paint:{'text-color':fc,'text-halo-color':hc,'text-halo-width':hw}},
+   {id:'lbl-place-s',type:'symbol',source:'om','source-layer':'place',minzoom:13,filter:pc(['neighbourhood','quarter']),layout:{'text-field':nm,'text-font':F,'text-size':['interpolate',['linear'],['zoom'],13,12,16,14],'text-padding':8},paint:{'text-color':fc,'text-halo-color':hc,'text-halo-width':hw,'text-opacity':.9}},
+   {id:'lbl-place-m',type:'symbol',source:'om','source-layer':'place',minzoom:11,maxzoom:16,filter:pc(['suburb','town','village']),layout:{'text-field':nm,'text-font':FB,'text-size':['interpolate',['linear'],['zoom'],11,13,15,16],'text-padding':10},paint:{'text-color':fc,'text-halo-color':hc,'text-halo-width':hw+.2}},
+   {id:'lbl-place-l',type:'symbol',source:'om','source-layer':'place',maxzoom:12,filter:pc(['city']),layout:{'text-field':nm,'text-font':FB,'text-size':16},paint:{'text-color':fc,'text-halo-color':hc,'text-halo-width':hw+.2}}
+  ]}
+function lblTop(map){LBLIDS.forEach(id=>{try{map.getLayer(id)&&map.moveLayer(id)}catch(e){}})}
+function rasterStyle(d){const u=typeof d.url==='function'?d.url():d.url;const lb=d.lbl?lblLayers(d.lbl):[];return {version:8,...(lb.length?{glyphs:GLY}:{}),sources:{r:{type:'raster',tiles:[u],tileSize:256,maxzoom:d.max||19},...(lb.length?{om:OMS}:{})},layers:[{id:'bg',type:'background',paint:{'background-color':S.theme==='dark'?'#0b0f14':'#e6ebf1'}},{id:'r',type:'raster',source:'r'},...lb]}}
 function styleFor(k){if(k==='dark3d')return vecStyle(true);if(k==='light3d')return vecStyle(false);const d=baseDef(k);if(d.style)return d.style;return rasterStyle(d)}
 const segFC=items=>({type:'FeatureCollection',features:items.map(it=>({type:'Feature',geometry:{type:'LineString',coordinates:it.seg.geo.map(p=>[p[1],p[0]])},properties:{site:it.site||'',sst:it.sst||'',ssel:it.ssel?1:0,id:it.seg.id,st:it.st,flow:it.flow?1:0,sel:it.sel?1:0,chg:it.chg?1:0,op:it.op??1}}))});
 const FLOWSEQ=[[0,4,3],[.5,4,2.5],[1,4,2],[1.5,4,1.5],[2,4,1],[2.5,4,.5],[3,4,0],[0,.5,3,3.5],[0,1,3,3],[0,1.5,3,2.5],[0,2,3,2],[0,2.5,3,1.5],[0,3,3,1],[0,3.5,3,.5]];
@@ -51,9 +66,10 @@ function addSegLayers(map,fc){
   map.addLayer({id:'seg-unk',type:'line',source:'segs',filter:['==',['get','st'],'unk'],layout:{'line-join':'round'},paint:{'line-color':c.unk,'line-width':zw(4,12),'line-dasharray':[2,1.3],'line-opacity':['get','op']}});
   map.addLayer({id:'seg-flow',type:'line',source:'segs',filter:['all',['==',['get','st'],'ok'],['==',['get','flow'],1]],layout:{'line-join':'round'},paint:{'line-color':'#ffffff','line-width':zw(1.4,4),'line-dasharray':FLOWSEQ[0],'line-opacity':.9}});
   map.addLayer({id:'seg-hit',type:'line',source:'segs',layout:cap,paint:{'line-color':'#000','line-width':['interpolate',['linear'],['zoom'],10,6,14,28],'line-opacity':0}});
+  lblTop(map);
 }
 let LM=null,LREADY=false,LDATA=null,LMK=[],FSTEP=0,LBASEK=null;
-function mkMap(el,k,opt={}){return new maplibregl.Map({container:el,style:styleFor(k),center:opt.center||(AREAS[S.areaKey]||AREAS['fav:cgc']).c.slice().reverse(),zoom:opt.zoom||16,pitch:opt.pitch??0,bearing:opt.bearing??0,maxPitch:78,attributionControl:false,antialias:true,interactive:opt.interactive!==false,fadeDuration:0})}
+function mkMap(el,k,opt={}){return new maplibregl.Map({container:el,localIdeographFontFamily:"'Pretendard Variable','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif",style:styleFor(k),center:opt.center||(AREAS[S.areaKey]||AREAS['fav:cgc']).c.slice().reverse(),zoom:opt.zoom||16,pitch:opt.pitch??0,bearing:opt.bearing??0,maxPitch:78,attributionControl:false,antialias:true,interactive:opt.interactive!==false,fadeDuration:0})}
 function initLeaflet(){
   if(LM||typeof maplibregl==='undefined')return;
   try{LM=mkMap('lmap',curBase(),{pitch:S.pitch,bearing:S.pitch?-25:0})}catch(e){S.view='iso';toast('이 브라우저에서 3D 지도를 켤 수 없어 개념도로 표시합니다');LM=null;return}
