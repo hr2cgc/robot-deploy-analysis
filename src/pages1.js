@@ -19,7 +19,7 @@ function pgAnalysis(){
   return `<div id="tags"></div><div id="mapctl"></div><div id="mapload"></div><div id="attr"></div><div id="callout"></div>${condPanel()}
   <aside class="panel" id="right">${resTabs('analysis')}<div class="rsum" id="aSum"></div>
     <div class="rtools"><div class="chips" id="chips"></div><select id="sortSel" class="field" aria-label="정렬"><option value="id">ID순</option><option value="state">상태순</option><option value="len">연장순</option></select></div>
-    <div class="list" id="list"></div>${rFoot()}</aside>
+    <div class="list" id="list"></div></aside>
   <div id="maplegend" class="panel">
     ${[['ok','충족'],['bad','제약'],['unk','미확인'],['flow','최대 연결망']].map(([k,n])=>`<div class="lyr" data-act="layer" data-arg="${k}" role="checkbox" aria-checked="${S.layers[k]}"><span class="cb ${S.layers[k]?'on':''}"></span>${k==='flow'?'<i class="gl flowk"></i>':'<i class="gl '+(k==='ok'?'':k)+'"></i>'}<span>${n}</span></div>`).join('')}
   </div>`;
