@@ -48,7 +48,7 @@ function rangeBar(si,scale){const a=si.conf/scale*100,b=si.maxLen/scale*100;
   return `<div class="rb"><i class="c" style="width:${a}%"></i>${b-a>0.3?`<i class="m" style="left:${a}%;width:${b-a}%"></i>`:''}<u style="left:${S.minLen/scale*100}%" title="최소 연결망 규모 ${S.minLen}m"></u></div>`}
 function orgName(){return ORGS[(S.setup&&S.setup.org)||'sisul'][0]}
 function pgSites(){
-  return `<div id="tags"></div><div id="mapctl"></div><div id="mapload"></div><div id="attr"></div><div id="callout"></div>${condPanel()}
+  return `<div id="tags"></div><div id="mapbar"><div id="mapctl"></div>${DS.kind==='real'?searchHTML():''}</div><div id="mapload"></div><div id="attr"></div><div id="callout"></div>${condPanel()}
   <aside class="panel" id="right">${resTabs('sites')}<div class="rsum" id="sSum"></div><div class="list" id="sList"></div>${rFoot()}</aside>`}
 function siteCard(si,scale,sel){
   const st=si.status;

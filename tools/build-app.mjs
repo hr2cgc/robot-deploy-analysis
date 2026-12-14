@@ -2,7 +2,7 @@
 import fs from 'node:fs/promises';
 const out = process.argv[2] || 'index.html';
 const S = f => fs.readFile('src/' + f, 'utf8');
-const ORDER = ['core.js','iso.js','real.js','real_map.js','pages1.js','pages2.js','pages3.js','pages4.js','sites.js','cond.js','guide.js','pages5.js','pages6.js','main.js'];
+const ORDER = ['core.js','iso.js','real.js','real_map.js','pages1.js','pages2.js','pages3.js','pages4.js','sites.js','cond.js','guide.js','search.js','pages5.js','pages6.js','main.js'];
 let shell = await S('shell.html');
 const css = (await S('maplibre.css')) + (await S('style.css'));
 const js = (await Promise.all(ORDER.map(S))).join('\n');

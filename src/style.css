@@ -576,3 +576,23 @@ select option:checked{background:var(--btn-bg);color:var(--btn-fg)}
 .gdl dt{font-weight:600}
 .gdl dt .tag{min-width:58px;text-align:center}
 .gd-note{margin-top:12px!important}
+/* 지도 검색 */
+#mapbar{position:absolute;left:420px;top:92px;z-index:13;display:flex;gap:10px;align-items:flex-start}
+#mapbar #mapctl{position:static}
+.msearch{position:relative;width:300px;pointer-events:auto}
+.msearch input{width:100%;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(12px);box-shadow:var(--shadow);color:var(--text);font:inherit;font-size:14px;padding:0 14px 0 36px;outline:0}
+.msearch input::placeholder{color:var(--dim)}
+.msearch input:focus{border-color:var(--muted)}
+.msearch input::-webkit-search-cancel-button{filter:invert(.6)}
+.ms-i{position:absolute;left:13px;top:12px;color:var(--muted);pointer-events:none;z-index:2}
+.ms-list{display:none;position:absolute;left:0;top:46px;width:360px;max-height:420px;overflow:auto;border-radius:12px;border:1px solid var(--line);background:var(--panel-solid);box-shadow:var(--shadow);padding:6px}
+.ms-list.on{display:block}
+.ms-r{display:flex;gap:12px;align-items:center;padding:9px 10px;border-radius:9px;cursor:pointer}
+.ms-r.on,.ms-r:hover{background:var(--line2)}
+.ms-k{flex:none;width:30px;height:30px;border-radius:8px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--muted)}
+.ms-k.ok{color:var(--ok);border-color:var(--ok)}.ms-k.unk{color:var(--unk);border-color:var(--unk);border-style:dashed}
+.ms-t{display:flex;flex-direction:column;min-width:0}
+.ms-t b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms-t small{font-size:14px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms-empty{padding:12px;font-size:14px;color:var(--muted)}
+#page.mapmode #mapbar .msearch{pointer-events:auto}

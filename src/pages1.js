@@ -16,7 +16,7 @@ function summaryText(r,c){
   return t;
 }
 function pgAnalysis(){
-  return `<div id="tags"></div><div id="mapctl"></div><div id="mapload"></div><div id="attr"></div><div id="callout"></div>${condPanel()}
+  return `<div id="tags"></div><div id="mapbar"><div id="mapctl"></div>${DS.kind==='real'?searchHTML():''}</div><div id="mapload"></div><div id="attr"></div><div id="callout"></div>${condPanel()}
   <aside class="panel" id="right">${resTabs('analysis')}<div class="rsum" id="aSum"></div>
     <div class="rtools"><div class="chips" id="chips"></div><select id="sortSel" class="field" aria-label="정렬"><option value="id">ID순</option><option value="state">상태순</option><option value="len">연장순</option></select></div>
     <div class="list" id="list"></div></aside>

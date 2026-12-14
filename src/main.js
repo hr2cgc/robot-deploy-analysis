@@ -25,8 +25,8 @@ function render(){
   }
   $pg.innerHTML=h;$pg.classList.toggle('mapmode',map);
   if(pg==='brief'){S._briefFit=null;S._bfFocus=false;updBrief()}
-  else if(pg==='sites'){S._flySite=null;updSites()}
-  else if(map){updAnalysis();const sl=$('#sortSel');sl.onchange=()=>{S.sort=sl.value;updAnalysis()};
+  else if(pg==='sites'){S._flySite=null;updSites();searchBind()}
+  else if(map){updAnalysis();searchBind();const sl=$('#sortSel');sl.onchange=()=>{S.sort=sl.value;updAnalysis()};
     const el=$(`.item[data-id="${S.sel}"]`);el&&el.scrollIntoView({block:'nearest'})}
   if(!map)miniInit();
 }
