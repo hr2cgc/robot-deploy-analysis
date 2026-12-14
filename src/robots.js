@@ -27,11 +27,16 @@ function rbNext(r,g){/* 구간 끝에 닿으면 이어진 충족 구간으로 �
 function rbTick(ts){requestAnimationFrame(rbTick);if(document.hidden)return;const on=rbOn();
   rbChip(on&&route().p[0]==='sites');if(!on){if(RB.on){RB.on=false;RB.bots.forEach(r=>r.mk&&r.mk.remove());RB.bots=[];RB.key='';try{LM.getSource('robots').setData({type:'FeatureCollection',features:[]});LM.getSource('robotTrail').setData({type:'FeatureCollection',features:[]})}catch(e){}}RB.last=ts;return}
   RB.on=true;if(ts-RB.last<33)return;const dt=Math.min(.1,(ts-RB.last)/1000);RB.last=ts;
-  const z=LM.getZoom(),mpp=62000/Math.pow(2,z),v=38*mpp;const pts=[],trs=[];
-  RB.bots.forEach(r=>{let g=rbGeo(r.id);if(!g)return;r.d+=r.dir*v*r.sp*dt;let k=0;while((r.d<0||r.d>g.len)&&k++<4){const over=r.d<0?-r.d:r.d-g.len;rbNext(r,g);g=rbGeo(r.id);r.d+=r.dir*over}
-    r.d=Math.max(0,Math.min(g.len,r.d));const p=rbAt(g,r.d),q=rbAt(g,Math.max(0,Math.min(g.len,r.d+r.dir*Math.max(2,mpp*6))));
-    const kx=Math.cos(p[1]*Math.PI/180),hd=Math.atan2((q[0]-p[0])*kx,q[1]-p[1])*180/Math.PI;if(r.mk){r.mk.setLngLat(p);if(Math.hypot(q[0]-p[0],q[1]-p[1])>1e-9)r.mk.setRotation(hd)}
-    r.trail.push(p);if(r.trail.length>45)r.trail.shift();
+  const z=LM.getZoom(),mpp=62000/Math.pow(2,z),v=Math.max(1.4,16*mpp);const pts=[],trs=[];/* 화면 기준 약 11px/s, 실제 속도(1.4m/s) 이하로는 느려지지 않음 */
+  RB.bots.forEach(r=>{let g=rbGeo(r.id);if(!g)return;
+    if(r.wait>0){r.wait-=dt;r.acc=0}else{r.acc=Math.min(1,(r.acc||0)+dt/1.2)}/* 갈림길에서 잠깐 멈췄다가 천천히 출발 */
+    const ease=r.acc*r.acc*(3-2*r.acc);r.d+=r.dir*v*ease*dt;
+    if(r.d<0||r.d>g.len){const over=Math.min(r.d<0?-r.d:r.d-g.len,1);rbNext(r,g);g=rbGeo(r.id);r.d+=r.dir*over;r.wait=.9;r.acc=0}
+    r.d=Math.max(0,Math.min(g.len,r.d));const p=rbAt(g,r.d),q=rbAt(g,Math.max(0,Math.min(g.len,r.d+r.dir*Math.max(1.5,mpp*8))));
+    const kx=Math.cos(p[1]*Math.PI/180);if(Math.hypot(q[0]-p[0],q[1]-p[1])>1e-9){const hd=Math.atan2((q[0]-p[0])*kx,q[1]-p[1])*180/Math.PI;
+      if(r.hd==null)r.hd=hd;let df=((hd-r.hd+540)%360)-180;r.hd+=df*Math.min(1,dt*3)}/* 방향은 부드럽게 돈다 */
+    if(r.mk){r.mk.setLngLat(p);r.mk.setRotation(r.hd||0)}
+    const lt=r.trail[r.trail.length-1];if(!lt||Math.hypot((p[0]-lt[0])*kx,p[1]-lt[1])*111000>mpp*3){r.trail.push(p);if(r.trail.length>40)r.trail.shift()}
     if(r.trail.length>2)trs.push({type:'Feature',geometry:{type:'LineString',coordinates:r.trail.slice()},properties:{}})});
   try{LM.getSource('robots').setData({type:'FeatureCollection',features:pts});LM.getSource('robotTrail').setData({type:'FeatureCollection',features:trs})}catch(e){}}
 function addRobotLayers(map){const c=CV();if(map.getSource('robots'))return;
