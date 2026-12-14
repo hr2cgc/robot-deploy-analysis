@@ -21,7 +21,7 @@ function pgAnalysis(){
     <div class="rtools"><div class="chips" id="chips"></div><select id="sortSel" class="field" aria-label="정렬"><option value="id">ID순</option><option value="state">상태순</option><option value="len">연장순</option></select></div>
     <div class="list" id="list"></div></aside>
   <div id="maplegend" class="panel">
-    ${[['ok','충족'],['bad','제약'],['unk','미확인'],['flow','최대 연결망']].map(([k,n])=>`<div class="lyr" data-act="layer" data-arg="${k}" role="checkbox" aria-checked="${S.layers[k]}"><span class="cb ${S.layers[k]?'on':''}"></span>${k==='flow'?'<i class="gl flowk"></i>':'<i class="gl '+(k==='ok'?'':k)+'"></i>'}<span>${n}</span></div>`).join('')}
+    ${[['ok','충족'],['bad','제약'],['unk','미확인'],['flow','최대 연결망'],['robot','로봇 이동']].map(([k,n])=>{const v=S.layers[k]!==false;return `<div class="lyr" data-act="layer" data-arg="${k}" role="checkbox" aria-checked="${v}"><span class="cb ${v?'on':''}"></span>${k==='flow'?'<i class="gl flowk"></i>':k==='robot'?'<i class="gl robotk"></i>':'<i class="gl '+(k==='ok'?'':k)+'"></i>'}<span>${n}</span></div>`}).join('')}
   </div>`;
 }
 let LAST=null;

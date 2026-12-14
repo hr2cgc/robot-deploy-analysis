@@ -68,7 +68,7 @@ function addSegLayers(map,fc){
   map.addLayer({id:'seg-unk',type:'line',source:'segs',filter:['==',['get','st'],'unk'],layout:{'line-join':'round'},paint:{'line-color':c.unk,'line-width':zw(4,12),'line-dasharray':[2,1.3],'line-opacity':['get','op']}});
   map.addLayer({id:'seg-flow',type:'line',source:'segs',filter:['all',['==',['get','st'],'ok'],['==',['get','flow'],1]],layout:{'line-join':'round'},paint:{'line-color':'#ffffff','line-width':zw(1.4,4),'line-dasharray':FLOWSEQ[0],'line-opacity':.9}});
   map.addLayer({id:'seg-hit',type:'line',source:'segs',layout:cap,paint:{'line-color':'#000','line-width':['interpolate',['linear'],['zoom'],10,6,14,28],'line-opacity':0}});
-  lblTop(map);
+  addRobotLayers(map);lblTop(map);
 }
 let LM=null,LREADY=false,LDATA=null,LMK=[],FSTEP=0,LBASEK=null;
 function mkMap(el,k,opt={}){return new maplibregl.Map({container:el,localIdeographFontFamily:"'Pretendard Variable','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif",style:styleFor(k),center:opt.center||(AREAS[S.areaKey]||AREAS['fav:cgc']).c.slice().reverse(),zoom:opt.zoom||16,pitch:opt.pitch??0,bearing:opt.bearing??0,maxPitch:78,attributionControl:false,antialias:true,interactive:opt.interactive!==false,fadeDuration:0})}
@@ -100,7 +100,7 @@ function renderData(){
   const lg=new Set();cur.cs.forEach(c=>{if(c.len===cur.largest)c.ids.forEach(i=>lg.add(i))});
   const sm=siteMapInfo(),SM=!!sm;
   const items=SEGS.filter(s=>S.layers[cur.res[s.id].st]).map(s=>{const si=sm&&sm[s.id];return {seg:s,st:cur.res[s.id].st,flow:S.layers.flow&&lg.has(s.id),sel:!SM&&s.id===S.sel,chg:mods.length&&bef.res[s.id].st!==cur.res[s.id].st,op:SM&&!si?.35:1,site:si?si.key:'',sst:si?si.status:'',ssel:si&&(route().p[0]!=='brief'||S._bfFocus)&&si.rid===S.site}});
-  LM.getSource('segs').setData(segFC(items));
+  LM.getSource('segs').setData(segFC(items));robotPool(items);robotsInit();
   LM.getSource('excl').setData(segFC(EXCL.map(s=>({seg:s,st:'x'}))));
   const bb=DS.key==='seoul:all'?(S.scope&&S.scope.bbox||null):(DS.area&&DS.area.bbox&&DS.range!=='admin'?DS.area.bbox:null);LM.getSource('range').setData({type:'FeatureCollection',features:bb?[{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:[[bb[1],bb[0]],[bb[3],bb[0]],[bb[3],bb[2]],[bb[1],bb[2]],[bb[1],bb[0]]]}}]:[]});
   LMK.forEach(m=>m.remove());LMK=[];
