@@ -17,9 +17,9 @@ function rbFill(){if(!LM||!RB.pool||!RB.pool.length||RB.bots.length)return;
   const ids=RB.pool.slice().sort((x,y)=>BYID[y].len-BYID[x].len);const n=Math.min(2,ids.length);
   for(let k=0;k<n;k++){const id=ids[k*Math.floor(ids.length/n)]||ids[0],g=rbGeo(id);if(!g)continue;
     const el=document.createElement('div');el.className='robot';el.innerHTML=ROBOT_SVG;
-    const mk=new maplibregl.Marker({element:el,rotationAlignment:'map',pitchAlignment:'viewport'}).setLngLat(g.pts[0]).addTo(LM);
+    const mk=new maplibregl.Marker({element:el,rotationAlignment:'map',pitchAlignment:'map'}).setLngLat(g.pts[0]).addTo(LM);
     RB.bots.push({id,d:g.len*(k?.6:.2),dir:k?-1:1,trail:[],sp:1,mk})}}
-const ROBOT_SVG=`<svg viewBox="0 0 40 40" width="40" height="40"><circle class="rb-ring" cx="20" cy="20" r="17"/><rect x="7" y="10" width="5" height="20" rx="2" fill="#0b1220"/><rect x="28" y="10" width="5" height="20" rx="2" fill="#0b1220"/><rect x="10" y="8" width="20" height="24" rx="6" fill="#f4f7fa" stroke="#3DDC97" stroke-width="2"/><rect x="13" y="10.5" width="14" height="4" rx="2" fill="#3DDC97"/><circle cx="20" cy="23" r="3" fill="#0b1220"/></svg>`;
+const ROBOT_SVG=`<svg viewBox="0 0 20 24" width="20" height="24"><rect x="2" y="2" width="16" height="20" rx="5" fill="#0e1622" stroke="#3DDC97" stroke-width="1.6"/><rect x="6" y="4.5" width="8" height="2.4" rx="1.2" fill="#eafff5"/><circle cx="10" cy="14" r="2.2" fill="#3DDC97"/></svg>`;
 function rbNext(r,g){/* 구간 끝에 닿으면 이어진 충족 구간으로 넘어가고, 없으면 되돌아간다 */
   const end=r.dir>0?g.pts[g.pts.length-1]:g.pts[0],nb=(RB.ends.get(rbKey(end))||[]).filter(i=>i!==r.id);
   if(nb.length){const id=nb[(Math.random()*nb.length)|0],g2=rbGeo(id);if(g2){const startAtHead=rbKey(g2.pts[0])===rbKey(end);r.id=id;r.dir=startAtHead?1:-1;r.d=startAtHead?0:g2.len;return}}
@@ -27,15 +27,15 @@ function rbNext(r,g){/* 구간 끝에 닿으면 이어진 충족 구간으로 �
 function rbTick(ts){requestAnimationFrame(rbTick);if(document.hidden)return;const on=rbOn();
   rbChip(on&&route().p[0]==='sites');if(!on){if(RB.on){RB.on=false;RB.bots.forEach(r=>r.mk&&r.mk.remove());RB.bots=[];RB.key='';try{LM.getSource('robots').setData({type:'FeatureCollection',features:[]});LM.getSource('robotTrail').setData({type:'FeatureCollection',features:[]})}catch(e){}}RB.last=ts;return}
   RB.on=true;if(ts-RB.last<33)return;const dt=Math.min(.1,(ts-RB.last)/1000);RB.last=ts;
-  const z=LM.getZoom(),mpp=62000/Math.pow(2,z),v=70*mpp;const pts=[],trs=[];
+  const z=LM.getZoom(),mpp=62000/Math.pow(2,z),v=38*mpp;const pts=[],trs=[];
   RB.bots.forEach(r=>{let g=rbGeo(r.id);if(!g)return;r.d+=r.dir*v*r.sp*dt;let k=0;while((r.d<0||r.d>g.len)&&k++<4){const over=r.d<0?-r.d:r.d-g.len;rbNext(r,g);g=rbGeo(r.id);r.d+=r.dir*over}
     r.d=Math.max(0,Math.min(g.len,r.d));const p=rbAt(g,r.d),q=rbAt(g,Math.max(0,Math.min(g.len,r.d+r.dir*Math.max(2,mpp*6))));
     const kx=Math.cos(p[1]*Math.PI/180),hd=Math.atan2((q[0]-p[0])*kx,q[1]-p[1])*180/Math.PI;if(r.mk){r.mk.setLngLat(p);if(Math.hypot(q[0]-p[0],q[1]-p[1])>1e-9)r.mk.setRotation(hd)}
-    r.trail.push(p);if(r.trail.length>90)r.trail.shift();
+    r.trail.push(p);if(r.trail.length>45)r.trail.shift();
     if(r.trail.length>2)trs.push({type:'Feature',geometry:{type:'LineString',coordinates:r.trail.slice()},properties:{}})});
   try{LM.getSource('robots').setData({type:'FeatureCollection',features:pts});LM.getSource('robotTrail').setData({type:'FeatureCollection',features:trs})}catch(e){}}
 function addRobotLayers(map){const c=CV();if(map.getSource('robots'))return;
   map.addSource('robotTrail',{type:'geojson',data:{type:'FeatureCollection',features:[]},lineMetrics:true});
   map.addSource('robots',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
-  map.addLayer({id:'robot-trail',type:'line',source:'robotTrail',layout:{'line-cap':'round','line-join':'round'},paint:{'line-width':['interpolate',['linear'],['zoom'],10,3,14,5,17,9],'line-blur':1,'line-gradient':['interpolate',['linear'],['line-progress'],0,'rgba(61,220,151,0)',.6,'rgba(61,220,151,.55)',1,'rgba(220,255,240,.95)']}});}
+  map.addLayer({id:'robot-trail',type:'line',source:'robotTrail',layout:{'line-cap':'round','line-join':'round'},paint:{'line-width':['interpolate',['linear'],['zoom'],10,1.5,14,2.5,17,4],'line-gradient':['interpolate',['linear'],['line-progress'],0,'rgba(61,220,151,0)',1,'rgba(61,220,151,.8)']}});}
 let RBINIT=false;function robotsInit(){if(RBINIT||!LM)return;RBINIT=true;requestAnimationFrame(rbTick)}
