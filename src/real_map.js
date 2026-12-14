@@ -98,7 +98,7 @@ function flySeg(id){const s=BYID[id];if(!LM||!s||DS.kind!=='real')return;typeof 
 function positionCallout(){if(route().p[0]!=='analysis')return;const sel=BYID[S.sel],co=$('#callout');if(!LM||!sel||!co||DS.kind!=='real'||$('#lmap').style.display==='none')return;
   const f=$('#fit'),W=parseFloat(f.style.width)||1920,H=parseFloat(f.style.height)||1080,cw=co.offsetWidth||352,ch=co.offsetHeight||110;
   const L=420,R=W-444-12,T=150,lg=$('#maplegend'),B=H-24-(lg?lg.offsetHeight+12:0)-12;
-  const m=midOf(sel),p=LM.project([m[1],m[0]]);let cx=p.x-cw-70;if(cx<L)cx=p.x+70;if(cx+cw>R)cx=R-cw;if(cx<L)cx=L;
+  const m=midOf(sel),p=LM.project([m[1],m[0]]);const off=p.x<L-20||p.x>R+20||p.y<T-40||p.y>B+20;co.style.visibility=off?'hidden':'visible';if(off)return;let cx=p.x-cw-70;if(cx<L)cx=p.x+70;if(cx+cw>R)cx=R-cw;if(cx<L)cx=L;
   let cy=p.y+24;if(cy+ch>B)cy=p.y-ch-64;cy=Math.max(T,Math.min(cy,B-ch));
   co.style.left=cx+'px';co.style.top=cy+'px'}
 /* minimaps */
