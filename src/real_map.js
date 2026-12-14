@@ -93,11 +93,13 @@ function renderData(){
   const sel=BYID[S.sel],co=$('#callout');
   if(sel){const m=midOf(sel),rr=cur.res[S.sel];LMK.push(new maplibregl.Marker({element:tagEl(rr,sel,true),anchor:'bottom'}).setLngLat([m[1],m[0]]).addTo(LM));
     co.innerHTML=`<div class="h"><span>분석 요약 · ${sel.id}</span><span class="tag ${rr.st}">${ST[rr.st]}</span></div><p>${summaryText(rr,crit())}</p>`;co.style.display='block';positionCallout()}else co.style.display='none'}
+function flySeg(id){const s=BYID[id];if(!LM||!s||DS.kind!=='real')return;const b=new maplibregl.LngLatBounds();s.geo.forEach(p=>b.extend([p[1],p[0]]));
+  LM.fitBounds(b,{padding:{left:470,right:490,top:180,bottom:150},maxZoom:17,duration:800});LM.once('moveend',positionCallout)}
 function positionCallout(){if(route().p[0]!=='analysis')return;const sel=BYID[S.sel],co=$('#callout');if(!LM||!sel||!co||DS.kind!=='real'||$('#lmap').style.display==='none')return;
   const f=$('#fit'),W=parseFloat(f.style.width)||1920,H=parseFloat(f.style.height)||1080,cw=co.offsetWidth||352,ch=co.offsetHeight||110;
   const L=420,R=W-444-12,T=150,lg=$('#maplegend'),B=H-24-(lg?lg.offsetHeight+12:0)-12;
   const m=midOf(sel),p=LM.project([m[1],m[0]]);let cx=p.x-cw-70;if(cx<L)cx=p.x+70;if(cx+cw>R)cx=R-cw;if(cx<L)cx=L;
-  let cy=p.y-ch/2;cy=Math.max(T,Math.min(cy,B-ch));
+  let cy=p.y+24;if(cy+ch>B)cy=p.y-ch-64;cy=Math.max(T,Math.min(cy,B-ch));
   co.style.left=cx+'px';co.style.top=cy+'px'}
 /* minimaps */
 const MINIS=[];let MINIQ=[];
