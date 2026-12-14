@@ -21,7 +21,7 @@ function vecStyle(dark){
               :{bg:'#e3e9f0',water:'#b5d3ee',park:'#cde8d9',land:'#edf0f4',road:'#ffffff',major:'#ffffff',path:'#aab6c4',bA:'#e1e7ee',bB:'#c2cddb',bC:'#9fb0c4',op:.97};
   const cls=(a)=>['in',['get','class'],['literal',a]];
   const rw=(a,b,c2)=>['interpolate',['exponential',1.4],['zoom'],12,['match',['get','class'],['motorway','trunk','primary'],1.2,['secondary','tertiary'],.8,.4],17,['match',['get','class'],['motorway','trunk','primary'],a,['secondary','tertiary'],b,c2],20,['match',['get','class'],['motorway','trunk','primary'],a*4,['secondary','tertiary'],b*4,c2*4]];
-  return {version:8,glyphs:GLY,sources:{om:OMS},layers:[
+  return {version:8,glyphs:GLY,sources:{om:OMS,gulbl:GUSRC()},layers:[
    {id:'bg',type:'background',paint:{'background-color':c.bg}},
    {id:'land',type:'fill',source:'om','source-layer':'landuse',paint:{'fill-color':c.land}},
    {id:'wood',type:'fill',source:'om','source-layer':'landcover',filter:cls(['wood','grass']),paint:{'fill-color':c.park,'fill-opacity':.8}},
@@ -33,7 +33,8 @@ function vecStyle(dark){
    ...lblLayers(dark?'dark':'light')
   ]}}
 const OMS={type:'vector',url:'https://tiles.openfreemap.org/planet'},GLY='https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf';
-const LBLIDS=['lbl-road','lbl-poi','lbl-place-s','lbl-place-m','lbl-place-l'];
+const LBLIDS=['lbl-road','lbl-poi','lbl-place-s','lbl-place-m','lbl-place-l','lbl-gu'];
+const GUSRC=()=>({type:'geojson',data:{type:'FeatureCollection',features:GU.map(([n,la,lo])=>({type:'Feature',geometry:{type:'Point',coordinates:[lo,la]},properties:{n}}))}});
 function lblLayers(t){/* t: dark|light|sat */
   const fc=t==='light'?'#334155':t==='sat'?'#ffffff':'#c7d3e0',hc=t==='light'?'rgba(255,255,255,.92)':'rgba(4,8,14,.88)',hw=t==='sat'?1.6:1.3;
   const nm=['coalesce',['get','name:ko'],['get','name']],F=['Noto Sans Regular'],FB=['Noto Sans Bold'];
@@ -41,12 +42,13 @@ function lblLayers(t){/* t: dark|light|sat */
   return [
    {id:'lbl-road',type:'symbol',source:'om','source-layer':'transportation_name',minzoom:15,filter:['!',pc(['rail','transit','path','service','track'])],layout:{'symbol-placement':'line','text-field':nm,'text-font':F,'text-size':12,'text-max-angle':30,'symbol-spacing':320},paint:{'text-color':fc,'text-halo-color':hc,'text-halo-width':hw,'text-opacity':.85}},
    {id:'lbl-poi',type:'symbol',source:'om','source-layer':'poi',minzoom:14,filter:['any',['==',['get','subclass'],'subway'],['==',['get','class'],'railway'],['all',pc(['park','college','school','hospital','town_hall','stadium']),['<=',['coalesce',['get','rank'],99],12]]],layout:{'text-field':nm,'text-font':F,'text-size':['interpolate',['linear'],['zoom'],14,12,17,14],'text-max-width':8,'text-padding':6},paint:{'text-color':fc,'text-halo-color':hc,'text-halo-width':hw}},
-   {id:'lbl-place-s',type:'symbol',source:'om','source-layer':'place',minzoom:13,filter:pc(['neighbourhood','quarter']),layout:{'text-field':nm,'text-font':F,'text-size':['interpolate',['linear'],['zoom'],13,12,16,14],'text-padding':8},paint:{'text-color':fc,'text-halo-color':hc,'text-halo-width':hw,'text-opacity':.9}},
-   {id:'lbl-place-m',type:'symbol',source:'om','source-layer':'place',minzoom:11,maxzoom:16,filter:pc(['suburb','town','village']),layout:{'text-field':nm,'text-font':FB,'text-size':['interpolate',['linear'],['zoom'],11,13,15,16],'text-padding':10},paint:{'text-color':fc,'text-halo-color':hc,'text-halo-width':hw+.2}},
+   {id:'lbl-place-s',type:'symbol',source:'om','source-layer':'place',minzoom:12.5,filter:pc(['neighbourhood','quarter','suburb','island']),layout:{'text-field':nm,'text-font':F,'text-size':['interpolate',['linear'],['zoom'],13,12,16,14],'text-padding':8},paint:{'text-color':fc,'text-halo-color':hc,'text-halo-width':hw,'text-opacity':.9}},
+   {id:'lbl-gu',type:'symbol',source:'gulbl',maxzoom:13.5,layout:{'text-field':['get','n'],'text-font':FB,'text-size':['interpolate',['linear'],['zoom'],9,13,13,17],'text-allow-overlap':false,'text-padding':4},paint:{'text-color':fc,'text-halo-color':hc,'text-halo-width':hw+.4,'text-opacity':['interpolate',['linear'],['zoom'],12.5,1,13.5,0]}},
+   {id:'lbl-place-m',type:'symbol',source:'om','source-layer':'place',minzoom:11,maxzoom:16,filter:pc(['town']),layout:{'text-field':nm,'text-font':FB,'text-size':['interpolate',['linear'],['zoom'],11,13,15,16],'text-padding':10},paint:{'text-color':fc,'text-halo-color':hc,'text-halo-width':hw+.2}},
    {id:'lbl-place-l',type:'symbol',source:'om','source-layer':'place',maxzoom:12,filter:pc(['city']),layout:{'text-field':nm,'text-font':FB,'text-size':16},paint:{'text-color':fc,'text-halo-color':hc,'text-halo-width':hw+.2}}
   ]}
 function lblTop(map){LBLIDS.forEach(id=>{try{map.getLayer(id)&&map.moveLayer(id)}catch(e){}})}
-function rasterStyle(d){const u=typeof d.url==='function'?d.url():d.url;const lb=d.lbl?lblLayers(d.lbl):[];return {version:8,...(lb.length?{glyphs:GLY}:{}),sources:{r:{type:'raster',tiles:[u],tileSize:256,maxzoom:d.max||19},...(lb.length?{om:OMS}:{})},layers:[{id:'bg',type:'background',paint:{'background-color':S.theme==='dark'?'#0b0f14':'#e6ebf1'}},{id:'r',type:'raster',source:'r'},...lb]}}
+function rasterStyle(d){const u=typeof d.url==='function'?d.url():d.url;const lb=d.lbl?lblLayers(d.lbl):[];return {version:8,...(lb.length?{glyphs:GLY}:{}),sources:{r:{type:'raster',tiles:[u],tileSize:256,maxzoom:d.max||19},...(lb.length?{om:OMS,gulbl:GUSRC()}:{})},layers:[{id:'bg',type:'background',paint:{'background-color':S.theme==='dark'?'#0b0f14':'#e6ebf1'}},{id:'r',type:'raster',source:'r'},...lb]}}
 function styleFor(k){if(k==='dark3d')return vecStyle(true);if(k==='light3d')return vecStyle(false);const d=baseDef(k);if(d.style)return d.style;return rasterStyle(d)}
 const segFC=items=>({type:'FeatureCollection',features:items.map(it=>({type:'Feature',geometry:{type:'LineString',coordinates:it.seg.geo.map(p=>[p[1],p[0]])},properties:{site:it.site||'',sst:it.sst||'',ssel:it.ssel?1:0,id:it.seg.id,st:it.st,flow:it.flow?1:0,sel:it.sel?1:0,chg:it.chg?1:0,op:it.op??1}}))});
 const FLOWSEQ=[[0,4,3],[.5,4,2.5],[1,4,2],[1.5,4,1.5],[2,4,1],[2.5,4,.5],[3,4,0],[0,.5,3,3.5],[0,1,3,3],[0,1.5,3,2.5],[0,2,3,2],[0,2.5,3,1.5],[0,3,3,1],[0,3.5,3,.5]];
