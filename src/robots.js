@@ -6,19 +6,24 @@ function rbGeo(id){let g=RB.geo[id];if(g)return g;const s=BYID[id];if(!s)return 
   return RB.geo[id]={pts,cum,len:cum[cum.length-1]||1}}
 function rbAt(g,d){const c=g.cum;let i=1;while(i<c.length-1&&c[i]<d)i++;const t=(d-c[i-1])/((c[i]-c[i-1])||1);const a=g.pts[i-1],b=g.pts[i];return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}
 /* renderData에서 호출: 로봇이 다닐 수 있는 구간(충족) 목록 갱신 */
-function robotPool(items){const pg=route().p[0],si=(pg==='sites'||(pg==='brief'&&S._bfFocus))&&S.site&&siteByRid(S.site);const ss=si?new Set(si.ids):null;
-  const ok=ss?items.filter(it=>it.st==='ok'&&ss.has(it.seg.id)).map(it=>it.seg.id):[];
-  const key=(si?si.rid:'-')+'|'+ok.length;if(key===RB.key)return;RB.key=key;RB.pool=ok;RB.ends=new Map();
-  ok.forEach(id=>{const s=BYID[id];if(!s||s.geo.length<2)return;[s.geo[0],s.geo[s.geo.length-1]].forEach(p=>{const k=rbKey([p[1],p[0]]);let a=RB.ends.get(k);if(!a)RB.ends.set(k,a=[]);a.push(id)})});
+function robotPool(items){const pg=route().p[0],on=pg==='sites'||pg==='brief';
+  const ok=on?items.filter(it=>it.st==='ok'&&it.site).map(it=>it.seg.id):[];
+  const key=pg+'|'+ok.length+'|'+(ok[0]||'');if(key===RB.key)return;RB.key=key;RB.pool=ok;RB.ends=new Map();RB.bySite=new Map();
+  const sm=siteMapInfo()||{};ok.forEach(id=>{const si=sm[id];if(si){let a=RB.bySite.get(si.rid);if(!a)RB.bySite.set(si.rid,a=[]);a.push(id)}
+    const s=BYID[id];if(!s||s.geo.length<2)return;[s.geo[0],s.geo[s.geo.length-1]].forEach(p=>{const k=rbKey([p[1],p[0]]);let a=RB.ends.get(k);if(!a)RB.ends.set(k,a=[]);a.push(id)})});
   RB.bots.forEach(r=>r.mk&&r.mk.remove());RB.bots=[];rbFill()}
 function rbChip(show){let c=$('#rbChip');if(!show){c&&c.remove();return}if(c||!$('#page'))return;c=document.createElement('div');c.id='rbChip';c.className='panel';c.innerHTML=`<span class="rbi">${ROBOT_SVG}</span><span><b>로봇 주행 예시</b><small>조건을 충족한 구간만 따라 실제 속도(시속 약 5km)로 이동합니다</small></span>`;$('#page').appendChild(c)}
 function rbOn(){return !!(LM&&LREADY&&LM.getSource('robots')&&S.theme!=='contrast'&&RB.pool&&RB.pool.length&&['sites','brief'].includes(route().p[0]))}
-function rbFill(){if(!LM||!RB.pool||!RB.pool.length||RB.bots.length)return;
-  const ids=RB.pool.slice().sort((x,y)=>BYID[y].len-BYID[x].len);const n=Math.min(2,ids.length);
-  for(let k=0;k<n;k++){const id=ids[k*Math.floor(ids.length/n)]||ids[0],g=rbGeo(id);if(!g)continue;
+function rbFill(){if(!LM||!RB.bySite)return;const bd=LM.getBounds(),MAX=40;
+  const mid=id=>{const s=BYID[id],m=s.geo[s.geo.length>>1];return [m[1],m[0]]};
+  RB.bots=RB.bots.filter(r=>{const keep=bd.contains(mid(r.id));if(!keep)r.mk&&r.mk.remove();return keep});
+  const have=new Set(RB.bots.map(r=>r.rid));const list=[];
+  RB.bySite.forEach((ids,rid)=>{if(have.has(rid))return;const inV=ids.filter(i=>bd.contains(mid(i)));if(inV.length)list.push([rid,inV,ids.reduce((t,i)=>t+BYID[i].len,0)])});
+  list.sort((x,y)=>y[2]-x[2]);
+  for(const [rid,inV] of list){if(RB.bots.length>=MAX)break;const id=inV.slice().sort((x,y)=>BYID[y].len-BYID[x].len)[0],g=rbGeo(id);if(!g)continue;
     const el=document.createElement('div');el.className='robot';el.innerHTML=`<div class="rb-in">${ROBOT_SVG}</div>`;
     const mk=new maplibregl.Marker({element:el,anchor:'bottom',rotationAlignment:'viewport',pitchAlignment:'viewport'}).setLngLat(g.pts[0]).addTo(LM);
-    RB.bots.push({id,d:g.len*(k?.6:.2),dir:k?-1:1,trail:[],sp:1,mk})}}
+    RB.bots.push({rid,id,d:g.len*Math.random(),dir:Math.random()<.5?1:-1,trail:[],sp:1,mk})}}
 const ROBOT_SVG=`<svg viewBox="0 0 32 28" width="32" height="28"><ellipse cx="15" cy="26" rx="11" ry="1.8" fill="rgba(0,0,0,.45)"/><path d="M8 9 L8 2.5" stroke="#cfd8e3" stroke-width="1"/><path d="M8 2.5 L12.5 4 L8 5.5Z" fill="#FF8A3D"/><rect x="3" y="9" width="24" height="12" rx="4" fill="#EEF2F6" stroke="#2a3546" stroke-width="1"/><path d="M4 13 H26" stroke="#c3ccd8" stroke-width=".8"/><rect x="21" y="14.5" width="5" height="4" rx="1.5" fill="#1b2533"/><circle cx="23.5" cy="16.5" r=".9" fill="#5AC8FA"/><circle cx="8" cy="22.5" r="2.6" fill="#1b2533"/><circle cx="15" cy="22.5" r="2.6" fill="#1b2533"/><circle cx="22" cy="22.5" r="2.6" fill="#1b2533"/><circle cx="8" cy="22.5" r=".9" fill="#7b8797"/><circle cx="15" cy="22.5" r=".9" fill="#7b8797"/><circle cx="22" cy="22.5" r=".9" fill="#7b8797"/></svg>`;
 function rbNext(r,g){/* 구간 끝에 닿으면 이어진 충족 구간으로 넘어가고, 없으면 되돌아간다 */
   const end=r.dir>0?g.pts[g.pts.length-1]:g.pts[0],nb=(RB.ends.get(rbKey(end))||[]).filter(i=>i!==r.id);
@@ -43,4 +48,4 @@ function addRobotLayers(map){const c=CV();if(map.getSource('robots'))return;
   map.addSource('robotTrail',{type:'geojson',data:{type:'FeatureCollection',features:[]},lineMetrics:true});
   map.addSource('robots',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
   map.addLayer({id:'robot-trail',type:'line',source:'robotTrail',layout:{'line-cap':'round','line-join':'round'},paint:{'line-width':['interpolate',['linear'],['zoom'],10,1.5,14,2.5,17,4],'line-gradient':['interpolate',['linear'],['line-progress'],0,'rgba(255,255,255,0)',1,'rgba(255,255,255,.55)']}});}
-let RBINIT=false;function robotsInit(){if(RBINIT||!LM)return;RBINIT=true;requestAnimationFrame(rbTick)}
+let RBINIT=false;function robotsInit(){if(RBINIT||!LM)return;RBINIT=true;LM.on('moveend',()=>rbOn()&&rbFill());requestAnimationFrame(rbTick)}
