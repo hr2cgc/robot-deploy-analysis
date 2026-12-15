@@ -7,14 +7,14 @@ function rbGeo(id){let g=RB.geo[id];if(g)return g;const s=BYID[id];if(!s)return 
 function rbAt(g,d){const c=g.cum;let i=1;while(i<c.length-1&&c[i]<d)i++;const t=(d-c[i-1])/((c[i]-c[i-1])||1);const a=g.pts[i-1],b=g.pts[i];return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}
 /* renderData에서 호출: 로봇이 다닐 수 있는 구간(충족) 목록 갱신 */
 function robotPool(items){const pg=route().p[0],on=pg==='sites'||pg==='brief';
-  const ok=on?items.filter(it=>it.st==='ok'&&it.site).map(it=>it.seg.id):[];
+  const ok=on?items.filter(it=>it.st==='ok'&&it.sst==='go').map(it=>it.seg.id):[];/* 조건 충족 후보지(go)의 충족 구간만. 추가 확인 필요 후보지와 후보지 밖 구간은 제외 */
   const key=pg+'|'+ok.length+'|'+(ok[0]||'');if(key===RB.key)return;RB.key=key;RB.pool=ok;RB.ends=new Map();RB.bySite=new Map();
   const sm=siteMapInfo()||{};ok.forEach(id=>{const si=sm[id];if(si){let a=RB.bySite.get(si.rid);if(!a)RB.bySite.set(si.rid,a=[]);a.push(id)}
     const s=BYID[id];if(!s||s.geo.length<2)return;[s.geo[0],s.geo[s.geo.length-1]].forEach(p=>{const k=rbKey([p[1],p[0]]);let a=RB.ends.get(k);if(!a)RB.ends.set(k,a=[]);a.push(id)})});
   RB.bots.forEach(r=>r.mk&&r.mk.remove());RB.bots=[];rbFill()}
 function rbChip(show){let c=$('#rbChip');if(!show){c&&c.remove();return}if(c||!$('#page'))return;c=document.createElement('div');c.id='rbChip';c.className='panel';c.innerHTML=`<span class="rbi">${ROBOT_SVG}</span><span><b>로봇 주행 예시</b><small>조건을 충족한 구간만 따라 실제 속도(시속 약 5km)로 이동합니다</small></span>`;$('#page').appendChild(c)}
 function rbOn(){return !!(LM&&LREADY&&LM.getSource('robots')&&S.theme!=='contrast'&&RB.pool&&RB.pool.length&&['sites','brief'].includes(route().p[0]))}
-function rbFill(){if(!LM||!RB.bySite)return;const bd=LM.getBounds(),MAX=40;
+function rbFill(){if(!LM||!RB.bySite)return;const bd=LM.getBounds(),MAX=100;
   const mid=id=>{const s=BYID[id],m=s.geo[s.geo.length>>1];return [m[1],m[0]]};
   RB.bots=RB.bots.filter(r=>{const keep=bd.contains(mid(r.id));if(!keep)r.mk&&r.mk.remove();return keep});
   const have=new Set(RB.bots.map(r=>r.rid));const list=[];
