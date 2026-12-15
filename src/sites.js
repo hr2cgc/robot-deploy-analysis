@@ -13,7 +13,8 @@ function siteName(si){
   const ms=si.ids.map(i=>mid(BYID[i])),x=ms.reduce((a,p)=>a+p[0],0)/ms.length/GX,y=ms.reduce((a,p)=>a+p[1],0)/ms.length/GY;
   const zone=y<2.5?'종로구 일대':'중구 일대';const d=(y<1.2||(y>=2.5&&y<3.2)?'북':y>3.2||(y<2.5&&y>1.8)?'남':'')+(x>3.2?'동':x<1.8?'서':'');
   return zone+' '+(d?d+'측':'중심부')}
-function siteList(c=crit(),mods=[]){
+function siteList(c=crit(),mods=[]){return memo('s',c,mods,()=>siteList0(c,mods))}
+function siteList0(c,mods){
   const cur=compute(c,mods),pot=SEGS.filter(s=>cur.res[s.id].st!=='bad').map(s=>s.id);
   const badAt=new Map();SEGS.forEach(s=>{if(cur.res[s.id].st!=='bad')return;[nk(s.a),nk(s.b)].forEach(n=>{let l=badAt.get(n);if(!l)badAt.set(n,l=[]);l.push(s)})});
   const siteAt=new Map();
@@ -51,12 +52,12 @@ function pgSites(){
   return `<div id="tags"></div><div id="mapbar"><div id="mapctl"></div>${DS.kind==='real'?searchHTML():''}</div><div id="mapload"></div><div id="attr"></div><div id="callout"></div>${condPanel()}
   <aside class="panel" id="right">${resTabs('sites')}<div class="rsum" id="sSum"></div><div class="list" id="sList"></div>${rFoot()}</aside>`}
 function siteCard(si,scale,sel){
-  const st=si.status;
+  const st=si.status,meta=`${fmtN(si.ids.length)}구간${st==='cond'?` · <em>우선 조사 ${si.need.length}</em>`:si.unk.length?` · 미확인 ${si.unk.length}`:''}`;
   return `<div class="scard ${sel?'sel':''}" data-act="pickSite" data-arg="${si.rid}">
-   <div class="sc-h"><span class="sc-k ${SCOL[st]}">${si.key}</span><div style="flex:1;min-width:0"><b title="${esc(si.name)}">${esc(si.name)}</b></div><span class="tag ${SCOL[st]}" title="${HELP[st]||''}">${SST[st]}</span></div>
+   <div class="sc-h"><span class="sc-k ${SCOL[st]}">${si.key}</span><div class="sc-t"><b title="${esc(si.name)}">${esc(si.name)}</b><small>${meta}</small></div><span class="tag ${SCOL[st]}" title="${HELP[st]||''}">${SST[st]}</span></div>
    ${rangeBar(si,scale)}
-   <div class="sc-n"><span>현재 충족 <b>${km2(si.conf)}</b>km</span><span>추가 충족 시 <b>${km2(si.maxLen)}</b>km</span><span class="sc-c">${fmtN(si.ids.length)}구간${st==='cond'?` · <em>우선 조사 ${si.need.length}</em>`:si.unk.length?` · 미확인 ${si.unk.length}`:''}</span></div>
-   ${sel?`<button class="btn sm" style="width:100%;margin-top:12px" data-go="#/site/${si.rid}">후보지 상세 보기</button>`:''}</div>`}
+   <div class="sc-n"><span>현재 충족 <b>${km2(si.conf)}</b> km</span><span class="sc-m">추가 충족 시 <b>${km2(si.maxLen)}</b> km</span></div>
+   ${sel?`<button class="btn sm" style="width:100%;margin-top:14px" data-go="#/site/${si.rid}">후보지 상세 보기</button>`:''}</div>`}
 function updSites(){if(!$('#sSum'))return;
   const sl=refreshSL(),cur=sl.cur;updCond();
   if(!siteByRid(S.site))S.site=sl.sites[0]?sl.sites[0].rid:null;

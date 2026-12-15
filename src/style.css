@@ -618,3 +618,26 @@ nav a.on::after{display:none}
 #page.pgin>*{animation:pgIn .34s cubic-bezier(.22,.8,.26,1) both}
 @keyframes pgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#navs .nav-ind,nav a{transition:none}#page.pgin>*{animation:none}}
+/* 후보지 카드 정리: 줄무늬 제거, 얇은 막대, 정보는 두 줄로 고정 */
+.sc-k{width:40px;height:40px;border-radius:10px}
+.sc-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sc-t b{font-size:15px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-t small{font-size:14px;line-height:18px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sc-t small em{font-style:normal;color:var(--unk)}
+.rb{height:6px;border-radius:3px;background:rgba(255,255,255,.07);margin-top:16px}
+.rb i{border-radius:3px}
+.rb i.m{background:var(--unk);opacity:.38;border:0}
+.rb i.c{z-index:1}
+.rb u{top:-4px;width:2px;height:14px;background:rgba(255,255,255,.55);border-radius:1px;margin-left:-1px;z-index:2}
+.sc-n{display:flex;justify-content:space-between;gap:12px;margin-top:10px;flex-wrap:nowrap;font-size:14px;line-height:20px;color:var(--muted)}
+.sc-n b{font-family:"Pretendard Variable","Pretendard","Noto Sans KR",sans-serif;font-weight:700;font-variant-numeric:tabular-nums;color:var(--text)}
+.sc-n .sc-m b{color:var(--muted)}
+.rbk.m{background:var(--unk)!important;opacity:.38;border:0!important}
+.rbk.u{background:rgba(255,255,255,.55)!important}
+/* 상단 브랜드: 두 글자 영역 세로 가운데 정렬 */
+.brand{align-items:center}
+.brand b{font-family:"Pretendard Variable","Pretendard",sans-serif;font-weight:800;letter-spacing:.06em;line-height:20px}
+.brand span{line-height:20px}
+.brand{gap:11px}
+.brand .bmark{display:block;width:32px;height:32px;flex:none;transition:transform .3s cubic-bezier(.3,.7,.4,1)}.brand .bmark svg{display:block}
+.brand:hover .bmark{transform:rotate(-6deg) scale(1.04)}
+.brand b{font-family:"Pretendard Variable","Pretendard",sans-serif;font-weight:700;letter-spacing:-.01em;font-size:16px;line-height:20px;color:var(--text)}

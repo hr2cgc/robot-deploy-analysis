@@ -11,7 +11,7 @@ function render(){
   miniReset();
   const {p,q}=route(),pg=p[0]||'sites',$pg=$('#page');
   if(GONE[pg]){location.replace(GONE[pg]);if(pg==='data'||pg==='bench')setTimeout(guideModal,300);return}
-  const map=pg==='analysis'||pg==='sites'||pg==='brief';document.body.classList.toggle('brief',pg==='brief');if(!map){$('#map').style.display='none';$('#lmap').style.display='none'}
+  const map=pg==='analysis'||pg==='sites'||pg==='brief';document.body.classList.toggle('brief',pg==='brief');if(!map){$('#map').style.display='none';$('#lmap').style.visibility='hidden'}else $('#lmap').style.visibility='';
   const navKey=({sites:'fit',analysis:'fit',segment:'fit',site:'fit',survey:'fit',report:'fit'})[pg]||pg;
   navSet(navKey);
   const mb=$('#modeBadge');if(mb){const ml=modeLabel();mb.className='mbadge';mb.innerHTML='<b>데모 데이터 활용</b><span>폭·단차·장애물은 샘플 데이터</span>';mb.title='보행 네트워크와 경사는 공개 데이터, 보도 폭·단차·장애물은 데모용 샘플 데이터입니다. 실제 구축 시 확보 데이터와 현장 실측으로 대체합니다.'}

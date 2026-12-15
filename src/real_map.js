@@ -52,7 +52,7 @@ function rasterStyle(d){const u=typeof d.url==='function'?d.url():d.url;const lb
 function styleFor(k){if(k==='dark3d')return vecStyle(true);if(k==='light3d')return vecStyle(false);const d=baseDef(k);if(d.style)return d.style;return rasterStyle(d)}
 const segFC=items=>({type:'FeatureCollection',features:items.map(it=>({type:'Feature',geometry:{type:'LineString',coordinates:it.seg.geo.map(p=>[p[1],p[0]])},properties:{site:it.site||'',sst:it.sst||'',ssel:it.ssel?1:0,id:it.seg.id,st:it.st,flow:it.flow?1:0,sel:it.sel?1:0,chg:it.chg?1:0,op:it.op??1}}))});
 const FLOWSEQ=[[0,4,3],[.5,4,2.5],[1,4,2],[1.5,4,1.5],[2,4,1],[2.5,4,.5],[3,4,0],[0,.5,3,3.5],[0,1,3,3],[0,1.5,3,2.5],[0,2,3,2],[0,2.5,3,1.5],[0,3,3,1],[0,3.5,3,.5]];
-function addSegLayers(map,fc){
+function addSegLayers(map,fc){map._segHash=null;
   const c=CV(),col=['match',['get','st'],'bad',c.bad,'ok',c.ok,c.unk],cap={'line-cap':'round','line-join':'round'};
   const zw=(a,b)=>['interpolate',['linear'],['zoom'],10,Math.max(.6,a*.3),14,a,19,b];
   map.addSource('range',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
@@ -100,7 +100,9 @@ function renderData(){
   const lg=new Set();cur.cs.forEach(c=>{if(c.len===cur.largest)c.ids.forEach(i=>lg.add(i))});
   const sm=siteMapInfo(),SM=!!sm;
   const items=SEGS.filter(s=>S.layers[cur.res[s.id].st]).map(s=>{const si=sm&&sm[s.id];return {seg:s,st:cur.res[s.id].st,flow:S.layers.flow&&lg.has(s.id),sel:!SM&&s.id===S.sel,chg:mods.length&&bef.res[s.id].st!==cur.res[s.id].st,op:SM&&!si?.35:1,site:si?si.key:'',sst:si?si.status:'',ssel:si&&(route().p[0]!=='brief'||S._bfFocus)&&si.rid===S.site}});
-  LM.getSource('segs').setData(segFC(items));robotPool(items);robotsInit();
+  {let h=items.length;const sc={ok:1,bad:2,unk:3};for(let i=0;i<items.length;i++){const it=items[i];h=(h*31+(sc[it.st]||0)*1+(it.flow?4:0)+(it.sel?8:0)+(it.chg?16:0)+(it.ssel?32:0)+(it.op<1?64:0)+(it.sst==='go'?128:it.sst?256:0)+(it.site?it.site.charCodeAt(0)+it.site.length*7:0))|0}
+   if(LM._segHash!==h){LM.getSource('segs').setData(segFC(items));LM._segHash=h}}/* 같은 내용이면 지도 데이터 재전송 생략 */
+  robotPool(items);robotsInit();
   LM.getSource('excl').setData(segFC(EXCL.map(s=>({seg:s,st:'x'}))));
   const bb=DS.key==='seoul:all'?(S.scope&&S.scope.bbox||null):(DS.area&&DS.area.bbox&&DS.range!=='admin'?DS.area.bbox:null);LM.getSource('range').setData({type:'FeatureCollection',features:bb?[{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:[[bb[1],bb[0]],[bb[3],bb[0]],[bb[3],bb[2]],[bb[1],bb[2]],[bb[1],bb[0]]]}}]:[]});
   LMK.forEach(m=>m.remove());LMK=[];

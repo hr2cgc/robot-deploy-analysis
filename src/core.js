@@ -61,7 +61,10 @@ function reason(r,c=crit()){
     return a.join(' · ')+(r.near?' · 기준 근접':'')}
   return r.unks.length>=4?'전부 미확인':r.unks.map(k=>KN[k]).join('·')+' 미확인';
 }
-function compute(c=crit(),mods=[]){
+const MEMO=new Map();function memoKey(tag,c,mods){return tag+'|'+JSON.stringify(c)+'|'+JSON.stringify(mods)+'|'+JSON.stringify(S.survey)+'|'+SEGS.length+'|'+(SEGS[0]&&SEGS[0].id)+'|'+(SEGS[SEGS.length-1]&&SEGS[SEGS.length-1].id)+'|'+S.dataMode+'|'+S.minLen}
+function memo(tag,c,mods,fn){const k=memoKey(tag,c,mods);if(MEMO.has(k))return MEMO.get(k);const v=fn();MEMO.set(k,v);if(MEMO.size>12)MEMO.delete(MEMO.keys().next().value);return v}
+function compute(c=crit(),mods=[]){return memo('c',c,mods,()=>compute0(c,mods))}
+function compute0(c,mods){
   const res={};SEGS.forEach(s=>res[s.id]=judge(s,c,mods));
   const cnt={ok:0,bad:0,unk:0},rs={w:0,s:0,d:0,o:0};let km=0;const okIds=[];
   SEGS.forEach(s=>{const r=res[s.id];cnt[r.st]++;if(r.st==='ok'){km+=s.len;okIds.push(s.id)}
