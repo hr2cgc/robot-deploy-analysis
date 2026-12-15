@@ -78,7 +78,7 @@ function initLeaflet(){
   LBASEK=curBase();
   LM.on('style.load',onStyle);
   LM.on('move',()=>requestAnimationFrame(positionCallout));
-  LM.on('click',e=>{if(!LREADY||!LM.getLayer('seg-hit'))return;const f=LM.queryRenderedFeatures(e.point,{layers:['seg-hit']});if(f.length)selectSeg(f[0].properties.id,true);else if(route().p[0]==='analysis'&&S.sel){S.sel=null;updAnalysis()}});
+  LM.on('click',e=>{if(!LREADY||!LM.getLayer('seg-hit'))return;const f=LM.queryRenderedFeatures(e.point,{layers:['seg-hit']});if(f.length)selectSeg(f[0].properties.id,true);else if(route().p[0]==='analysis'&&S.sel){S.sel=null;updAnalysis()}else if(route().p[0]==='sites'&&S.site){S._noSite=true;S.site=null;S._flySite=null;updSites()}});
   LM.on('mousemove',e=>{if(!LREADY||!LM.getLayer('seg-hit'))return;LM.getCanvas().style.cursor=LM.queryRenderedFeatures(e.point,{layers:['seg-hit']}).length?'pointer':''});
   LM.on('sourcedata',e=>{if(e.sourceId==='om'&&e.tile)S._omOK=true});
   LM.on('error',e=>{if(e.sourceId!=='om'&&!/openfreemap/.test(String(e.error&&e.error.message)))return;S._omErr=(S._omErr||0)+1;

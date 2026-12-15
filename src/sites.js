@@ -60,7 +60,7 @@ function siteCard(si,scale,sel){
    ${sel?`<button class="btn sm" style="width:100%;margin-top:14px" data-go="#/site/${si.rid}">후보지 상세 보기</button>`:''}</div>`}
 function updSites(){if(!$('#sSum'))return;
   const sl=refreshSL(),cur=sl.cur;updCond();
-  if(!siteByRid(S.site))S.site=sl.sites[0]?sl.sites[0].rid:null;
+  if(!S._noSite&&!siteByRid(S.site))S.site=sl.sites[0]?sl.sites[0].rid:null;
   const go=sl.sites.filter(s=>s.status==='go'),cond=sl.sites.filter(s=>s.status==='cond');
   const tot=sl.sites.reduce((a,s)=>a+s.need.length,0),L=(S.minLen/1000).toFixed(1);
   $('#sSum').innerHTML=`<div class="rs-big"><div><b class="num ok">${fmtN(go.length)}</b><span class="hint ok" title="${HELP.go}">조건 충족 후보지</span></div><div><b class="num unk">${fmtN(cond.length)}</b><span class="hint unk" title="${HELP.cond}">추가 확인 필요</span></div></div>
@@ -96,4 +96,4 @@ function tagDeclutter(list){/* 이름표끼리 겹치면 순위가 낮은 쪽을
   order.forEach(e=>{e.classList.remove('dc');const t=e.firstElementChild,r=t.getBoundingClientRect();const pad=3;
     const hit=kept.some(k=>!(r.right+pad<k.left||r.left-pad>k.right||r.bottom+pad<k.top||r.top-pad>k.bottom));
     if(hit&&!e.dataset.sel)e.classList.add('dc');else kept.push(r)});typeof rbSync==='function'&&rbSync()}
-function pickSite(rid){if(route().p[0]==='brief'){bfFocus(rid);return}S.site=rid;if(route().p[0]==='sites'){S._flySite=null;updSites();const el=$(`.scard.sel`);el&&el.scrollIntoView({block:'nearest'})}}
+function pickSite(rid){S._noSite=false;if(route().p[0]==='brief'){bfFocus(rid);return}S.site=rid;if(route().p[0]==='sites'){S._flySite=null;updSites();const el=$(`.scard.sel`);el&&el.scrollIntoView({block:'nearest'})}}
