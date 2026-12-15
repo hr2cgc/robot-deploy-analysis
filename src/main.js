@@ -2,13 +2,18 @@
 const NAV=[['brief','분석 요약','#/brief'],['fit','운행 적합성 분석','#/sites'],['scenarios','개선 시뮬레이션','#/scenarios']];
 const GONE={compare:'#/analysis',scenario:'#/scenarios',bench:'#/sites',data:'#/sites',reports:'#/sites',states:'#/sites',setup:'#/sites'};
 function route(){const h=(location.hash.slice(1)||'/sites').split('?');const p=h[0].split('/').filter(Boolean).map(x=>{try{return decodeURIComponent(x)}catch(e){return x}});const q=new URLSearchParams(h[1]||'');return {p,q}}
+function navSet(k){const nv=$('#navs');if(!nv.querySelector('a')){nv.innerHTML=NAV.map(n=>`<a data-k="${n[0]}" data-t="${n[1]}" data-go="${n[2]}">${n[1]}</a>`).join('')+'<i class="nav-ind"></i>'}
+  const on=nv.querySelector(`a[data-k="${k}"]`),ind=nv.querySelector('.nav-ind');nv.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a===on));
+  if(!on){ind.style.opacity=0;return}const place=()=>{ind.style.opacity=1;ind.style.width=(on.offsetWidth-28)+'px';ind.style.transform=`translateX(${on.offsetLeft+14}px)`};
+  if(!on.offsetWidth){ind.dataset.ready='';return}
+  if(!ind.dataset.ready){ind.style.transition='none';place();void ind.offsetWidth;ind.style.transition='';ind.dataset.ready=1}else place()}
 function render(){
   miniReset();
   const {p,q}=route(),pg=p[0]||'sites',$pg=$('#page');
   if(GONE[pg]){location.replace(GONE[pg]);if(pg==='data'||pg==='bench')setTimeout(guideModal,300);return}
   const map=pg==='analysis'||pg==='sites'||pg==='brief';document.body.classList.toggle('brief',pg==='brief');if(!map){$('#map').style.display='none';$('#lmap').style.display='none'}
   const navKey=({sites:'fit',analysis:'fit',segment:'fit',site:'fit',survey:'fit',report:'fit'})[pg]||pg;
-  $('#navs').innerHTML=NAV.map(n=>`<a class="${n[0]===navKey?'on':''}" data-go="${n[2]}">${n[1]}</a>`).join('');
+  navSet(navKey);
   const mb=$('#modeBadge');if(mb){const ml=modeLabel();mb.className='mbadge';mb.innerHTML='<b>데모 데이터 활용</b><span>폭·단차·장애물은 샘플 데이터</span>';mb.title='보행 네트워크와 경사는 공개 데이터, 보도 폭·단차·장애물은 데모용 샘플 데이터입니다. 실제 구축 시 확보 데이터와 현장 실측으로 대체합니다.'}
   persistSurvey();
   let h;
@@ -23,7 +28,8 @@ function render(){
     case 'report':h=pgReport(p[1]);break;
     default:h=notFound('화면');
   }
-  $pg.innerHTML=h;$pg.classList.toggle('mapmode',map);
+  const pgChanged=S._lastPg!==pg;S._lastPg=pg;
+  $pg.innerHTML=h;$pg.classList.toggle('mapmode',map);if(pgChanged){$pg.classList.remove('pgin');void $pg.offsetWidth;$pg.classList.add('pgin')}
   if(pg==='brief'){S._briefFit=null;S._bfFocus=false;updBrief()}
   else if(pg==='sites'){S._flySite=null;updSites();searchBind()}
   else if(map){updAnalysis();searchBind();const sl=$('#sortSel');sl.onchange=()=>{S.sort=sl.value;updAnalysis()};

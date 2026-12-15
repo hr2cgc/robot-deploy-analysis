@@ -609,3 +609,12 @@ select option:checked{background:var(--btn-bg);color:var(--btn-fg)}
 .robot .rb-b{transform-origin:50% 100%}
 .robot .rb-b.boing{animation:rbBoing .62s cubic-bezier(.3,.7,.4,1)}
 @keyframes rbBoing{0%{transform:scale(1,1)}18%{transform:scale(1.16,.8)}40%{transform:scale(.9,1.14) translateY(-3px)}62%{transform:scale(1.05,.95)}82%{transform:scale(.98,1.02)}100%{transform:scale(1,1)}}
+/* 메뉴 전환: 밑줄이 부드럽게 이동, 글자색 서서히 변화, 화면은 살짝 떠오르며 나타남 */
+#navs{position:relative}
+nav a{transition:color .25s ease;display:inline-flex;flex-direction:column;align-items:center}
+nav a::before{content:attr(data-t);font-weight:700;height:0;overflow:hidden;visibility:hidden;pointer-events:none}
+nav a.on::after{display:none}
+#navs .nav-ind{position:absolute;left:0;bottom:-9px;height:2px;background:var(--text);border-radius:2px;transition:transform .38s cubic-bezier(.22,.8,.26,1),width .38s cubic-bezier(.22,.8,.26,1),opacity .2s;pointer-events:none;opacity:0}
+#page.pgin>*{animation:pgIn .34s cubic-bezier(.22,.8,.26,1) both}
+@keyframes pgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#navs .nav-ind,nav a{transition:none}#page.pgin>*{animation:none}}
