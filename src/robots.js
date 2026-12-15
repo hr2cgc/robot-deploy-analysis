@@ -22,25 +22,16 @@ function robotPool(items){const pg=route().p[0],on=pg==='sites'||pg==='brief';
   RB.bots.forEach(r=>r.mk&&r.mk.remove());RB.bots=[];rbFill()}
 function rbChip(show){let c=$('#rbChip');if(!show){c&&c.remove();return}if(c||!$('#page'))return;c=document.createElement('div');c.id='rbChip';c.className='panel';c.innerHTML=`<span class="rbi">${ROBOT_SVG}</span><span><b>로봇 주행 예시</b><small>조건을 충족한 구간만 따라 실제 속도(시속 약 5km)로 이동합니다</small></span>`;$('#page').appendChild(c)}
 function rbOn(){return !!(LM&&LREADY&&LM.getSource('robots')&&S.theme!=='contrast'&&RB.pool&&RB.pool.length&&['sites','brief'].includes(route().p[0]))}
-function rbFill(){if(!LM||!RB.bySite)return;const bd=LM.getBounds(),MAX=100,cv=LM.getContainer(),W=cv.clientWidth,H=cv.clientHeight,pg=route().p[0];
-  const x0=pg==='sites'?420:20,x1=pg==='sites'?W-440:W-20;/* 좌우 패널에 가려지지 않는 실제 보이는 영역 */
-  const inB=p=>{if(!bd.contains(p))return false;const q=LM.project(p);return q.x>x0&&q.x<x1&&q.y>60&&q.y<H-20};
-  const firstIn=g=>{for(let i=0;i<g.pts.length;i++)if(inB(g.pts[i]))return g.cum[i];/* 점이 화면 밖이어도 선분이 지나가면 중간점 검사 */
-    for(let i=1;i<g.pts.length;i++){const m=[(g.pts[i-1][0]+g.pts[i][0])/2,(g.pts[i-1][1]+g.pts[i][1])/2];if(inB(m))return (g.cum[i-1]+g.cum[i])/2}return -1};
-  const bySite=new Map(RB.bots.map(r=>[r.rid,r]));const keep=[];const list=[];
-  RB.bySite.forEach((ids,rid)=>{const vis=[];ids.forEach(i=>{const g=rbGeo(i);if(!g)return;const d=firstIn(g);if(d>=0)vis.push([i,d,g.len])});
-    const r=bySite.get(rid);
-    if(!vis.length){if(r){r.mk&&r.mk.remove();bySite.delete(rid)}return}
-    if(r){const g=rbGeo(r.id);if(!inB(rbAt(g,r.d))){vis.sort((x,y)=>y[2]-x[2]);r.id=vis[0][0];r.d=vis[0][1];r.trail=[]}/* 화면 밖에 있던 로봇은 보이는 구간으로 옮김 */
-      keep.push(r);return}
-    list.push([rid,vis,ids.reduce((t,i)=>t+BYID[i].len,0)])});
-  RB.bots=keep;list.sort((x,y)=>y[2]-x[2]);
-  for(const [rid,vis] of list){if(RB.bots.length>=MAX)break;vis.sort((x,y)=>y[2]-x[2]);const [id,d0]=vis[0],g=rbGeo(id);
+function rbFill(){/* 후보지마다 로봇 1대를 한 번만 만들고 계속 유지(확대·축소해도 위치가 바뀌지 않음) */
+  if(!LM||!RB.bySite)return;const have=new Set();
+  RB.bots=RB.bots.filter(r=>{const ok=RB.bySite.has(r.rid);if(!ok)r.mk&&r.mk.remove();else have.add(r.rid);return ok});
+  RB.bySite.forEach((ids,rid)=>{if(have.has(rid)||!ids.length)return;const id=ids.slice().sort((x,y)=>BYID[y].len-BYID[x].len)[0],g=rbGeo(id);if(!g)return;
+    const d0=g.len*(.15+Math.random()*.7);
     const el=document.createElement('div');el.className='robot';el.innerHTML=`<div class="rb-in"><div class="rb-b">${ROBOT_SVG}</div></div>`;
     const stop=e=>e.stopPropagation();['mousedown','mouseup','touchstart','touchend','dblclick'].forEach(t=>el.addEventListener(t,stop));
     el.addEventListener('click',e=>{e.stopPropagation();const bb=el.querySelector('.rb-b');bb.classList.remove('boing');void bb.offsetWidth;bb.classList.add('boing')});
     const mk=new maplibregl.Marker({element:el,anchor:'bottom',rotationAlignment:'viewport',pitchAlignment:'viewport'}).setLngLat(rbAt(g,d0)).addTo(LM);
-    RB.bots.push({rid,id,d:d0,dir:Math.random()<.5?1:-1,trail:[],sp:1,mk})}rbSync()}
+    RB.bots.push({rid,id,d:d0,dir:Math.random()<.5?1:-1,trail:[],sp:1,mk})});rbSync()}
 const ROBOT_SVG=`<svg viewBox="0 0 32 28" width="32" height="28"><ellipse cx="15" cy="26" rx="11" ry="1.8" fill="rgba(0,0,0,.45)"/><path d="M8 9 L8 2.5" stroke="#cfd8e3" stroke-width="1"/><path d="M8 2.5 L12.5 4 L8 5.5Z" fill="#FF8A3D"/><rect x="3" y="9" width="24" height="12" rx="4" fill="#EEF2F6" stroke="#2a3546" stroke-width="1"/><path d="M4 13 H26" stroke="#c3ccd8" stroke-width=".8"/><rect x="21" y="14.5" width="5" height="4" rx="1.5" fill="#1b2533"/><circle cx="23.5" cy="16.5" r=".9" fill="#5AC8FA"/><circle cx="8" cy="22.5" r="2.6" fill="#1b2533"/><circle cx="15" cy="22.5" r="2.6" fill="#1b2533"/><circle cx="22" cy="22.5" r="2.6" fill="#1b2533"/><circle cx="8" cy="22.5" r=".9" fill="#7b8797"/><circle cx="15" cy="22.5" r=".9" fill="#7b8797"/><circle cx="22" cy="22.5" r=".9" fill="#7b8797"/></svg>`;
 function rbSync(){/* 이름표가 보이는 후보지의 로봇만 표시 */const vis=new Set([...document.querySelectorAll('.stag-anchor')].filter(e=>!e.classList.contains('dc')).map(e=>e.dataset.rid));
   RB.bots.forEach(r=>{const el=r.mk&&r.mk.getElement();if(el)el.style.display=vis.has(r.rid)?'':'none'})}
@@ -55,7 +46,8 @@ function rbTick(ts){requestAnimationFrame(rbTick);if(document.hidden)return;cons
   RB.bots.forEach(r=>{let g=rbGeo(r.id);if(!g)return;
     if(r.wait>0){r.wait-=dt;r.acc=0}else{r.acc=Math.min(1,(r.acc||0)+dt/1.2)}/* 갈림길에서 잠깐 멈췄다가 천천히 출발 */
     const ease=r.acc*r.acc*(3-2*r.acc);r.d+=r.dir*v*ease*dt;
-    if(r.d<0||r.d>g.len){const over=Math.min(r.d<0?-r.d:r.d-g.len,1);rbNext(r,g);g=rbGeo(r.id);r.d+=r.dir*over;r.wait=.9;r.acc=0}
+    if(r.d<0||r.d>g.len){const over=Math.min(r.d<0?-r.d:r.d-g.len,1),end=r.d>g.len?g.pts[g.pts.length-1]:g.pts[0],deg=(RB.ends.get(rbKey(end))||[]).length;const pid=r.id,pdir=r.dir;rbNext(r,g);g=rbGeo(r.id);r.d+=r.dir*over;
+      if(deg>=3||(r.id===pid&&r.dir!==pdir)){r.wait=.9;r.acc=0}}/* 갈림길·막다른 곳에서만 잠깐 멈춤 */
     r.d=Math.max(0,Math.min(g.len,r.d));const p=rbAt(g,r.d),q=rbAt(g,Math.max(0,Math.min(g.len,r.d+r.dir*Math.max(1.5,mpp*8))));
     const kx=Math.cos(p[1]*Math.PI/180);if(Math.hypot(q[0]-p[0],q[1]-p[1])>1e-9){const hd=Math.atan2((q[0]-p[0])*kx,q[1]-p[1])*180/Math.PI;
       if(r.hd==null)r.hd=hd;let df=((hd-r.hd+540)%360)-180;r.hd+=df*Math.min(1,dt*3)}/* 방향은 부드럽게 돈다 */

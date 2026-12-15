@@ -19,13 +19,19 @@ function searchIndex(){const k=DS.key+'|'+JSON.stringify(S.scope||'')+'|'+SEGS.l
   const m=new Map();SEGS.forEach(s=>{if(!s.name)return;const key=s.name+'\u0001'+(s.gu||'');let e=m.get(key);if(!e){e={t:'name',n:s.name,gu:s.gu||'',ids:[],len:0};m.set(key,e)}e.ids.push(s.id);e.len+=s.len});
   SIDX=[...m.values()];SIDXK=k;return SIDX}
 const norm=t=>String(t||'').replace(/\s+/g,'').toLowerCase();
-function searchFind(q){const nq=norm(q);if(nq.length<1)return[];const out=[];
+function segFind(q){/* 구간 ID 검색: 강남-0001, 강남-1, 강남1, 강남 0001 모두 허용 */
+  const t=q.trim().replace(/\s+/g,''),m=t.match(/^(.+?)-?(\d+)$/);const res=[];const seen=new Set();if(!/\d/.test(t))return res;
+  if(m){const id=m[1]+'-'+m[2].padStart(4,'0');if(BYID[id]){res.push(id);seen.add(id)}}
+  const nt=t.replace('-','');if(nt.length>=3)for(const s of SEGS){if(res.length>=5)break;if(seen.has(s.id))continue;if(s.id.replace('-','').startsWith(nt)){res.push(s.id);seen.add(s.id)}}
+  let cur=null;try{cur=compute(crit(),typeof mapMods==='function'?mapMods():[])}catch(e){}
+  return res.map(id=>{const s=BYID[id],st=cur?cur.res[id].st:'';return {t:'seg',n:id,id,st,nm:s.name||'',len:s.len,score:-1}})}
+function searchFind(q){const nq=norm(q);if(nq.length<1)return[];const out=[];const sg=segFind(q);
   if(DS.key==='seoul:all')GU.forEach(([n])=>{if(norm(n).includes(nq))out.push({t:'gu',n,score:norm(n).startsWith(nq)?0:1})});
   (SL&&SL.sites||[]).forEach(si=>{const nn=norm(si.name);if(nn.includes(nq)||norm(si.key)===nq)out.push({t:'site',n:si.name,key:si.key,rid:si.rid,status:si.status,score:norm(si.key)===nq?0:nn.startsWith(nq)?1:2})});
   searchIndex().forEach(e=>{const nn=norm(e.n);if(nn.includes(nq))out.push({...e,score:nn===nq?0:nn.startsWith(nq)?1:2})});
   const tr={gu:0,site:1,name:2};out.sort((a,b)=>a.score-b.score||tr[a.t]-tr[b.t]||(b.len||0)-(a.len||0));
   const gs=out.filter(r=>r.t!=='name').slice(0,3),nm=out.filter(r=>r.t==='name').slice(0,3),pl=PLQ===q?PLC.filter(p=>!gs.some(g=>norm(g.n)===norm(p.n))):[];
-  return [...gs,...pl,...nm].slice(0,10)}
+  return [...sg,...gs,...pl,...nm].slice(0,10)}
 function searchHTML(){return `<div class="msearch" role="search"><svg class="ms-i" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5" stroke-linecap="round"/></svg><input id="msq" type="search" autocomplete="off" placeholder="장소·주소·후보지 검색" aria-label="지도 검색"><div class="ms-list" id="msl" role="listbox"></div></div>`}
 let MSR=[],MSI=-1;
 function searchRender(fromPlace){const l=$('#msl');if(!l)return;const q=$('#msq').value;if(fromPlace!==true)placeSchedule(q);MSR=q.trim()?searchFind(q):[];MSI=MSR.length?0:-1;
@@ -33,6 +39,7 @@ function searchRender(fromPlace){const l=$('#msl');if(!l)return;const q=$('#msq'
   const hl=t=>{const i=norm(t).indexOf(norm(q));return esc(t)};
   l.innerHTML=MSR.length?MSR.map((r,i)=>{
     if(r.t==='place')return `<div class="ms-r ${i===MSI?'on':''}" data-i="${i}" role="option"><span class="ms-k pin"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 12.5s4-3.6 4-6.8A4 4 0 0 0 3 5.7c0 3.2 4 6.8 4 6.8z"/><circle cx="7" cy="5.7" r="1.4"/></svg></span><span class="ms-t"><b>${esc(r.n)}</b><small>${esc(r.cat)}${r.addr?' · '+esc(r.addr):''}</small></span></div>`;
+    if(r.t==='seg')return `<div class="ms-r ${i===MSI?'on':''}" data-i="${i}" role="option"><span class="ms-k seg ${r.st}">구간</span><span class="ms-t"><b>${esc(r.n)}</b><small>${({ok:'충족',bad:'제약',unk:'미확인'})[r.st]||''}${r.nm?' · '+esc(r.nm):''} · ${fmtN(Math.round(r.len))}m</small></span></div>`;
     const meta=r.t==='gu'?'자치구 · 분석 지역으로 설정':r.t==='site'?`후보지 ${r.key} · ${SST[r.status]}`:`${r.gu?r.gu+' · ':''}구간 ${fmtN(r.ids.length)}개 · ${km2(r.len)}km`;
     const ic=r.t==='gu'?'구':r.t==='site'?r.key:'길';
     return `<div class="ms-r ${i===MSI?'on':''}" data-i="${i}" role="option"><span class="ms-k ${r.t==='site'?SCOL[r.status]:''}">${ic}</span><span class="ms-t"><b>${hl(r.n)}</b><small>${meta}</small></span></div>`}).join('')
@@ -40,6 +47,8 @@ function searchRender(fromPlace){const l=$('#msl');if(!l)return;const q=$('#msq'
   l.classList.add('on')}
 function searchGo(r){if(!r)return;const l=$('#msl');l&&l.classList.remove('on');const inp=$('#msq');if(inp){inp.value=r.n;inp.blur()}
   if(r.t==='gu'){ACT.area('gu:'+r.n);return}
+  if(r.t==='seg'){const id=r.id,go=()=>{S.sel=id;S.filter='all';updAnalysis();flySeg(id);const el=$(`.item[data-id="${id}"]`);el&&el.scrollIntoView({block:'nearest'})};
+    if(route().p[0]==='analysis')go();else{location.hash='#/analysis';setTimeout(go,60)}return}
   if(r.t==='place'){if(!LM)return;const pad={left:470,right:490,top:170,bottom:120};const e=r.ext;
     if(e&&Math.abs(e[2]-e[0])>0.004)LM.fitBounds([[e[0],e[3]],[e[2],e[1]]],{padding:pad,maxZoom:17,duration:900});else LM.flyTo({center:r.c,zoom:16.5,padding:pad,duration:900});
     placePin(r);return}
