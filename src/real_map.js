@@ -60,7 +60,7 @@ function addSegLayers(map,fc){
   map.addSource('excl',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
   map.addLayer({id:'excl-line',type:'line',source:'excl',paint:{'line-color':'#8C9BAE','line-width':['interpolate',['linear'],['zoom'],14,1,19,3],'line-dasharray':[1,2],'line-opacity':.55}});
   map.addSource('segs',{type:'geojson',data:fc});
-  map.addLayer({id:'site-zone',type:'line',source:'segs',filter:['!=',['get','site'],''],layout:cap,paint:{'line-color':['match',['get','sst'],'go',c.ok,c.unk],'line-width':['interpolate',['linear'],['zoom'],10,6,14,30,19,100],'line-blur':4,'line-opacity':['interpolate',['linear'],['zoom'],11.5,0,13,['case',['==',['get','ssel'],1],.30,.10]]}});
+  map.addLayer({id:'site-zone',type:'line',source:'segs',filter:['!=',['get','site'],''],layout:cap,paint:{'line-color':['match',['get','sst'],'go',c.ok,c.unk],'line-width':['interpolate',['linear'],['zoom'],10,6,14,30,19,100],'line-blur':4,'line-opacity':['interpolate',['linear'],['zoom'],11.5,0,13,['case',['==',['get','ssel'],1],.30,['==',['get','sst'],'go'],.18,.10]]}});
   if(S.theme!=='contrast')map.addLayer({id:'seg-halo',type:'line',source:'segs',layout:cap,paint:{'line-color':col,'line-width':zw(8,26),'line-blur':6,'line-opacity':['interpolate',['linear'],['zoom'],12,0,15,['*',.35,['get','op']]]}});
   map.addLayer({id:'seg-selb',type:'line',source:'segs',filter:['==',['get','sel'],1],layout:cap,paint:{'line-color':c.halo,'line-width':zw(10,28),'line-blur':1.2,'line-opacity':.95}});
   map.addLayer({id:'seg-ok',type:'line',source:'segs',filter:['==',['get','st'],'ok'],layout:cap,paint:{'line-color':c.ok,'line-width':zw(3.2,10),'line-opacity':['get','op']}});

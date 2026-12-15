@@ -6,11 +6,18 @@ function rbGeo(id){let g=RB.geo[id];if(g)return g;const s=BYID[id];if(!s)return 
   return RB.geo[id]={pts,cum,len:cum[cum.length-1]||1}}
 function rbAt(g,d){const c=g.cum;let i=1;while(i<c.length-1&&c[i]<d)i++;const t=(d-c[i-1])/((c[i]-c[i-1])||1);const a=g.pts[i-1],b=g.pts[i];return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}
 /* renderData에서 호출: 로봇이 다닐 수 있는 구간(충족) 목록 갱신 */
+function rbMain(ids){/* 후보지 안에서 실제로 0.8km 이상 이어진 '충족 연결망'(가장 긴 충족 구간 묶음)만 고른다 */
+  const par=new Map(),f=x=>{while(par.get(x)!==x){par.set(x,par.get(par.get(x)));x=par.get(x)}return x},u=(a,b)=>{[a,b].forEach(k=>par.has(k)||par.set(k,k));const x=f(a),y=f(b);if(x!==y)par.set(x,y)};
+  const ek=id=>{const s=BYID[id];return [rbKey([s.geo[0][1],s.geo[0][0]]),rbKey([s.geo[s.geo.length-1][1],s.geo[s.geo.length-1][0]])]};
+  ids.forEach(id=>{const [a,b]=ek(id);u(a,b)});const L=new Map();ids.forEach(id=>{const r=f(ek(id)[0]);L.set(r,(L.get(r)||0)+BYID[id].len)});
+  let best=null,bl=-1;L.forEach((v,k)=>{if(v>bl){bl=v;best=k}});return ids.filter(id=>f(ek(id)[0])===best)}
 function robotPool(items){const pg=route().p[0],on=pg==='sites'||pg==='brief';
-  const ok=on?items.filter(it=>it.st==='ok'&&it.sst==='go').map(it=>it.seg.id):[];/* 조건 충족 후보지(go)의 충족 구간만. 추가 확인 필요 후보지와 후보지 밖 구간은 제외 */
-  const key=pg+'|'+ok.length+'|'+(ok[0]||'');if(key===RB.key)return;RB.key=key;RB.pool=ok;RB.ends=new Map();RB.bySite=new Map();
-  const sm=siteMapInfo()||{};ok.forEach(id=>{const si=sm[id];if(si){let a=RB.bySite.get(si.rid);if(!a)RB.bySite.set(si.rid,a=[]);a.push(id)}
-    const s=BYID[id];if(!s||s.geo.length<2)return;[s.geo[0],s.geo[s.geo.length-1]].forEach(p=>{const k=rbKey([p[1],p[0]]);let a=RB.ends.get(k);if(!a)RB.ends.set(k,a=[]);a.push(id)})});
+  const sm=siteMapInfo()||{},grp=new Map();
+  if(on)items.forEach(it=>{if(it.st!=='ok'||it.sst!=='go')return;const si=sm[it.seg.id];if(!si)return;let a=grp.get(si.rid);if(!a)grp.set(si.rid,a=[]);a.push(it.seg.id)});
+  RB.bySite=new Map();grp.forEach((ids,rid)=>RB.bySite.set(rid,rbMain(ids)));
+  const ok=[].concat(...RB.bySite.values());
+  const key=pg+'|'+ok.length+'|'+(ok[0]||'');if(key===RB.key)return;RB.key=key;RB.pool=ok;RB.ends=new Map();
+  ok.forEach(id=>{const s=BYID[id];if(!s||s.geo.length<2)return;[s.geo[0],s.geo[s.geo.length-1]].forEach(p=>{const k=rbKey([p[1],p[0]]);let a=RB.ends.get(k);if(!a)RB.ends.set(k,a=[]);a.push(id)})});
   RB.bots.forEach(r=>r.mk&&r.mk.remove());RB.bots=[];rbFill()}
 function rbChip(show){let c=$('#rbChip');if(!show){c&&c.remove();return}if(c||!$('#page'))return;c=document.createElement('div');c.id='rbChip';c.className='panel';c.innerHTML=`<span class="rbi">${ROBOT_SVG}</span><span><b>로봇 주행 예시</b><small>조건을 충족한 구간만 따라 실제 속도(시속 약 5km)로 이동합니다</small></span>`;$('#page').appendChild(c)}
 function rbOn(){return !!(LM&&LREADY&&LM.getSource('robots')&&S.theme!=='contrast'&&RB.pool&&RB.pool.length&&['sites','brief'].includes(route().p[0]))}
