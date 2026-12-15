@@ -641,3 +641,4 @@ nav a.on::after{display:none}
 .brand .bmark{display:block;width:32px;height:32px;flex:none;transition:transform .3s cubic-bezier(.3,.7,.4,1)}.brand .bmark svg{display:block}
 .brand:hover .bmark{transform:rotate(-6deg) scale(1.04)}
 .brand b{font-family:"Pretendard Variable","Pretendard",sans-serif;font-weight:700;letter-spacing:-.01em;font-size:16px;line-height:20px;color:var(--text)}
+.stag-anchor{transition:opacity .2s}.stag-anchor.dc{opacity:0;pointer-events:none}
