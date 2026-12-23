@@ -15,7 +15,7 @@ function srcOf(seg,k){const o=seg.src&&seg.src[k];
   if(o==='dem')return ['공개 고도 데이터 추정','Open-Meteo 고도 API(약 90m 격자 DEM)로 양 끝 고도차를 계산 · 짧은 구간은 오차가 큼','pub'];
   if(o==='asm')return k==='w'?['확보 가정','OSM에 폭 태그가 없어 가정 값 사용 · 보도통계자료·현장 실측으로 교체','asm']:k==='s'?['확보 가정','고도 자료를 받지 못해 가정 값 사용','asm']:SRCDEF[k];
   return SRCDEF[k]}
-function pgSegment(id,tab){
+function pgSegment0(id,tab){
   const s=BYID[id];if(!s)return notFound('구간 '+id);
   tab=tab||'basis';const cur=compute(crit(),[]),r=cur.res[id],c=crit();
   const aft=activeMods().length?compute(crit(),activeMods()):null;const ra=aft?aft.res[id]:null;

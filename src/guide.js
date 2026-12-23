@@ -2,15 +2,17 @@
 function guideModal(){
   modal(`<div class="gd-h"><h3>이용 안내</h3><button class="gd-x" data-act="closeModal" aria-label="닫기">✕</button></div>
   <div class="gd">
-   <section><h4>서비스 안내</h4><p>로봇의 운행조건에 따라 적합한 공간과 개선이 필요한 구간을<br>도입 전에 미리 검토하는 분석 서비스입니다.</p></section>
+   <section><h4>서비스 안내</h4><p>로봇 도입 후보지역별로 순찰 필요 지점과 기존 대응 현황, 로봇 운행조건·보행환경을 함께 보고<br>기존 대응에서 빠진 지점 중 로봇이 추가로 방문할 수 있다고 계산되는 지점을 비교합니다.<br>서울형 빅데이터 표준분석모델 신규 기능 제안을 위한 시연 데모입니다.</p></section>
+   <section><h4>분석 방법</h4><p>경로는 입력조건 충족 구간만 이용하고, 출발 지점으로 돌아올 수 있을 때만 지점을 더하는 근사 탐색입니다(최적해 아님).<br>미확인 구간은 방문 범위에 넣지 않으며, 기존 대응 지점은 추가 방문 수에 넣지 않습니다.</p></section>
    <section><h4>활용 데이터</h4><dl class="gdl">
     <dt>보행 공간정보</dt><dd>OpenStreetMap</dd>
     <dt>경사 정보</dt><dd>Open-Meteo 고도 데이터 기반 추정</dd>
     <dt>보도 폭·단차·장애물</dt><dd>일부 확보값 및 시연용 샘플 데이터</dd>
+    <dt>순찰 필요·기존 대응 지점</dt><dd>시연용 가상 데이터(위치는 OSM 보행망 노드)</dd>
     <dt>배경 지도</dt><dd>OpenFreeMap, Esri</dd>
     <dt>데이터 기준일</dt><dd>${DS.at||today}</dd></dl></section>
    <section><h4>분석 결과 구분</h4><dl class="gdl">
-    <dt>${tag('ok')}</dt><dd>설정한 운행조건을 모두 충족하는 구간</dd>
+    <dt>${tag('ok')}</dt><dd>입력한 운행조건을 모두 충족하는 구간 — 실제 운행 가능·안전성 검증을 뜻하지 않음</dd>
     <dt>${tag('bad')}</dt><dd>하나 이상의 운행조건을 충족하지 못하는 구간</dd>
     <dt>${tag('unk')}</dt><dd>정보가 부족해 판정하기 어려운 구간</dd></dl>
     <p class="gd-note">후보지는 조건을 충족하는 구간이 일정 규모 이상 이어진 공간을 기준으로 도출합니다.<br>연결망 길이는 이어진 구간의 총연장을 뜻합니다.</p></section>

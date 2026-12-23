@@ -6,7 +6,7 @@ const SEGS=[],BYID={};
 let DS={kind:'demo',name:'서울 중구·종로구 일대(가상)',notes:D.notes,segs:D.segs,scen:D.scen};
 function setSegs(a){SEGS.length=0;a.forEach(s=>SEGS.push(s));Object.keys(BYID).forEach(k=>delete BYID[k]);SEGS.forEach(s=>BYID[s.id]=s)}
 setSegs(D.segs);
-const ST={ok:'충족',bad:'제약',unk:'미확인'};
+const ST={ok:'입력조건 충족',bad:'제약',unk:'미확인'};
 const PRESETS={
   snow:{name:'제설',w:1.2,s:5,d:2.0,why:'눈·결빙 노면과 적설 시 유효 폭 감소를 고려한 보수적 가정'},
   patrol:{name:'순찰',w:1.0,s:6,d:2.0,why:'소형 차체 기반, 상대적으로 좁은 보도·완만한 경사 대응 가정'},
@@ -18,7 +18,7 @@ const SCEN=[
   {key:'slope',name:'경사 완화',short:'경사 완화',desc:'경사가 기준을 넘는 구간을 정비해 종단경사를 ‘기준 − 0.5%p’ 계획값으로 낮춘다고 가정합니다. 기존 값보다 나빠지지 않습니다.',check:'완화 공법·공사 가능 여부는 별도 검토가 필요합니다.',item:'s'},
   {key:'obstacle',name:'장애물 정리',short:'장애물 정리',desc:'장애물이 있는 구간의 볼라드·적치물 등을 정리해 장애물이 없는 상태로 가정합니다.',check:'동절기 임시 적치물은 시기별로 달라 현장 점검을 병행해야 합니다.',item:'o'}
 ];
-const S={preset:'snow',w:1.2,s:5,d:2.0,filter:'all',sel:'B-07',sort:'id',
+const S={preset:'patrol',w:1.0,s:6,d:2.0,filter:'all',sel:'B-07',sort:'id',
   scen:{width:true,step:true,slope:false,obstacle:false},cmp:['A-01','B-07','C-12'],
   survey:{},memos:{},extraHist:{},reports:[],cart:[],theme:'dark',size:'base',simError:false,layers:{ok:true,bad:true,unk:true,flow:true},view:'map',base:'basic',pitch:55,spaceTypes:{sidewalk:true,plaza:true,park:true,trail:false},dataMode:'demo',_loadTok:0,areaKey:'fav:cgc',vkey:'',saved:null,page:null};
 try{const t=localStorage.getItem('re-theme'),z=localStorage.getItem('re-size');if(t)S.theme=t;if(z)S.size=z}catch(e){}

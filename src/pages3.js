@@ -63,7 +63,7 @@ function newReportModal(){const am=S._repMods||[];
   <div class="btns"><button class="btn" data-act="closeModal">취소</button><button class="btn solid" data-act="mkReport">만들기</button></div>`);
 }
 function pgReport(id){
-  const r=allReports().find(x=>x.id===id);if(!r)return notFound('보고서');
+  const r=allReports().find(x=>x.id===id);if(!r)return notFound('보고서');if(r.kind==='rda')return rdReportHTML(r);
   const s=r.snap,c=s.crit,mono="font-family:'JetBrains Mono',monospace",tot=s.tm.real+s.tm.est+s.tm.demo||1;
   const g=s.sites.filter(x=>x.status==='go').length;
   const srcRow=k=>{const m=s.src[k];return `<tr><td>${KN[k]}</td>${['field','obs','est','demo','none'].map(x=>`<td style="text-align:right;${mono}">${m[x]||'—'}</td>`).join('')}</tr>`};

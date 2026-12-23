@@ -9,8 +9,6 @@ on:
         description: '특정 구만 다시 받기 (쉼표 구분, 비우면 25개 구 전체)'
         required: false
         default: ''
-  schedule:
-    - cron: '17 18 * * 0'   # 매주 월요일 03:17 KST
 
 permissions:
   contents: write

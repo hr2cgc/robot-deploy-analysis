@@ -1,6 +1,6 @@
 /* ============ 후보지 상세 / 현장 확인 ============ */
 function edgeGain(si,b){const cur=SL.cur,pot=SEGS.filter(s=>cur.res[s.id].st!=='bad').map(s=>s.id).concat([b.id]);const c=components(pot).find(x=>x.ids.includes(b.id));return c?c.len-si.maxLen:0}
-function pgSiteDetail(rid){
+function pgSiteDetail0(rid){
   refreshSL();const si=siteByRid(rid);
   if(!si)return `<div class="pg"><div class="blk" style="margin:120px auto;width:680px;padding:44px;text-align:center"><h2 style="font-size:24px">현재 조건에서는 후보지가 아닙니다</h2><p class="note" style="margin-top:10px;font-size:15px;line-height:1.7">운행조건이나 최소 연결망 규모를 바꾸면 후보지 구성이 달라집니다. 후보지 목록에서 다시 선택해 주세요.</p><button class="btn solid" style="margin-top:22px" data-go="#/sites">후보지 목록</button></div></div>`;
   const cur=SL.cur,c=crit(),st=si.status,org=(S.setup&&S.setup.org)||'sisul';
@@ -47,7 +47,7 @@ function pgSurvey(){
   const c=S.setup&&S.setup.csv;
   return shell([['운행 적합성 분석','#/sites'],['현장 확인']],'현장 확인 목록','값이 비어 판정을 보류한 후보지 안 구간입니다. 충족으로 확인되면 연결망이 크게 늘어나는 구간부터 보여 줍니다.',
    `<button class="btn" data-act="surveyCsv">조사 목록 내려받기 (CSV)</button><button class="btn solid" data-act="csvPick">조사 결과 올리기 (CSV)</button><input type="file" id="csvIn" accept=".csv,text/csv" style="display:none">`,
-   `<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:16px"><div class="blk" style="padding:18px 26px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px">
+   `<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:16px">${typeof rdSurveyBlk==='function'?rdSurveyBlk():''}<div class="blk" style="padding:18px 26px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px">
     <div><div class="sub">확인 필요 구간 (후보지 내)</div><div class="bigfig" style="font-size:30px">${fmtN(rows.length)}<span style="font-size:16px;color:var(--muted)">구간 · ${kmf(len)}km</span></div></div>
     <div><div class="sub">그중 후보지 우선 조사</div><div class="bigfig" style="font-size:30px;color:var(--unk)">${fmtN(needN)}<span style="font-size:16px;color:var(--muted)">구간</span></div></div>
     <div><div class="sub">현재 조건 충족 후보지</div><div class="bigfig" style="font-size:30px">${go}<span style="font-size:16px;color:var(--muted)">곳</span></div></div>

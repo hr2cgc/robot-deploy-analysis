@@ -78,14 +78,14 @@ function initLeaflet(){
   LBASEK=curBase();
   LM.on('style.load',onStyle);
   LM.on('move',()=>requestAnimationFrame(positionCallout));
-  LM.on('click',e=>{if(!LREADY||!LM.getLayer('seg-hit'))return;const f=LM.queryRenderedFeatures(e.point,{layers:['seg-hit']});if(f.length)selectSeg(f[0].properties.id,true);else if(route().p[0]==='analysis'&&S.sel){S.sel=null;updAnalysis()}else if(route().p[0]==='sites'&&S.site){S._noSite=true;S.site=null;S._flySite=null;updSites()}});
+  LM.on('click',e=>{if(!LREADY||!LM.getLayer('seg-hit'))return;if(rdMapClick(e))return;const f=LM.queryRenderedFeatures(e.point,{layers:['seg-hit']});if(f.length)selectSeg(f[0].properties.id,true);else if(route().p[0]==='analysis'&&S.sel){S.sel=null;updAnalysis()}else if(route().p[0]==='sites'&&S.site){S._noSite=true;S.site=null;S._flySite=null;updSites()}});
   LM.on('mousemove',e=>{if(!LREADY||!LM.getLayer('seg-hit'))return;LM.getCanvas().style.cursor=LM.queryRenderedFeatures(e.point,{layers:['seg-hit']}).length?'pointer':''});
   LM.on('sourcedata',e=>{if(e.sourceId==='om'&&e.tile)S._omOK=true});
   LM.on('error',e=>{if(e.sourceId!=='om'&&!/openfreemap/.test(String(e.error&&e.error.message)))return;S._omErr=(S._omErr||0)+1;
     if(!S._omOK&&S._omErr>=3&&!S._omFail){S._omFail=true;toast('3D 건물 지도 서버에 연결하지 못해 2D 회색 지도로 바꿉니다');applyBase();ctlRender&&ctlRender()}});
   setInterval(()=>{if(!LREADY||S.theme==='contrast'||!LM||!LM.getLayer('seg-flow')||document.hidden)return;FSTEP=(FSTEP+1)%FLOWSEQ.length;try{LM.setPaintProperty('seg-flow','line-dasharray',FLOWSEQ[FSTEP])}catch(e){}},90);
 }
-function onStyle(){addSegLayers(LM,segFC([]));LREADY=true;if(LDATA)renderData()}
+function onStyle(){addSegLayers(LM,segFC([]));rdLayers(LM);LREADY=true;if(rdPage()){LM._segHash=null;rdMapUpdate();return}if(LDATA)renderData()}
 function setAtt(k){const e=$('#attr');if(e)e.textContent=baseDef(k).att}
 function applyBase(force){if(!LM)return;const k=curBase();if(force)LBASEK=null;setAtt(k);$$('#baseCtl button').forEach(b=>b.classList.toggle('on',b.dataset.arg===k));
   if(k===LBASEK)return;LBASEK=k;LREADY=false;LM.setStyle(styleFor(k),{diff:false})}
@@ -96,7 +96,7 @@ function hexEl(st,id){const e=document.createElement('div');e.className='hexpin 
 function tagEl(r,s,main){const e=document.createElement('div');e.className='mk-wrap '+(main?'main ':'')+r.st;e.innerHTML=`<div class="mk-tag"><i></i><b>${s.id}</b><span>${ST[r.st]}</span>${main?`<em>${s.len}m</em>`:''}</div><div class="mk-stem"></div>`;return e}
 const midOf=s=>s.geo[Math.floor(s.geo.length/2)];
 function renderData(){
-  const {cur,mods,bef}=LDATA;if(!LM||!LREADY||!LM.getSource('segs'))return;
+  const {cur,mods,bef}=LDATA;if(!LM||!LREADY||!LM.getSource('segs'))return;if(rdPage())return;rdClear();
   const lg=new Set();cur.cs.forEach(c=>{if(c.len===cur.largest)c.ids.forEach(i=>lg.add(i))});
   const sm=siteMapInfo(),SM=!!sm;
   const items=SEGS.filter(s=>S.layers[cur.res[s.id].st]).map(s=>{const si=sm&&sm[s.id];return {seg:s,st:cur.res[s.id].st,flow:S.layers.flow&&lg.has(s.id),sel:!SM&&s.id===S.sel,chg:mods.length&&bef.res[s.id].st!==cur.res[s.id].st,op:SM&&!si?.35:1,site:si?si.key:'',sst:si?si.status:'',ssel:si&&(route().p[0]!=='brief'||S._bfFocus)&&si.rid===S.site}});
