@@ -50,7 +50,7 @@ with sync_playwright() as p:
   pg.mouse.click(xy['x'],xy['y']);pg.wait_for_timeout(1500);ok('지도 클릭으로 출발 지점 지정',E("R.depot.A")==xy['n'] and not E("R.pick"),str(E("R.depot.A"))+' 기대 '+xy['n']);E("ACT.rdepotReset()");pg.wait_for_timeout(500)
   # 후보지 선택 동기화
   E("location.hash='#/deploy'");pg.wait_for_timeout(2500);E("ACT.rcand('B')");pg.wait_for_timeout(2000)
-  ok('후보지 선택 시 결과·지도 동기화',E("R.cand")=='B' and E("document.querySelector('.rd-card.sel .sc-t b').textContent")=='공원 B' and E("document.querySelector('.rd-tagk.on b').textContent")=='B')
+  ok('후보지 선택 시 결과·지도 동기화',E("R.cand")=='B' and E("document.querySelector('.rd-card.sel .sc-t b').textContent")=='공원 B' and E("LM.getSource('rd-lbl')._data.features.find(f=>f.properties.on===1).properties.t")=='공원 B' and E("document.querySelector('.rd-ctx .rd-cs button.on').textContent")=='공원 B')
   E("ACT.rcand('A')");pg.wait_for_timeout(1500)
   # 검토서
   E("ACT.rfixTop()");E("ACT.rreport()");pg.wait_for_timeout(300);E("ACT.rmkReport()");pg.wait_for_timeout(2000)
@@ -69,6 +69,12 @@ with sync_playwright() as p:
   sid=E("SEGS.find(s=>s.gu==='강남구').id");E(f"location.hash='#/segment/{sid}'");pg.wait_for_timeout(2000);ok('구간 상세',sid in E("document.querySelector('#page').innerText"))
   E(f"surveyModal('{sid}')");pg.wait_for_timeout(300);ok('현장조사 입력 창',E("!!document.querySelector('#sW')"));E("closeModal()")
   rid=E("refreshSL().sites[0].rid");E(f"location.hash='#/site/{rid}'");pg.wait_for_timeout(2500);ok('후보지 상세',E("document.querySelector('#page').innerText.length")>200)
+  # 지도 레이어로 그린 지점(지도 이동과 동기)
+  E("location.hash='#/env'");pg.wait_for_timeout(3000)
+  ok('업무 지점이 지도 레이어로 표시',E("!!LM.getLayer('rd-pt')&&LM.getSource('rd-pts')._data.features.length>0&&!document.querySelector('.maplibregl-marker .rdp')"))
+  # 지점 클릭 → 선택
+  xy=E("(()=>{const a=rdCur(R.cand),p=a.cand.points.find(x=>a.cls[x.id]==='visit');const q=LM.project([p.lng,p.lat]);const r=document.getElementById('lmap').getBoundingClientRect();return {x:q.x+r.left,y:q.y+r.top,id:p.id}})()")
+  pg.mouse.click(xy['x'],xy['y']);pg.wait_for_timeout(800);ok('지도에서 지점 클릭 → 목록 선택',E("R.ptSel")==xy['id'],str(E("R.ptSel")))
   ok('브라우저 오류 없음',not errs,'; '.join(errs[:3]))
   b.close()
 for r in R:print(r[0],r[1],('· '+r[2])[:160] if r[2] else '')

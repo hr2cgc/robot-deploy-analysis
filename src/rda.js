@@ -29,12 +29,11 @@ function rdCondLine(){return `${condText()} · 이동 ${R.speed.toFixed(1)}km/h 
 function rdNum(k){const [lab,u,a,b,st,dec]=RD_PARAM[k];return `<div class="nrow"><label for="rp-${k}">${lab}</label><div class="stp"><button data-act="rnudge" data-arg="${k}:-1" aria-label="${lab} 낮추기">−</button><input id="rp-${k}" type="number" data-rda="${k}" min="${a}" max="${b}" step="${st}" value="${R[k].toFixed(dec)}"><span class="u">${u}</span><button data-act="rnudge" data-arg="${k}:1" aria-label="${lab} 높이기">+</button></div></div>`}
 function rdLeft(pg){
   const cands=RDA_SCEN.cands.map(c=>{const cd=rdCand(c.key),n=cd.points.filter(p=>p.need).length,cv=cd.points.filter(p=>p.need&&p.covered).length;
-    return `<button class="rd-cl ${R.cand===c.key?'on':''}" data-act="rcand" data-arg="${c.key}"><span class="rd-k">${c.key}</span><span><b>${c.name}</b><small>${c.where}</small></span><em>필요 ${n} · 기존 ${cv}</em></button>`}).join('');
+    return `<button class="rd-cl ${R.cand===c.key?'on':''}" data-act="rcand" data-arg="${c.key}"><span><b>${c.name}</b><small>${c.where}</small></span><em>필요 ${n} · 기존 ${cv}</em></button>`}).join('');
   return `<aside class="panel" id="left">
    <div class="cp-h">분석 조건</div>
    <div class="cp-g"><div class="rd-kv"><span>분석 대상</span><b>강남구</b></div><div class="rd-kv"><span>로봇 활용 유형</span><b>순찰</b></div></div>
-   <div class="cp-g"><div class="cp-l"><span>도입 검토 후보지역</span></div>${cands}</div>
-   <div class="cp-g"><div class="cp-l"><span>로봇 운행조건 <small class="rd-same">후보지 공통</small></span><button class="lnk" data-act="rresetCrit">기본값</button></div>${numRow('w')}${numRow('s')}${numRow('d')}
+   <div class="cp-g"><div class="cp-l"><span>로봇 운행조건 <small class="rd-same">후보지 공통 가정</small></span><button class="lnk" data-act="rresetCrit">기본값</button></div>${numRow('w')}${numRow('s')}${numRow('d')}
      <div class="cp-n">장애물은 ‘없음’일 때만 통과. 기본값은 순찰 시연용 가정이며 제조사 제원·법정 기준이 아닙니다.</div></div>
    <div class="cp-g"><div class="cp-l"><span>운행·작업시간 가정</span><button class="lnk" data-act="rresetTime">기본값</button></div>${rdNum('speed')}${rdNum('budget')}${rdNum('work')}</div>
    ${pg==='env'?rdDepotBox():''}
@@ -46,17 +45,17 @@ function rdDepotBox(){const cd=rdCand(R.cand),chg=!!R.depot[R.cand];
    <div class="cp-n">${chg?'직접 지정한 지점':'시연 초기값(공원 가장자리 가정)'} · 노드 ${esc(cd.depot.replace(/^n/,''))}</div></div>`}
 /* ---------- 비교 차트 ---------- */
 function rdBars(rows){const mx=Math.max(1,...rows.map(r=>r.need));
-  return `<div class="rd-bars">${rows.map(r=>{const w=x=>x/mx*100;return `<div class="rd-br ${R.cand===r.key?'on':''}" data-act="rcand" data-arg="${r.key}"><span class="rd-k sm">${r.key}</span><div class="rd-bt">
+  return `<div class="rd-bars">${rows.map(r=>{const w=x=>x/mx*100;return `<div class="rd-br ${R.cand===r.key?'on':''}" data-act="rcand" data-arg="${r.key}"><span class="rd-bk">${r.key}</span><div class="rd-bt">
      <i class="cov" style="width:${w(r.cov)}%" title="기존 대응 ${r.cov}"></i><i class="rv" style="width:${w(r.visit)}%" title="추가 방문(가정) ${r.visit}"></i><i class="gap" style="width:${w(r.left)}%" title="남는 공백 ${r.left}"></i></div>
-     <b class="num">${r.cov}<span>+</span><em>${r.visit}</em><span>/</span>${r.need}</b></div>`}).join('')}
-   <div class="rd-lg"><span><i class="cov"></i>기존 대응</span><span><i class="rv"></i>로봇 추가 방문(가정)</span><span><i class="gap"></i>남는 공백</span></div></div>`}
+     <b class="num"><em>${r.visit}</em><span>/ ${r.gap}</span></b></div>`}).join('')}
+   <div class="rd-lg"><span><i class="cov"></i>기존 대응</span><span><i class="rv"></i>추가 방문(가정)</span><span><i class="gap"></i>남는 공백</span><span class="r">추가 / 공백</span></div></div>`}
 /* ---------- 화면 1. 도입 대상지 분석 ---------- */
-function rdCtx(t){return `<div class="rd-ctx"><b>${t}</b><span class="vtag">가상 시나리오</span><span class="rd-cond" title="${esc(rdCondLine())}">${esc(rdCondLine())}</span></div>`}
+function rdCtx(t){return `<div class="rd-ctx"><b>${t}</b><div class="rd-cs">${RDA_SCEN.cands.map(c=>`<button class="${R.cand===c.key?'on':''}" data-act="rcand" data-arg="${c.key}">${c.name}</button>`).join('')}</div><span>가상 시나리오</span></div>`}
 function rdMapShell(title){return `<div id="mapbar"><div id="mapctl"></div>${rdCtx(title)}</div><div id="attr"></div><div id="rdLegend" class="panel">${rdLegend()}</div>`}
-function rdLegend(){return `<div class="rl-g"><span><i class="rlp rv">1</i>추가 방문(가정)</span><span><i class="rlp cov"></i>기존 대응</span><span><i class="rlp unk"></i>미확인 구간 경유</span><span><i class="rlp bad"></i>제약·단절</span><span><i class="rlp dim"></i>시간 초과</span><span><i class="rlp dep"></i>출발·복귀</span></div>
-  <div class="rl-g"><span><i class="ll rt"></i>검토용 방문 경로</span><span><i class="gl"></i>입력조건 충족</span><span><i class="gl bad"></i>제약</span><span><i class="gl unk"></i>미확인</span></div>`}
+function rdLegend(){return `<div class="rl-g"><span><i class="rlp rv"></i>추가 방문(가정)</span><span><i class="rlp cov"></i>기존 대응</span><span><i class="rlp unk"></i>미확인 경유</span><span><i class="rlp bad"></i>제약·단절</span><span><i class="rlp dim"></i>시간 초과</span><span><i class="rlp dep"></i>출발·복귀</span><span><i class="ll rt"></i>검토 경로</span></div>
+  <div class="rl-g sub"><span>구간</span><span><i class="gl"></i>입력조건 충족</span><span><i class="gl bad"></i>제약</span><span><i class="gl unk"></i>미확인</span></div>`}
 function pgDeploy(){
-  return `${rdMapShell('강남구 공원 순찰로봇 추가 도입 검토')}${rdLeft('deploy')}
+  return `${rdMapShell('강남구 공원 순찰로봇 도입 검토')}${rdLeft('deploy')}
   <aside class="panel" id="right"><div class="rd-rh"><b>도입 후보지 비교</b><small>현재 조건 · 로봇 1대 가정</small></div><div class="list rd-scroll" id="rdR"></div>
    <div class="rfoot2"><button class="btn" data-go="#/effect">도입 효과 비교</button><button class="btn solid" data-act="rreport">도입 검토서</button></div></aside>`}
 function rdLoading(){return `<div class="ph" style="margin:20px 18px;padding:34px 20px;flex-direction:column;gap:8px"><span class="spin"></span><b style="color:var(--text)">강남구 보행망을 불러오는 중입니다</b><span>서울 25개 구 데이터를 받은 뒤 바로 계산합니다.</span>${S.staticFailed?'<button class="btn sm" data-act="retry">다시 시도</button>':''}</div>`}
@@ -66,24 +65,25 @@ function updDeploy(){const el=$('#rdR');if(!el)return;
   const T=k=>rows.reduce((s,r)=>s+r[k],0);
   const kp=(l,v,c,t)=>`<div class="rd-kp ${c||''}" title="${t||''}"><small>${l}</small><b class="num">${fmtN(v)}</b></div>`;
   const sel=rows.find(r=>r.key===R.cand)||rows[0],a=sel.a,cd=a.cand;
-  el.innerHTML=`<div class="rd-kps">${kp('후보지역',rows.length)}${kp('순찰 필요 지점',T('need'))}${kp('기존 대응',T('cov'),'cov')}${kp('기존 대응 공백',T('gap'),'gap','기존 순찰에 포함되지 않은 필요 지점(가상 데이터 기준, 실제 행정 공백으로 단정하지 않음)')}${kp('추가 방문(가정)',T('visit'),'rv')}</div>
-   ${rdBars(rows)}
-   ${rows.map(r=>rdCard(r,r.key===R.cand)).join('')}`;
+  el.innerHTML=`<div class="rd-kps">${kp('순찰 필요',T('need'))}${kp('기존 대응',T('cov'),'cov')}${kp('기존 대응 공백',T('gap'),'gap','기존 순찰에 포함되지 않은 필요 지점(가상 데이터 기준, 실제 행정 공백으로 단정하지 않음)')}${kp('추가 방문(가정)',T('visit'),'rv')}</div>
+   <div class="rd-lh"><span>후보지</span><span class="rd-lg"><span><i class="cov"></i>기존 대응</span><span><i class="rv"></i>추가 방문(가정)</span><span><i class="gap"></i>남는 공백</span></span></div>
+   ${rows.map(r=>rdCard(r,r.key===R.cand,Math.max(...rows.map(x=>x.need)))).join('')}`;
   rdMapUpdate()}
-function rdCard(r,sel){const a=r.a,d=a.dir,cd=a.cand;
-  const m=(l,v,c)=>`<div><small>${l}</small><b class="num ${c||''}">${v}</b></div>`;
+function rdCard(r,sel,mx){const a=r.a,d=a.dir,cd=a.cand,w=x=>x/Math.max(1,mx)*100;
+  const m=(l,v,c)=>`<div><small>${l}</small><b class="num ${c||''}">${v}</b></div>`;/* 지표 */
   let h=`<div class="rd-card ${sel?'sel':''}" data-act="rcand" data-arg="${r.key}">
-   <div class="sc-h"><span class="sc-k rd-k">${r.key}</span><div class="sc-t"><b>${esc(cd.name)}</b><small>${esc(cd.where)} · 반경 ${cd.r}m</small></div><span class="rd-dir ${d.k}">${d.t}</span></div>
-   <div class="rd-m5">${m('필요',r.need)}${m('기존 대응',r.cov)}${m('공백',r.gap,'gapc')}${m('추가(가정)',r.visit,'rbc')}${m('남는 공백',r.left)}</div>`;
+   <div class="sc-h"><div class="sc-t"><b>${esc(cd.name)}</b><small>${esc(cd.where)} · 반경 ${cd.r}m</small></div><span class="rd-dir ${d.k}"><i></i>${d.t}</span></div>
+   <div class="rd-cbar"><div class="rd-bt"><i class="cov" style="width:${w(r.cov)}%"></i><i class="rv" style="width:${w(r.visit)}%"></i><i class="gap" style="width:${w(r.left)}%"></i></div><b class="num"><em>+${r.visit}</em><span>/ 공백 ${r.gap}</span></b></div>`;
+  if(sel)h+=`<div class="rd-m5">${m('순찰 필요',r.need)}${m('기존 대응',r.cov)}${m('공백',r.gap)}${m('추가(가정)',r.visit,'rbc')}${m('남는 공백',r.left)}</div>`;
   if(sel){const blk=a.blocks.length,oth=a.cnt.unk+a.cnt.blocked+a.cnt.nonet;
     h+=`<p class="rd-why">${d.why}.</p>
     <div class="rd-m3"><div><small>검토용 경로 연장</small><b class="num">${a.order.length?fmtM(a.len):'—'}</b></div><div><small>이동 + 작업 / 운행시간</small><b class="num">${a.order.length?fmtMin(a.time):'—'}<span> / ${R.budget}분</span></b></div><div><small>현장 확인 필요 구간</small><b class="num ${blk?'unkc':''}">${blk}</b></div></div>
     ${oth?`<div class="rd-note">미확인 구간 경유 ${a.cnt.unk} · 제약 단절 ${a.cnt.blocked}${a.cnt.nonet?` · 보행망 미연결 ${a.cnt.nonet}`:''}${a.cnt.time?` · 시간 초과 ${a.cnt.time}`:''} — 미확인 구간은 방문 범위에 넣지 않았습니다.</div>`:''}
-    <div class="rd-acts"><button class="btn sm solid" data-go="#/env">운행환경 분석</button><button class="btn sm" data-act="rpts">업무 지점 보기</button></div>`}
+    <div class="rd-acts"><button class="btn sm" data-act="rpts">업무 지점</button><button class="btn sm solid" data-go="#/env">운행환경 분석 →</button></div>`}
   return h+'</div>'}
 /* ---------- 화면 2. 운행환경 분석 ---------- */
 function pgEnv(){
-  return `${rdMapShell('운행환경 분석 · '+esc((rdCand(R.cand)||{}).name||''))}${rdLeft('env')}<div id="callout"></div>
+  return `${rdMapShell('운행환경')}${rdLeft('env')}<div id="callout"></div>
   <aside class="panel" id="right"><div class="vt" role="tablist">${[['pts','업무 지점'],['seg','구간'],['blk','보완 검토']].map(([k,n])=>`<a class="${R.tab===k?'on':''}" data-act="rtab" data-arg="${k}" role="tab">${n}</a>`).join('')}</div>
    <div class="rsum" id="rdSum"></div><div class="rtools" id="rdTools"></div><div class="list" id="rdList"></div>
    <div class="rfoot2"><button class="btn" data-go="#/survey">현장 확인 목록</button><button class="btn solid" data-go="#/effect">도입 효과 비교</button></div></aside>`}
@@ -93,7 +93,7 @@ function updEnv(){if(!$('#rdSum'))return;
   if(!rdReady()){$('#rdSum').innerHTML='';$('#rdList').innerHTML=rdLoading();return}
   const a=rdCur(R.cand),b=rdRun(R.cand,'robot'),cn=a.cnt,nf=(R.fix[R.cand]||[]).length;
   const tm=Math.min(100,a.time/Math.max(1,R.budget)*100),mv=a.move/(R.speed*1000/60);
-  $('#rdSum').innerHTML=`<div class="rd-flow"><div><small>기존 대응 공백</small><b class="num gapc">${cn.gap}</b></div><i>→</i><div><small>추가 방문(가정)</small><b class="num rbc">${cn.visit}</b></div><i>→</i><div><small>남는 공백</small><b class="num">${cn.left}</b></div></div>
+  $('#rdSum').innerHTML=`<div class="rd-flow"><div><small>기존 대응 공백</small><b class="num">${cn.gap}</b></div><div><small>추가 방문(가정)</small><b class="num rbc">${cn.visit}</b></div><div><small>남는 공백</small><b class="num">${cn.left}</b></div></div>
    ${nf?`<div class="rd-fixon"><span>보완 가정 ${nf}구간 적용 중</span><span>현재 조건 ${b.cnt.visit} → <b>${cn.visit}</b></span><button class="lnk" data-act="rfixClear">해제</button></div>`:''}
    <div class="rd-time"><div class="rd-tb"><i class="mv" style="width:${Math.min(100,mv/Math.max(1,R.budget)*100)}%"></i><i class="wk" style="width:${Math.min(100-Math.min(100,mv/Math.max(1,R.budget)*100),a.workT/Math.max(1,R.budget)*100)}%"></i></div>
    <div class="rd-tl"><span>경로 ${a.order.length?fmtM(a.len):'—'}</span><span>이동 ${fmtMin(mv)} + 작업 ${fmtMin(a.workT)} / ${R.budget}분</span></div></div>`;
@@ -128,13 +128,13 @@ function pgEffect(){
   if(!rdReady())return shell([],'도입 효과 비교','','',rdLoading());
   const k=R.cand,cd=rdCand(k),A0=rdRun(k,'keep'),A1=rdRun(k,'robot'),A2=rdRun(k,'fix'),nf=(R.fix[k]||[]).length;
   const tabs=`<div class="seg2 rd-cs">${RDA_SCEN.cands.map(c=>`<button class="${k===c.key?'on':''}" data-act="rcand" data-arg="${c.key}">${c.name}</button>`).join('')}</div>`;
-  const mx=Math.max(1,A0.cnt.need);const bar=(lab,cov,vis,left)=>`<div class="rd-eb"><span>${lab}</span><div class="rd-bt"><i class="cov" style="width:${cov/mx*100}%"></i><i class="rv" style="width:${vis/mx*100}%"></i><i class="gap" style="width:${left/mx*100}%"></i></div><b class="num">${cov}<span>+</span><em>${vis}</em><span>/</span>${A0.cnt.need}</b></div>`;
+  const mx=Math.max(1,A0.cnt.need);const bar=(lab,cov,vis,left)=>`<div class="rd-eb"><span>${lab}</span><div class="rd-bt"><i class="cov" style="width:${cov/mx*100}%"></i><i class="rv" style="width:${vis/mx*100}%"></i><i class="gap" style="width:${left/mx*100}%"></i></div><b class="num"><em>${vis}</em><span>/ ${A0.cnt.gap}</span></b></div>`;
   const fx=rdFix(k),rows=[];const seen=new Set();A1.blocks.forEach(b=>{seen.add(b.id);rows.push(b)});[...fx].forEach(id=>{if(!seen.has(id)){const s=A1.segs.find(x=>x.id===id);if(s)rows.push({id,seg:s,st:judge(s,crit(),[]).st,pts:[]})}});
   const body=`<div class="rd-eff">
    <div class="rd-alts">${rdAlt(A0,'기존 순찰 대응 유지','대안 1','keep')}${rdAlt(A1,'로봇 1대 추가 투입','대안 2 · 현재 조건','robot')}${nf?rdAlt(A2,'운행 제약 '+nf+'곳 해소 후 로봇 1대','대안 3 · 보완 가정','fix'):`<div class="rd-alt a-fix empty"><div class="rd-ah"><small>대안 3 · 보완 가정</small><b>운행 제약 해소 후 로봇 1대</b></div><p>오른쪽 목록에서 보완할 구간을 고르면 같은 기준으로 계산합니다.</p><button class="btn sm solid" data-act="rfixTop">연결 효과 큰 3곳 적용</button></div>`}</div>
    <div class="rd-ecol">
     <div class="blk rd-chart"><div class="rd-sh">업무 지점 방문 범위</div>${bar('대안 1',A0.cnt.covered,0,A0.cnt.gap)}${bar('대안 2',A1.cnt.covered,A1.cnt.visit,A1.cnt.left)}${nf?bar('대안 3',A2.cnt.covered,A2.cnt.visit,A2.cnt.left):''}
-     <div class="rd-lg"><span><i class="cov"></i>기존 대응</span><span><i class="rv"></i>로봇 추가 방문(가정)</span><span><i class="gap"></i>남는 공백</span></div></div>
+     <div class="rd-lg"><span><i class="cov"></i>기존 대응</span><span><i class="rv"></i>추가 방문(가정)</span><span><i class="gap"></i>남는 공백</span><span class="r">추가 / 공백</span></div></div>
     <div class="blk rd-maps"><div class="rd-mp"><div class="rd-sh">대안 2 · 현재 조건</div><div id="rdMiniA" class="rd-mini"></div></div><div class="rd-mp"><div class="rd-sh">대안 3 · 보완 가정</div>${nf?'<div id="rdMiniB" class="rd-mini"></div>':'<div class="rd-mini rd-mph">보완할 구간을 고르면<br>같은 기준으로 다시 계산한 경로가 나옵니다</div>'}</div></div>
    </div>
    <div class="blk rd-fixl"><div class="rd-sh">보완 가정 구간 <small>${rows.length}곳</small></div><div class="rd-bh">대안 2에서 닿지 못한 공백 지점까지의 경로 위 제약·미확인 구간입니다. 보완 가정은 계획값이며 정비 가능성·공사비는 반영하지 않았습니다.</div>
@@ -143,52 +143,70 @@ function pgEffect(){
   </div>`;
   return shell([],'도입 효과 비교',`${esc(cd.name)} · ${esc(cd.where)} · ${esc(rdCondLine())} · 정비 가능성·공사비·로봇 성능이 검증되지 않은 도입 가정에 따른 분석 결과입니다`,`${tabs}<button class="btn" data-go="#/env">운행환경 분석</button><button class="btn solid" data-act="rreport">도입 검토서</button>`,body)}
 /* ---------- 지도 ---------- */
-let RMK=[],RMINI=[];
+let RMINI=[];
 function rdCircle(c,r,n=72){const pts=[];for(let i=0;i<=n;i++){const t=i/n*2*Math.PI;pts.push([c[1]+r*Math.sin(t)/(111320*Math.cos(c[0]*Math.PI/180)),c[0]+r*Math.cos(t)/110540])}return pts}
-function rdLayers(map){if(map.getSource('rd-route'))return;const rb=getComputedStyle(document.body).getPropertyValue('--rb').trim()||'#5AC8FA';
-  map.addSource('rd-route',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
-  map.addLayer({id:'rd-route-case',type:'line',source:'rd-route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#05080d','line-width':['interpolate',['linear'],['zoom'],13,5,18,14],'line-opacity':.85}});
-  map.addLayer({id:'rd-route',type:'line',source:'rd-route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':rb,'line-width':['interpolate',['linear'],['zoom'],13,2.5,18,7],'line-opacity':.95}});
-  try{lblTop(map)}catch(e){}}
-function rdClear(){RMK.forEach(m=>m.remove());RMK=[];if(LM&&LM.getSource&&LM.getSource('rd-route'))LM.getSource('rd-route').setData({type:'FeatureCollection',features:[]})}
+const EMPTY={type:'FeatureCollection',features:[]};
+/* 업무 지점·출발 지점·후보지 이름은 지도 레이어(WebGL)로 그린다: HTML 마커처럼 지도 이동에 뒤처지지 않음 */
+function rdLayers(map){if(map.getSource('rd-route'))return;const v=n=>getComputedStyle(document.body).getPropertyValue(n).trim();
+  const rv=v('--rb')||'#5AC8FA',bad=v('--bad'),unk=v('--unk'),dim=v('--dim'),cov=v('--cov')||'#7d8a9c',bg=S.theme==='light'?'#ffffff':'#0b1119',fg=S.theme==='light'?'#0E1726':'#EAF0F7';
+  const glyph=!!(map.getStyle()&&map.getStyle().glyphs);
+  ['rd-route','rd-pts','rd-dep','rd-lbl','rd-ptn','rd-dept'].forEach(k=>map.addSource(k,{type:'geojson',data:EMPTY}));/* 글자 레이어는 별도 소스: 글꼴을 못 받아도 원·선은 그려짐 */
+  map.addLayer({id:'rd-route-case',type:'line',source:'rd-route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':bg,'line-width':['interpolate',['linear'],['zoom'],13,4,18,11],'line-opacity':.9}});
+  map.addLayer({id:'rd-route',type:'line',source:'rd-route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':rv,'line-width':['interpolate',['linear'],['zoom'],13,2,18,5]}});
+  const Z=(a,b)=>['interpolate',['linear'],['zoom'],13,a,18,b],col=['match',['get','c'],'visit',rv,'covered',cov,'unk',unk,'blocked',bad,'nonet',bad,dim];
+  map.addLayer({id:'rd-pt-sel',type:'circle',source:'rd-pts',filter:['==',['get','sel'],1],paint:{'circle-radius':Z(10,15),'circle-color':'rgba(0,0,0,0)','circle-stroke-color':rv,'circle-stroke-width':2}});
+  map.addLayer({id:'rd-pt',type:'circle',source:'rd-pts',paint:{
+    'circle-radius':['interpolate',['linear'],['zoom'],13,['match',['get','c'],'visit',6.5,'covered',4.5,'skip',2,5],18,['match',['get','c'],'visit',11,'covered',7,'skip',3.5,8]],
+    'circle-color':['match',['get','c'],'visit',rv,'covered',cov,bg],
+    'circle-stroke-color':['match',['get','c'],'visit',bg,'covered',bg,col],
+    'circle-stroke-width':['match',['get','c'],'visit',1.5,'covered',1,2],
+    'circle-opacity':['case',['==',['get','far'],1],.35,1],'circle-stroke-opacity':['case',['==',['get','far'],1],.35,1]}});
+  map.addLayer({id:'rd-dep',type:'circle',source:'rd-dep',paint:{'circle-radius':Z(5,8),'circle-color':fg,'circle-stroke-color':bg,'circle-stroke-width':2.5}});
+  if(glyph){map.addLayer({id:'rd-pt-n',type:'symbol',source:'rd-ptn',filter:['==',['get','c'],'visit'],layout:{'text-field':['to-string',['get','o']],'text-font':['Noto Sans Bold'],'text-size':Z(9,12),'text-allow-overlap':true,'text-ignore-placement':true},paint:{'text-color':bg}});
+    map.addLayer({id:'rd-dep-t',type:'symbol',source:'rd-dept',layout:{'text-field':'출발·복귀','text-font':['Noto Sans Bold'],'text-size':12,'text-offset':[0,1.25],'text-anchor':'top','text-allow-overlap':true},paint:{'text-color':fg,'text-halo-color':bg,'text-halo-width':1.6}});
+    map.addLayer({id:'rd-lbl',type:'symbol',source:'rd-lbl',layout:{'text-field':['get','t'],'text-font':['Noto Sans Bold'],'text-size':14,'text-anchor':'bottom','text-offset':[0,-.4],'text-allow-overlap':true},paint:{'text-color':['case',['==',['get','on'],1],rv,fg],'text-halo-color':bg,'text-halo-width':2}})}
+  try{lblTop(map)}catch(e){}
+  map.on('mousemove','rd-pt',()=>{map.getCanvas().style.cursor='pointer'});map.on('mouseleave','rd-pt',()=>{map.getCanvas().style.cursor=''})}
+function rdClear(){if(!LM||!LM.getSource||!LM.getSource('rd-route'))return;['rd-route','rd-pts','rd-dep','rd-lbl','rd-ptn','rd-dept'].forEach(k=>LM.getSource(k)&&LM.getSource(k).setData(EMPTY))}
 const rdRouteFC=segs=>({type:'FeatureCollection',features:segs.map(s=>({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:s.geo.map(p=>[p[1],p[0]])}}))});
-function rdPtEl(p,cls,o,sel){const e=document.createElement('div');const cc=RCLS[cls][1];e.className='rdp '+cc+(sel?' sel':'');e.innerHTML=`<i>${o>=0?o+1:''}</i>`;e.title=`${p.id} · ${p.type} · ${RCLS[cls][0]}`;
-  e.onclick=ev=>{ev.stopPropagation();R.ptSel=p.id;if(route().p[0]==='deploy'){location.hash='#/env'}else{R.tab='pts';updEnv()}};return e}
-function rdDepEl(){const e=document.createElement('div');e.className='rdp dep';e.innerHTML='<i>출발</i>';e.title='출발·복귀 지점(시연 가정)';return e}
+const rdPtsFC=(list)=>({type:'FeatureCollection',features:list.map(([p,c,o,sel,far])=>({type:'Feature',properties:{id:p.id,c,o:o+1,sel:sel?1:0,far:far?1:0},geometry:{type:'Point',coordinates:[p.lng,p.lat]}}))});
+const rdPtFC=xy=>({type:'FeatureCollection',features:xy?[{type:'Feature',properties:{},geometry:{type:'Point',coordinates:[xy[1],xy[0]]}}]:[]});
 function rdMapUpdate(){
   const pg=route().p[0];if(!['deploy','env'].includes(pg)||!rdReady())return;
   $('#map').style.display='none';const lm=$('#lmap');if(lm.style.display!=='block'){lm.style.display='block';initLeaflet();LM&&LM.resize();applyBase()}ctlRender();$('#attr').style.display='block';
   if(!LM||!LREADY||!LM.getSource('segs'))return;rdLayers(LM);
   const c=crit(),cur=pg==='env'?[R.cand]:RDA_SCEN.cands.map(x=>x.key),items=[],seen=new Set();
   cur.forEach(k=>{const a=pg==='env'?rdCur(k):rdRun(k,'robot'),fx=pg==='env'?rdFix(k):new Set(),on=k===R.cand;
-    a.segs.forEach(s=>{if(seen.has(s.id))return;seen.add(s.id);const st=fx.has(s.id)?'ok':judge(s,c,[]).st;if(R.lay.seg===false&&st!=='ok')return;items.push({seg:s,st,op:on?1:.4,sel:pg==='env'&&s.id===S.sel,chg:fx.has(s.id)})})});
-  LM.getSource('segs').setData(segFC(items));LM._segHash=null;LM.getSource('excl').setData({type:'FeatureCollection',features:[]});
+    a.segs.forEach(s=>{if(seen.has(s.id))return;seen.add(s.id);const st=fx.has(s.id)?'ok':judge(s,c,[]).st;items.push({seg:s,st,op:on?.9:.3,sel:pg==='env'&&s.id===S.sel,chg:fx.has(s.id)})})});
+  LM.getSource('segs').setData(segFC(items));LM._segHash=null;LM.getSource('excl').setData(EMPTY);
   LM.getSource('range').setData({type:'FeatureCollection',features:RDA_SCEN.cands.filter(x=>pg!=='env'||x.key===R.cand).map(x=>({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:rdCircle(x.c,x.r)}}))});
-  RMK.forEach(m=>m.remove());RMK=[];
   const a=pg==='env'?rdCur(R.cand):rdRun(R.cand,'robot');
-  LM.getSource('rd-route').setData(rdRouteFC(R.lay.route===false?[]:a.routeSegs));
-  cur.forEach(k=>{const aa=k===R.cand?a:rdRun(k,'robot');aa.cand.points.forEach(p=>{const cl=aa.cls[p.id],o=aa.order.indexOf(p.id);if(R.lay.pts===false&&cl!=='visit')return;
-    const e=rdPtEl(p,cl,o,p.id===R.ptSel&&pg==='env');if(k!==R.cand)e.classList.add('far');RMK.push(new maplibregl.Marker({element:e,anchor:'center'}).setLngLat([p.lng,p.lat]).addTo(LM))});
-    const dp=aa.xy.get(aa.cand.depot)||aa.cand.depotXY;if(dp&&k===R.cand)RMK.push(new maplibregl.Marker({element:rdDepEl(),anchor:'center'}).setLngLat([dp[1],dp[0]]).addTo(LM))});
-  if(pg==='deploy')RDA_SCEN.cands.forEach(x=>{const e=document.createElement('div');e.className='rd-tagk'+(x.key===R.cand?' on':'');e.innerHTML=`<b>${x.key}</b><span>${esc(x.name)}</span>`;e.onclick=ev=>{ev.stopPropagation();ACT.rcand(x.key)};
-    const top=[x.c[1],x.c[0]+x.r/110540];RMK.push(new maplibregl.Marker({element:e,anchor:'bottom',offset:[0,-6]}).setLngLat(top).addTo(LM))});
+  LM.getSource('rd-route').setData(rdRouteFC(a.routeSegs));
+  const pts=[];cur.forEach(k=>{const aa=k===R.cand?a:rdRun(k,'robot');aa.cand.points.forEach(p=>pts.push([p,aa.cls[p.id],aa.order.indexOf(p.id),pg==='env'&&p.id===R.ptSel,k!==R.cand]))});
+  pts.sort((x,y)=>(x[1]==='visit')-(y[1]==='visit'));const pfc=rdPtsFC(pts),dfc=rdPtFC(a.xy.get(a.cand.depot)||a.cand.depotXY);LM.getSource('rd-pts').setData(pfc);LM.getSource('rd-ptn').setData(pfc);
+  LM.getSource('rd-dep').setData(dfc);LM.getSource('rd-dept').setData(dfc);
+  LM.getSource('rd-lbl').setData({type:'FeatureCollection',features:pg==='deploy'?RDA_SCEN.cands.map(x=>({type:'Feature',properties:{t:x.name,on:x.key===R.cand?1:0},geometry:{type:'Point',coordinates:[x.c[1],x.c[0]+x.r/110540]}})):[]});
   const co=$('#callout');if(co){const s=pg==='env'&&BYID_ALL(S.sel);if(s&&a.segs.some(x=>x.id===s.id)){const rr=judge(s,c,[]);const m=midOf(s);co.innerHTML=`<div class="h"><span>분석 요약 · ${s.id}</span><span class="tag ${rr.st}">${ST[rr.st]}</span></div><p>${summaryText(rr,c)}</p>`;co.style.display='block';rdCallout(m)}else co.style.display='none'}
+  if(!LM._rdMv){LM._rdMv=1;LM.on('move',()=>{if(route().p[0]==='env'&&S.sel){const s=BYID_ALL(S.sel);s&&rdCallout(midOf(s))}})}
   if(S._rdFit!==pg+R.cand){S._rdFit=pg+R.cand;rdFit()}}
 function BYID_ALL(id){if(!id||!rdReady())return null;if(BYID[id])return BYID[id];const s=DS.segs.find(x=>x.id===id);return s||null}
-function rdCallout(m){const co=$('#callout');if(!LM||!co)return;const p=LM.project([m[1],m[0]]);co.style.left=Math.max(420,Math.min(p.x+60,1920-480-370))+'px';co.style.top=Math.max(150,Math.min(p.y+20,900))+'px';co.style.visibility='visible'}
+function rdCallout(m){const co=$('#callout');if(!LM||!co)return;const p=LM.project([m[1],m[0]]);co.style.left=Math.max(420,Math.min(p.x+40,1920-480-370))+'px';co.style.top=Math.max(150,Math.min(p.y+20,900))+'px';co.style.visibility='visible'}
 function rdFit(){if(!LM)return;const b=new maplibregl.LngLatBounds();(route().p[0]==='env'?[rdCand(R.cand)]:RDA_SCEN.cands.map(x=>x.key===R.cand?x:null).filter(Boolean)).forEach(c=>rdCircle(c.c,c.r,24).forEach(p=>b.extend(p)));
-  LM.fitBounds(b,{padding:{left:440,right:470,top:170,bottom:120},pitch:0,bearing:0,maxZoom:17.5,duration:700})}
-function rdMapClick(e){if(!rdPage())return false;const pg=route().p[0];if(pg!=='env'||!rdReady())return true;
-  const a=rdCur(R.cand);if(R.pick){let best=null,bd=1e9;a.xy.forEach((xy,n)=>{const p=LM.project([xy[1],xy[0]]),d=Math.hypot(p.x-e.point.x,p.y-e.point.y);if(d<bd){bd=d;best=n}});
+  LM.fitBounds(b,{padding:{left:440,right:470,top:170,bottom:120},pitch:0,bearing:0,maxZoom:17.5,duration:600})}
+function rdMapClick(e){if(!rdPage())return false;const pg=route().p[0];if(!rdReady())return true;
+  if(pg==='env'&&R.pick){const a=rdCur(R.cand);let best=null,bd=1e9;a.xy.forEach((xy,n)=>{const p=LM.project([xy[1],xy[0]]),d=Math.hypot(p.x-e.point.x,p.y-e.point.y);if(d<bd){bd=d;best=n}});
     if(best&&bd<40){R.depot[R.cand]=best;R.pick=false;rdSave();toast('출발·복귀 지점을 바꿨습니다. 경로를 다시 계산했습니다');render()}else toast('보행망 지점 가까이를 눌러 주세요');return true}
-  const f=LM.getLayer('seg-hit')?LM.queryRenderedFeatures(e.point,{layers:['seg-hit']}):[];if(f.length){ACT.rseg(f[0].properties.id)}else if(S.sel){S.sel=null;updEnv()}return true}
+  const box=[[e.point.x-6,e.point.y-6],[e.point.x+6,e.point.y+6]];
+  const fp=LM.getLayer('rd-pt')?LM.queryRenderedFeatures(box,{layers:['rd-pt']}).filter(f=>!f.properties.far):[];
+  if(fp.length){R.ptSel=fp[0].properties.id;if(pg==='deploy'){location.hash='#/env'}else{R.tab='pts';$$('#right .vt a').forEach(x=>x.classList.toggle('on',x.dataset.arg==='pts'));updEnv()}return true}
+  if(pg!=='env')return true;
+  const f=LM.getLayer('seg-hit')?LM.queryRenderedFeatures(e.point,{layers:['seg-hit']}):[];if(f.length){ACT.rseg(f[0].properties.id)}else if(S.sel||R.ptSel){S.sel=null;R.ptSel=null;updEnv()}return true}
 /* 화면 3 미니 지도 */
 function rdMiniInit(){RMINI.forEach(m=>{try{m.remove()}catch(e){}});RMINI=[];if(route().p[0]!=='effect'||!rdReady()||typeof maplibregl==='undefined')return;
   const k=R.cand,c=crit();[['rdMiniA','robot'],['rdMiniB','fix']].forEach(([id,mode])=>{const el=document.getElementById(id);if(!el)return;const a=rdRun(k,mode),fx=mode==='fix'?rdFix(k):new Set();
     let m;try{m=mkMap(el,curBase(),{pitch:0,bearing:0})}catch(e){return}RMINI.push(m);
-    m.on('style.load',()=>{addSegLayers(m,segFC(a.segs.map(s=>({seg:s,st:fx.has(s.id)?'ok':judge(s,c,[]).st,chg:fx.has(s.id)}))));rdLayers(m);m.getSource('rd-route').setData(rdRouteFC(a.routeSegs));
-      a.cand.points.forEach(p=>{const cl=a.cls[p.id],o=a.order.indexOf(p.id),e=document.createElement('div');e.className='rdp sm '+RCLS[cl][1];e.innerHTML=`<i>${o>=0?o+1:''}</i>`;e.title=`${p.id} · ${RCLS[cl][0]}`;new maplibregl.Marker({element:e,anchor:'center'}).setLngLat([p.lng,p.lat]).addTo(m)});
-      const dp=a.xy.get(a.cand.depot);if(dp)new maplibregl.Marker({element:rdDepEl(),anchor:'center'}).setLngLat([dp[1],dp[0]]).addTo(m);
+    m.on('style.load',()=>{addSegLayers(m,segFC(a.segs.map(s=>({seg:s,st:fx.has(s.id)?'ok':judge(s,c,[]).st,chg:fx.has(s.id),op:.9}))));rdLayers(m);m.getSource('rd-route').setData(rdRouteFC(a.routeSegs));
+      const pf=rdPtsFC(a.cand.points.map(p=>[p,a.cls[p.id],a.order.indexOf(p.id),false,false]).sort((x,y)=>(x[1]==='visit')-(y[1]==='visit'))),df=rdPtFC(a.xy.get(a.cand.depot));m.getSource('rd-pts').setData(pf);m.getSource('rd-ptn').setData(pf);m.getSource('rd-dep').setData(df);m.getSource('rd-dept').setData(df);
       const b=new maplibregl.LngLatBounds();rdCircle(a.cand.c,a.cand.r,24).forEach(p=>b.extend(p));m.fitBounds(b,{padding:16,duration:0})})})}
 /* ---------- 업무 지점 편집 ---------- */
 function rdPtsModal(){const cd=rdCand(R.cand),a=rdReady()?rdRun(R.cand,'robot'):null;
@@ -241,7 +259,7 @@ Object.assign(ACT,{
   rresetCrit:()=>{S.w=PRESETS.patrol.w;S.s=PRESETS.patrol.s;S.d=PRESETS.patrol.d;updCond&&updCond();render()},
   rtab:k=>{R.tab=k;$$('#right .vt a').forEach(a=>a.classList.toggle('on',a.dataset.arg===k));updEnv()},
   rsf:k=>{R.sf=k;updEnv()},
-  rptSel:id=>{R.ptSel=R.ptSel===id?null:id;const cd=rdCand(R.cand),p=cd.points.find(x=>x.id===id);updEnv();if(p&&LM&&R.ptSel)LM.easeTo({center:[p.lng,p.lat],duration:500})},
+  rptSel:id=>{R.ptSel=R.ptSel===id?null:id;updEnv()},
   rseg:id=>{S.sel=S.sel===id?null:id;if(R.tab!=='seg'&&R.tab!=='blk')R.tab='seg';$$('#right .vt a').forEach(a=>a.classList.toggle('on',a.dataset.arg===R.tab));updEnv();const el=$(`.item[data-id="${id}"]`);el&&el.scrollIntoView({block:'nearest'})},
   rfix:id=>{const k=R.cand,a=R.fix[k]||(R.fix[k]=[]);const i=a.indexOf(id);if(i>=0)a.splice(i,1);else a.push(id);rdSave();
     const pg=route().p[0];if(pg==='effect')render();else updEnv();toast(i>=0?id+' 보완 가정을 해제했습니다':id+' 구간을 보완 가정(계획값)으로 계산합니다')},
