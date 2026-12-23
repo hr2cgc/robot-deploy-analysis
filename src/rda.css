@@ -1,137 +1,62 @@
-/* ============ 로봇 도입·배치 분석 ============ */
-:root,[data-theme=dark]{--rb:#5AC8FA;--cov:#6B7889;--gapc:#E0A33A;--sep:rgba(160,190,230,.09)}
-[data-theme=light]{--rb:#0B7BC2;--cov:#A3AFBF;--gapc:#B7791F;--sep:rgba(15,30,50,.08)}
-[data-theme=contrast]{--rb:#00468C;--cov:#555;--gapc:#8A4B00;--sep:#999}
-.rbc{color:var(--rb)!important}.gapc{color:var(--gapc)}.unkc{color:var(--unk)}
-.rd-cl,.rd-br,.rd-card,.rd-pt,.rd-blk,.rd-cs button{transition:background-color .16s ease,color .16s ease,opacity .16s ease}
-.rd-ctx{display:flex;align-items:center;gap:12px;height:44px;padding:0 16px;border-radius:12px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(12px);box-shadow:var(--shadow);white-space:nowrap}
-.rd-ctx b{font-size:15px;font-weight:650;letter-spacing:-.01em}
-.rd-ctx span{font-size:13px;color:var(--muted);padding-left:12px;border-left:1px solid var(--line)}
-.rd-kv{display:flex;justify-content:space-between;align-items:center;height:26px;font-size:15px}
-.rd-kv span{color:var(--muted)}
-.rd-same{font-weight:500;color:var(--dim);margin-left:6px;font-size:13px}
-.rd-cl{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:9px 12px;border-radius:10px;border:0;background:transparent;color:var(--text);cursor:pointer;text-align:left}
-.rd-cl:hover{background:var(--hover)}.rd-cl.on{background:var(--chip)}
-.rd-cl b{display:block;font-size:15px;font-weight:600}.rd-cl small{display:block;font-size:13px;color:var(--muted);margin-top:1px}
-.rd-cl em{font-style:normal;font-size:13px;color:var(--dim);white-space:nowrap}.rd-cl.on em{color:var(--muted)}
-.rd-rh{display:flex;justify-content:space-between;align-items:baseline;padding:2px 22px 14px}
-.rd-rh b{font-size:17px;font-weight:650}.rd-rh small{color:var(--dim);font-size:13px}
-.rd-scroll{padding:0 14px 8px 18px}
-.rd-kps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:2px 4px 18px}
-.rd-kp{display:flex;flex-direction:column;gap:6px}
-.rd-kp small{font-size:12.5px;color:var(--muted);white-space:nowrap}
-.rd-kp b{font-size:30px;font-weight:600;line-height:1;letter-spacing:-.03em}
-.rd-kp.cov b{color:var(--muted)}.rd-kp.rv b{color:var(--rb)}
-.rd-bars{padding:14px 4px 16px;border-top:1px solid var(--sep);border-bottom:1px solid var(--sep);margin-bottom:6px}
-.rd-br,.rd-eb{display:grid;grid-template-columns:22px 1fr 62px;align-items:center;gap:12px;height:30px;cursor:pointer;border-radius:8px}
-.rd-br .rd-bk{font-size:14px;font-weight:700;color:var(--dim);text-align:center}.rd-br.on .rd-bk{color:var(--text)}
-.rd-eb{grid-template-columns:52px 1fr 62px;cursor:default;height:34px}.rd-eb>span{font-size:13.5px;color:var(--muted)}
-.rd-bt{display:flex;height:8px;border-radius:4px;background:var(--sep);overflow:hidden;gap:2px}
-.rd-bt i{display:block;height:100%;transition:width .35s cubic-bezier(.2,.7,.2,1)}
-.rd-bt i.cov,.rd-lg i.cov{background:var(--cov)}
-.rd-bt i.rv,.rd-lg i.rv{background:var(--rb)}
-.rd-bt i.gap,.rd-lg i.gap{background:var(--gapc);opacity:.45}
-.rd-br:not(.on) .rd-bt{opacity:.55}
-.rd-br b,.rd-eb b{font-size:14px;text-align:right;white-space:nowrap;font-weight:600}
-.rd-br b em,.rd-eb b em{font-style:normal;color:var(--rb)}
-.rd-br b span,.rd-eb b span{color:var(--dim);font-weight:500;margin-left:3px}
-.rd-lg{display:flex;gap:16px;font-size:12.5px;color:var(--muted);margin-top:10px;padding-left:34px}
-.rd-chart .rd-lg{padding-left:64px}
-.rd-lg span{display:inline-flex;align-items:center;gap:6px}.rd-lg .r{margin-left:auto;color:var(--dim)}
-.rd-lg i{display:inline-block;width:10px;height:6px;border-radius:3px}
-.rd-card{padding:14px 12px;margin:0 -2px;border-radius:12px;cursor:pointer;border-bottom:1px solid var(--sep)}
-.rd-card:hover{background:var(--hover)}
-.rd-card.sel{background:var(--chip);border-bottom-color:transparent;cursor:default;margin:6px -2px}
-.rd-card .sc-h{display:flex;align-items:flex-start;gap:10px}
-.rd-card .sc-t{flex:1;min-width:0}.rd-card .sc-t b{display:block;font-size:16px;font-weight:650}.rd-card .sc-t small{font-size:13px;color:var(--muted)}
-.rd-dir{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;white-space:nowrap;color:var(--muted);padding-top:3px}
-.rd-dir i{width:7px;height:7px;border-radius:50%;background:currentColor}
-.rd-dir.go{color:var(--rb)}.rd-dir.fix{color:var(--gapc)}.rd-dir.low{color:var(--dim)}
-.rd-m5{display:grid;grid-template-columns:repeat(5,1fr);margin-top:12px;gap:4px}
-.rd-m5 div,.rd-m3 div{display:flex;flex-direction:column;gap:3px}
-.rd-m5 small,.rd-m3 small{font-size:12px;color:var(--dim)}
-.rd-m5 b{font-size:18px;font-weight:600}
-.rd-why{font-size:14px;line-height:1.55;color:var(--text);margin:14px 0 12px}
-.rd-m3{display:grid;grid-template-columns:1fr 1.2fr .9fr;gap:8px;padding:12px 0;border-top:1px solid var(--sep)}
-.rd-m3 b{font-size:16px;font-weight:600}.rd-m3 b span{font-size:13px;color:var(--dim);font-weight:500}
-.rd-note{font-size:13px;color:var(--muted);line-height:1.55;padding-top:10px;border-top:1px solid var(--sep)}
-.rd-acts{display:flex;gap:8px;margin-top:12px}.rd-acts .btn{flex:1}
-.rd-card.sel>.rd-why,.rd-card.sel>.rd-m3,.rd-card.sel>.rd-note,.rd-card.sel>.rd-acts{animation:rdIn .22s ease both}
-@keyframes rdIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
-#rdLegend{left:420px;bottom:24px;padding:10px 16px;display:flex;flex-direction:column;gap:7px;font-size:12.5px;color:var(--muted)}
-.rl-g{display:flex;gap:16px;align-items:center}.rl-g span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
-.rl-g.sub{color:var(--dim)}
-.rlp{display:inline-block;width:10px;height:10px;border-radius:50%;box-sizing:border-box;flex:none}
+/* ============ 공공서비스 로봇 도입 분석: 원본 컴포넌트 위에 필요한 최소 추가만 ============ */
+:root,[data-theme=dark]{--rb:#5AC8FA}
+[data-theme=light]{--rb:#0B7BC2}
+[data-theme=contrast]{--rb:#00468C}
+.rbc{color:var(--rb)!important}
+/* 로봇 유형(구현: 순찰 / 확장 예정: 나머지) */
+.rd-types{display:flex;gap:6px;flex-wrap:wrap}
+.chip.rd-off{opacity:.42;cursor:default;border-style:dashed}
+/* 지도 바: 후보지 전환은 원본 seg2 */
+#mapbar .rd-cs{box-shadow:var(--shadow)}
+#mapbar .rd-vir{align-self:center}
+/* 오른쪽 패널 머리(원본 cp-h 크기) */
+.rd-h{display:flex;justify-content:space-between;align-items:baseline;padding:4px 22px 12px}
+.rd-h b{font-size:17px;font-weight:700}.rd-h small{font-size:14px;color:var(--dim)}
+/* 검토 방향 '낮음'은 중립색 */
+.num.lo,.hint.lo{color:var(--muted)}.sc-k.lo{color:var(--muted)}.tag.lo{color:var(--muted)}
+.stag.lo b{color:var(--muted)}.stag.lo span{color:var(--muted)}
+/* 범위 막대: 기존 대응(c, 원본 충족색) + 로봇 추가 방문(m, 가정 → 빗금) */
+.rd-rb i.m,.rbk.rd-m{background:repeating-linear-gradient(135deg,var(--rb) 0 3px,transparent 3px 6px);border:1px solid var(--rb);box-sizing:border-box}
+.stack .v{background:repeating-linear-gradient(135deg,var(--rb) 0 4px,transparent 4px 7px);border:1px solid var(--rb)}
+.gl.rv{background:var(--rb)}
+.item .rs.rv{color:var(--rb)}
+/* 지점 기호(범례·목록 공통, 지도 레이어와 같은 모양) */
+.rlp{display:inline-block;width:10px;height:10px;border-radius:50%;box-sizing:border-box;flex:none;justify-self:center}
 .rlp.rv{background:var(--rb);width:12px;height:12px}
-.rlp.cov{background:var(--cov);width:8px;height:8px}
-.rlp.unk{border:2px solid var(--unk)}.rlp.bad{border:2px solid var(--bad)}.rlp.dim{border:2px solid var(--dim)}
+.rlp.ok,.rlp.cov{background:var(--ok)}
+.rlp.gp,.rlp.unk{border:2px solid var(--unk)}
+.rlp.bad{border:2px solid var(--bad)}
+.rlp.dim{border:2px solid var(--dim)}
 .rlp.skip{border:1.5px solid var(--dim);width:7px;height:7px}
-.rlp.dep{background:var(--text);box-shadow:0 0 0 2px var(--panel-solid)}
-.ll{display:inline-block;width:18px;height:3px;border-radius:2px}.ll.rt{background:var(--rb)}
-.rd-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.rd-flow div{display:flex;flex-direction:column;gap:6px}.rd-flow small{font-size:12.5px;color:var(--muted)}
-.rd-flow b{font-size:32px;font-weight:600;line-height:1;letter-spacing:-.03em}
-.rd-fixon{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px;color:var(--muted)}
-.rd-fixon span:first-child{color:var(--rb);font-weight:600}.rd-fixon b{color:var(--text)}.rd-fixon .lnk{margin-left:auto}
-.rd-time{margin-top:14px}
-.rd-tb{display:flex;height:6px;border-radius:3px;background:var(--sep);overflow:hidden;gap:2px}
-.rd-tb i{display:block;height:100%;transition:width .35s cubic-bezier(.2,.7,.2,1)}.rd-tb i.mv{background:var(--rb)}.rd-tb i.wk{background:var(--cov)}
-.rd-tl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-top:8px}
-#right .rtools:empty{display:none}
-.rd-pt{display:grid;grid-template-columns:22px 46px 1fr auto;align-items:center;gap:10px;height:40px;padding:0 10px;border-radius:9px;cursor:pointer}
-.rd-pt:hover{background:var(--hover)}.rd-pt.sel{background:var(--chip)}
-.rd-pt .id{font-size:13.5px;color:var(--muted)}
-.rd-pt .rlp{justify-self:center}
-.rd-pt>i.rlp.rv{width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:800;color:var(--panel-solid)}
-.rd-pty{font-size:14px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rd-ptc{font-size:13px;font-weight:600;white-space:nowrap;justify-self:end}
-.rd-ptc.rv{color:var(--rb)}.rd-ptc.cov{color:var(--muted)}.rd-ptc.unk{color:var(--unk)}.rd-ptc.bad{color:var(--bad)}.rd-ptc.dim,.rd-ptc.skip{color:var(--dim)}
-.rd-pl{display:inline-block;font-size:12px;font-weight:600;color:var(--rb);margin-right:6px}
-.rd-bt2{display:flex;gap:8px;padding:0 18px 10px}.rd-bt2 .btn{flex:1}
-.rd-bh{font-size:13px;color:var(--muted);line-height:1.55;padding:2px 8px 12px}
-.rd-blk{display:grid;grid-template-columns:20px 1fr auto;align-items:center;gap:12px;padding:10px 8px;border-radius:9px;border-bottom:1px solid var(--sep)}
-.rd-blk:hover{background:var(--hover)}.rd-blk.sel{background:var(--chip)}
-.rd-blk>div{cursor:pointer;min-width:0}.rd-blk>div b{font-size:14px;font-weight:600;margin-right:8px}
-.rd-blk>div .tag{height:20px;font-size:12px;min-width:0;padding:1px 6px 0!important}
-.rd-blk>div small{display:block;font-size:13px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rd-blk em{font-style:normal;font-size:13px;color:var(--dim);white-space:nowrap}.rd-blk.on em{color:var(--rb)}
-.rd-blk .cb.on,.rd-tbl .cb.on{background:var(--rb);border-color:var(--rb)}
-.rd-aux{display:flex;justify-content:space-between;align-items:center;margin:0 22px 12px;font-size:13px;color:var(--dim)}
-.rd-aux a{color:var(--muted);cursor:pointer;font-weight:600}.rd-aux a:hover{color:var(--text)}
-.rd-cs{display:inline-flex}.rd-cs button{height:36px;padding:0 14px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer}
-.rd-cs button:hover{color:var(--text)}.rd-cs button.on{background:var(--btn-bg);color:var(--btn-fg)}
-.rd-eff{flex:1;min-width:0;display:grid;grid-template-columns:1fr 1fr 1fr 400px;grid-template-rows:auto 1fr;gap:16px;height:100%}
-.rd-alts{grid-column:1/4;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
-.rd-alt{border:1px solid var(--line);border-radius:16px;padding:18px 20px 8px;background:var(--panel)}
-.rd-alt.empty{display:flex;flex-direction:column;gap:12px;padding-bottom:18px}.rd-alt.empty p{font-size:14px;color:var(--muted);line-height:1.55;flex:1}
-.rd-ah{display:flex;flex-direction:column;gap:3px;margin-bottom:12px}.rd-ah small{font-size:12.5px;color:var(--dim)}.rd-ah b{font-size:17px;font-weight:650}
-.rd-ar{display:flex;justify-content:space-between;align-items:center;height:38px;border-top:1px solid var(--sep);font-size:14px}
-.rd-ar span{color:var(--muted)}.rd-ar b{font-size:18px;font-weight:600}
-.rd-ecol{grid-column:1/4;display:grid;grid-template-columns:1fr 2fr;gap:16px;min-height:0}
-.rd-chart,.rd-maps,.rd-fixl{padding:18px 20px}
-.rd-sh{font-size:15px;font-weight:650;margin-bottom:12px}.rd-sh small{color:var(--dim);font-weight:500;margin-left:6px}
-.rd-maps{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.rd-mp{display:flex;flex-direction:column;min-height:0}
-.rd-mini{flex:1;min-height:260px;border-radius:12px;overflow:hidden;background:var(--bg2)}
-.rd-mph{display:flex;align-items:center;justify-content:center;text-align:center;color:var(--dim);font-size:14px;line-height:1.6;border:1px dashed var(--line)}
-.rd-fixl{grid-column:4;grid-row:1/3;display:flex;flex-direction:column;min-height:0}
-.rd-fl{flex:1;overflow:auto;margin:0 -8px 12px;padding:0 8px}
-.rd-fixl .rd-bt2{padding:0}
+.ll{display:inline-block;width:20px;height:3px;border-radius:2px}.ll.rt{background:var(--rb)}
+#maplegend .rlp,#maplegend .ll{margin:0 2px}
+/* 목록 행: 원본 item 그리드에 맞춤 */
+.item .r.rd-pr{grid-template-columns:20px 52px minmax(0,1fr) auto}
+.item .r.rd-br2{grid-template-columns:20px 96px minmax(0,1fr) auto}
+.item .r.rd-br2 .cb.on{background:var(--rb);border-color:var(--rb)}
+#right .rtools{gap:8px;align-items:center}
+#right .rtools .btn{flex:1}
+/* 화면 3 */
+.rd-mini{flex:1;min-height:0;border-radius:10px;overflow:hidden;margin-top:6px}
+.ph.rd-mini{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.6}
+td .cb.on{background:var(--rb);border-color:var(--rb)}
+/* 업무 지점 편집 · 연결 표시 · 검토서 */
 .dlg:has(.rd-tbl){width:820px}
-.rd-tbl{max-height:520px;overflow:auto;border-top:1px solid var(--sep)}
+.rd-tbl{max-height:520px;overflow:auto;border-top:1px solid var(--line2)}
 .rd-th,.rd-tr{display:grid;grid-template-columns:64px 1fr 84px 84px 170px;align-items:center;gap:8px;padding:0 8px;height:42px;font-size:14px}
-.rd-th{position:sticky;top:0;background:var(--panel-solid);color:var(--dim);font-size:12.5px;border-bottom:1px solid var(--sep)}
-.rd-tr{border-bottom:1px solid var(--sep)}.rd-tr:last-child{border-bottom:0}
-.rd-tr .id{font-size:13.5px;color:var(--muted)}
+.rd-th{position:sticky;top:0;background:var(--panel-solid);color:var(--dim);font-size:14px;border-bottom:1px solid var(--line2)}
+.rd-tr{border-bottom:1px solid var(--line2)}.rd-tr:last-child{border-bottom:0}
 .rd-tr .sw[disabled]{opacity:.3;pointer-events:none}
-.rd-segin{font-size:13.5px;color:var(--muted);height:38px;display:inline-flex;align-items:center;white-space:nowrap;padding-right:4px}
-@media (prefers-reduced-motion:reduce){.rd-bt i,.rd-tb i,.rd-card.sel>*{transition:none!important;animation:none!important}}
-@media print{.rd-ctx,#rdLegend{display:none}}
-.rd-ctx .rd-cs{margin-left:4px;padding:3px;border-radius:10px;background:var(--chip)}
-.rd-ctx .rd-cs button{height:32px;padding:0 12px;font-size:13.5px;border-radius:8px}
-.rd-lh{display:flex;justify-content:space-between;align-items:center;padding:16px 10px 8px;border-top:1px solid var(--sep);font-size:12.5px;color:var(--dim)}
-.rd-lh .rd-lg{margin:0;padding:0;gap:12px}
-.rd-cbar{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;margin-top:12px}
-.rd-cbar b{font-size:14px;font-weight:600;white-space:nowrap}.rd-cbar b em{font-style:normal;color:var(--rb)}.rd-cbar b span{color:var(--dim);font-weight:500;margin-left:4px}
-.rd-card:not(.sel) .rd-bt{opacity:.7}
-.rd-card.sel .rd-m5{margin-top:14px;padding-top:12px;border-top:1px solid var(--sep)}
+.rd-ptc{font-size:14px;font-weight:600;white-space:nowrap}
+.rd-ptc.rv{color:var(--rb)}.rd-ptc.cov{color:var(--ok)}.rd-ptc.unk{color:var(--unk)}.rd-ptc.bad{color:var(--bad)}.rd-ptc.dim,.rd-ptc.skip{color:var(--dim)}
+.rd-sh{font-size:15px;font-weight:700;margin-bottom:10px}.rd-sh small{color:var(--dim);font-weight:500;margin-left:6px}
+.rd-segin{font-size:14px;color:var(--muted);height:42px;display:inline-flex;align-items:center;white-space:nowrap;padding-right:4px}
+.rd-aux{display:flex;justify-content:space-between;align-items:center;margin:0 18px 10px;font-size:14px;color:var(--dim)}
+.rd-aux a{color:var(--muted);cursor:pointer;font-weight:600;text-decoration:underline}
+@media print{#maplegend{display:none}}
+.scard .rb.rd-rb i.m{background:repeating-linear-gradient(135deg,var(--rb) 0 3px,transparent 3px 6px)!important;border:1px solid var(--rb)!important}
+.rs-leg .rbk.rd-m{background:repeating-linear-gradient(135deg,var(--rb) 0 3px,transparent 3px 5px)!important;border:1px solid var(--rb)!important}
+.why2.rd-why2 div{grid-template-columns:112px 1fr 44px}
+td .cb{display:inline-block;vertical-align:middle}
+.a3 .rlp{vertical-align:middle;margin-right:2px}
+.scard .sc-n{gap:12px}

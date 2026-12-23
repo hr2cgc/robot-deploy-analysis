@@ -1,7 +1,7 @@
 # 로봇 도입·배치 분석 기능 검수 (로컬 서버: python3 -m http.server 8098 in 빌드 폴더)
 import json,sys
 from playwright.sync_api import sync_playwright
-URL=sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8098/index.html'
+URL=sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8099/index.html'
 R=[];ok=lambda n,c,info='':R.append(('PASS' if c else 'FAIL',n,info))
 with sync_playwright() as p:
   b=p.chromium.launch();pg=b.new_page(viewport={'width':1920,'height':1080});pg.set_default_timeout(180000)
@@ -14,7 +14,11 @@ with sync_playwright() as p:
   ok('상위 메뉴 3개',E("[...document.querySelectorAll('#navs a')].map(a=>a.textContent).join('|')")=='도입 대상지 분석|운행환경 분석|도입 효과 비교')
   cnt=lambda k,m='robot':E(f"rdRun('{k}','{m}').cnt")
   a=cnt('A');ok('A 기본 계산',a['need']==12 and a['covered']==4 and a['gap']==8,json.dumps(a))
-  ok('화면 수치 = 계산값',E("document.querySelector('.rd-kps').innerText.replace(/\\s+/g,' ')").endswith(str(sum(cnt(k)['visit'] for k in 'ABC'))))
+  cards=E("[...document.querySelectorAll('#rdList .scard')].map(c=>c.querySelector('.sc-n').innerText.replace(/\\s+/g,' '))")
+  ok('후보지 카드 수치 = 계산값',len(cards)==3 and all(f"순찰 필요 {cnt(k)['need']}" in c and f"기존 대응 {cnt(k)['covered']}" in c and f"+{cnt(k)['visit']}" in c and f"남는 공백 {cnt(k)['left']}" in c for c,k in zip(cards,'ABC')),json.dumps(cards,ensure_ascii=False))
+  big=E("[...document.querySelectorAll('#rdSum .rs-big b')].map(b=>+b.textContent)")
+  ok('요약은 후보지 수(대안별)만 표시·추가 방문 합산 없음',sum(big)==3 and str(sum(cnt(k)['visit'] for k in 'ABC')) not in E("document.querySelector('#rdSum').innerText"),str(big))
+  ok('첫 화면 자치구·로봇 유형 표시',('강남구' in E("document.querySelector('#left').innerText")) and E("document.querySelector('.rd-types .chip.on').textContent")=='순찰' and E("document.querySelectorAll('.rd-types .rd-off').length")==3)
   # 중복 합산 방지: 기존 대응 지점은 visit 분류가 될 수 없음
   dup=E("(()=>{let bad=0;['A','B','C'].forEach(k=>{const a=rdRun(k,'robot');a.cand.points.forEach(p=>{if(p.covered&&a.order.includes(p.id))bad++})});return bad})()")
   ok('기존 대응 지점 중복 합산 없음',dup==0,str(dup))
@@ -50,7 +54,7 @@ with sync_playwright() as p:
   pg.mouse.click(xy['x'],xy['y']);pg.wait_for_timeout(1500);ok('지도 클릭으로 출발 지점 지정',E("R.depot.A")==xy['n'] and not E("R.pick"),str(E("R.depot.A"))+' 기대 '+xy['n']);E("ACT.rdepotReset()");pg.wait_for_timeout(500)
   # 후보지 선택 동기화
   E("location.hash='#/deploy'");pg.wait_for_timeout(2500);E("ACT.rcand('B')");pg.wait_for_timeout(2000)
-  ok('후보지 선택 시 결과·지도 동기화',E("R.cand")=='B' and E("document.querySelector('.rd-card.sel .sc-t b').textContent")=='공원 B' and E("LM.getSource('rd-lbl')._data.features.find(f=>f.properties.on===1).properties.t")=='공원 B' and E("document.querySelector('.rd-ctx .rd-cs button.on').textContent")=='공원 B')
+  ok('후보지 선택 시 결과·지도 동기화',E("R.cand")=='B' and E("document.querySelector('.scard.sel .sc-t b').textContent")=='공원 B' and E("document.querySelector('.stag.mk.sel b').textContent")=='B' and E("document.querySelector('#mapbar .rd-cs button.on').textContent")=='공원 B')
   E("ACT.rcand('A')");pg.wait_for_timeout(1500)
   # 검토서
   E("ACT.rfixTop()");E("ACT.rreport()");pg.wait_for_timeout(300);E("ACT.rmkReport()");pg.wait_for_timeout(2000)
@@ -75,6 +79,10 @@ with sync_playwright() as p:
   # 지점 클릭 → 선택
   xy=E("(()=>{const a=rdCur(R.cand),p=a.cand.points.find(x=>a.cls[x.id]==='visit');const q=LM.project([p.lng,p.lat]);const r=document.getElementById('lmap').getBoundingClientRect();return {x:q.x+r.left,y:q.y+r.top,id:p.id}})()")
   pg.mouse.click(xy['x'],xy['y']);pg.wait_for_timeout(800);ok('지도에서 지점 클릭 → 목록 선택',E("R.ptSel")==xy['id'],str(E("R.ptSel")))
+  # 레이어 토글
+  E("ACT.rlay('route')");pg.wait_for_timeout(400);ok('범례 레이어 끄기(경로)',len(E("LM.getSource('rd-route')._data.features"))==0);E("ACT.rlay('route')");pg.wait_for_timeout(400);ok('범례 레이어 켜기(경로)',len(E("LM.getSource('rd-route')._data.features"))>0)
+  ok('후보지 화면 분석선 가늘게',E("JSON.stringify(LM.getPaintProperty('seg-ok','line-width'))")==E("JSON.stringify(RD_PAINT['seg-ok'][1])"))
+  E("location.hash='#/sites'");pg.wait_for_timeout(2500);ok('원본 화면 복귀 시 분석선 원래 굵기',E("JSON.stringify(LM.getPaintProperty('seg-ok','line-width'))")!=E("JSON.stringify(RD_PAINT['seg-ok'][1])"))
   ok('브라우저 오류 없음',not errs,'; '.join(errs[:3]))
   b.close()
 for r in R:print(r[0],r[1],('· '+r[2])[:160] if r[2] else '')
