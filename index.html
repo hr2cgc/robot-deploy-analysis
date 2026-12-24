@@ -916,6 +916,7 @@ html,body{background:var(--bg)}
 .rd-se input[type=range]{-webkit-appearance:none;appearance:none;height:6px;border-radius:3px;background:var(--line);border:0;padding:0;margin:8px 0 4px}
 .rd-se input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--text);border:3px solid var(--panel-solid);box-shadow:0 0 0 1px var(--line);cursor:pointer}
 .rd-se input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--text);border:3px solid var(--panel-solid)}
+#page:has(.rd-setup) #mapbar{left:488px!important}
 </style></head><body data-theme="light">
 <div id="fit"><div id="stage"><div id="lmap"></div><div id="map"></div><div id="page"></div><div id="boot"></div>
 <header id="top"><div class="brand" id="brand"><span class="bmark" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32"><path d="M16 4.8v4" stroke="#c3ccd8" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="4.2" r="2.1" fill="#FF8A3D"/><rect x="2.5" y="14" width="3" height="7" rx="1.5" fill="#8a96a6"/><rect x="26.5" y="14" width="3" height="7" rx="1.5" fill="#8a96a6"/><rect x="5" y="8.5" width="22" height="18" rx="6.5" fill="#EEF2F6"/><rect x="8" y="12" width="16" height="9.5" rx="4" fill="#1b2533"/><circle cx="12.6" cy="16.6" r="1.9" fill="#5AC8FA"/><circle cx="19.4" cy="16.6" r="1.9" fill="#5AC8FA"/><path d="M13.8 23.4h4.4" stroke="#8a96a6" stroke-width="1.4" stroke-linecap="round"/></svg></span><b>공공서비스 로봇 도입 분석</b><span class="rd-case">강남구 공원 순찰로봇 추가 도입 검토<em>가상 분석 사례</em></span></div><nav id="navs"></nav>
@@ -2787,7 +2788,7 @@ Object.assign(ACT,{
   rdepotReset:()=>{delete R.depot[R.cand];rdSave();updEnv()},
   rpts:()=>rdPtsModal(),rptsCand:k=>{R.cand=k;rdPtsModal();rdRefresh()},
   redit:a=>{const [id,f]=a.split(':'),p=rdCand(id.split('-')[0]).points.find(x=>x.id===id);if(!p)return;const e=R.edit[id]||(R.edit[id]={});e[f]=!p[f];if(f==='need'&&!e.need)e.covered=false;
-    const base=R.sites.find(c=>c.key===id.split('-')[0]).points.find(x=>x.id===id);Object.keys(e).forEach(k=>{if(e[k]===base[k])delete e[k]});if(!Object.keys(e).length)delete R.edit[id];rdSave();rdPtsModal();rdRefresh()},
+    const base=R.sites.find(c=>c.key===id.split('-')[0]).points.find(x=>x.id===id);Object.keys(e).forEach(k=>{if(e[k]===base[k])delete e[k]});if(!Object.keys(e).length)delete R.edit[id];rdSave();if(route().p[0]==='setup'&&!$('#modal').classList.contains('on')){RMEMO.clear();updSetup()}else{rdPtsModal();rdRefresh()}},
   reditReset:()=>{R.sites.find(c=>c.key===R.cand).points.forEach(p=>delete R.edit[p.id]);rdSave();rdPtsModal();rdRefresh()},
   rreport:()=>{if(!rdReady()){toast('데이터를 불러온 뒤 만들 수 있습니다');return}modal(`<div class="gd-h"><h3>도입 검토서 만들기</h3><button class="gd-x" data-act="closeModal" aria-label="닫기">✕</button></div><div style="height:14px"></div>
     <label class="sub" for="rTitle">제목</label><input class="field" id="rTitle" value="공공서비스 로봇 도입 검토서 — ${esc(R.sites.map(x=>x.name).join('·'))}${R.kind==='example'?'(분석 예시)':''}" style="width:100%;margin:6px 0 12px">

@@ -281,7 +281,7 @@ Object.assign(ACT,{
   rdepotReset:()=>{delete R.depot[R.cand];rdSave();updEnv()},
   rpts:()=>rdPtsModal(),rptsCand:k=>{R.cand=k;rdPtsModal();rdRefresh()},
   redit:a=>{const [id,f]=a.split(':'),p=rdCand(id.split('-')[0]).points.find(x=>x.id===id);if(!p)return;const e=R.edit[id]||(R.edit[id]={});e[f]=!p[f];if(f==='need'&&!e.need)e.covered=false;
-    const base=R.sites.find(c=>c.key===id.split('-')[0]).points.find(x=>x.id===id);Object.keys(e).forEach(k=>{if(e[k]===base[k])delete e[k]});if(!Object.keys(e).length)delete R.edit[id];rdSave();rdPtsModal();rdRefresh()},
+    const base=R.sites.find(c=>c.key===id.split('-')[0]).points.find(x=>x.id===id);Object.keys(e).forEach(k=>{if(e[k]===base[k])delete e[k]});if(!Object.keys(e).length)delete R.edit[id];rdSave();if(route().p[0]==='setup'&&!$('#modal').classList.contains('on')){RMEMO.clear();updSetup()}else{rdPtsModal();rdRefresh()}},
   reditReset:()=>{R.sites.find(c=>c.key===R.cand).points.forEach(p=>delete R.edit[p.id]);rdSave();rdPtsModal();rdRefresh()},
   rreport:()=>{if(!rdReady()){toast('데이터를 불러온 뒤 만들 수 있습니다');return}modal(`<div class="gd-h"><h3>도입 검토서 만들기</h3><button class="gd-x" data-act="closeModal" aria-label="닫기">✕</button></div><div style="height:14px"></div>
     <label class="sub" for="rTitle">제목</label><input class="field" id="rTitle" value="공공서비스 로봇 도입 검토서 — ${esc(R.sites.map(x=>x.name).join('·'))}${R.kind==='example'?'(분석 예시)':''}" style="width:100%;margin:6px 0 12px">
