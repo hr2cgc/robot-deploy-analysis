@@ -20,8 +20,8 @@ const SCEN=[
 ];
 const S={preset:'patrol',w:1.0,s:6,d:2.0,filter:'all',sel:'B-07',sort:'id',
   scen:{width:true,step:true,slope:false,obstacle:false},cmp:['A-01','B-07','C-12'],
-  survey:{},memos:{},extraHist:{},reports:[],cart:[],theme:'dark',size:'base',simError:false,layers:{ok:true,bad:true,unk:true,flow:true},view:'map',base:'basic',pitch:55,spaceTypes:{sidewalk:true,plaza:true,park:true,trail:false},dataMode:'demo',_loadTok:0,areaKey:'fav:cgc',vkey:'',saved:null,page:null};
-try{const t=localStorage.getItem('re-theme'),z=localStorage.getItem('re-size');if(t)S.theme=t;if(z)S.size=z}catch(e){}
+  survey:{},memos:{},extraHist:{},reports:[],cart:[],theme:'light',size:'base',simError:false,layers:{ok:true,bad:true,unk:true,flow:true},view:'map',base:'basic',pitch:55,spaceTypes:{sidewalk:true,plaza:true,park:true,trail:false},dataMode:'demo',_loadTok:0,areaKey:'fav:cgc',vkey:'',saved:null,page:null};
+try{const t=localStorage.getItem('re-theme2'),z=localStorage.getItem('re-size');if(t)S.theme=t;if(z)S.size=z}catch(e){}
 const crit=()=>({w:S.w,s:S.s,d:S.d});
 const activeMods=(m=S.scen)=>Object.keys(m).filter(k=>m[k]);
 function setTargets(){}
@@ -92,7 +92,7 @@ let toastT;function toast(msg){if(document.body.classList.contains('brief'))retu
 function modal(html,after){const m=$('#modal');m.innerHTML=`<div class="dlg">${html}</div>`;m.classList.add('on');if(after)after();m.onclick=e=>{if(e.target===m)closeModal()}}
 function closeModal(){$('#modal').classList.remove('on');$('#modal').innerHTML=''}
 function applyTheme(){if(typeof applyBase==='function')setTimeout(()=>{try{applyBase(curBase()==='gray')}catch(e){}},0);document.body.dataset.theme=S.theme;document.documentElement.dataset.theme=S.theme;document.documentElement.dataset.size=S.size;
-  try{localStorage.setItem('re-theme',S.theme);localStorage.setItem('re-size',S.size)}catch(e){}}
+  try{localStorage.setItem('re-theme2',S.theme);localStorage.setItem('re-size',S.size)}catch(e){}}
 function fit(){/* 화면을 꽉 채움: 기준 폭 1920(최소 높이 900) 비율로 축소·확대하고 남는 높이/폭은 레이아웃이 늘어나 채운다 */const s=Math.min(innerWidth/1920,innerHeight/900);const f=$('#fit');f.style.width=(innerWidth/s)+'px';f.style.height=(innerHeight/s)+'px';f.style.transform=`scale(${s})`;f.style.left='0px';f.style.top='0px';if(typeof LM!=='undefined'&&LM)LM.resize()}
 const fmtV=(v,u,dec=1)=>v==null?'<span style="color:var(--unk)">미확인</span>':`${(+v).toFixed(dec)}<small style="font-size:.7em;color:var(--muted);margin-left:2px">${u}</small>`;
 const today='2026.12.13';

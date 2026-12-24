@@ -1,5 +1,5 @@
 /* ============ shell / router ============ */
-const NAV=[['deploy','도입 대상지 분석','#/deploy'],['env','운행환경 분석','#/env'],['effect','도입 효과 비교','#/effect']];
+const NAV=[['deploy','후보지 비교','#/deploy'],['env','운행환경 분석','#/env'],['effect','도입 대안 비교','#/effect']];
 const GONE={compare:'#/analysis',scenario:'#/scenarios',bench:'#/sites',data:'#/sites',reports:'#/sites',states:'#/sites',setup:'#/sites'};
 function route(){const h=(location.hash.slice(1)||'/deploy').split('?');const p=h[0].split('/').filter(Boolean).map(x=>{try{return decodeURIComponent(x)}catch(e){return x}});const q=new URLSearchParams(h[1]||'');return {p,q}}
 function navSet(k){const nv=$('#navs');if(!nv.querySelector('a')){nv.innerHTML=NAV.map(n=>`<a data-k="${n[0]}" data-t="${n[1]}" data-go="${n[2]}">${n[1]}</a>`).join('')+'<i class="nav-ind"></i>'}
@@ -11,10 +11,10 @@ function render(){
   miniReset();
   const {p,q}=route(),pg=p[0]||'deploy',$pg=$('#page');if(!RD_PAGES.includes(pg))rdClear();R.pick=R.pick&&pg==='env';if(RD_PAGES.includes(pg)&&DS.key==='seoul:all'&&S.scope){S.scope=null;S.areaKey='scope:all';applySpace();BASE=compute({w:1.2,s:5,d:2.0},[])}
   if(GONE[pg]){location.replace(GONE[pg]);if(pg==='data'||pg==='bench')setTimeout(guideModal,300);return}
-  const map=pg==='analysis'||pg==='sites'||pg==='brief'||pg==='deploy'||pg==='env';document.body.classList.toggle('brief',pg==='brief');if(!map){$('#map').style.display='none';$('#lmap').style.visibility='hidden'}else $('#lmap').style.visibility='';
-  const navKey=({sites:'env',analysis:'env',segment:'env',site:'env',survey:'env',brief:'env',scenarios:'effect',report:'deploy'})[pg]||pg;
+  if(pg!=='deploy'&&typeof RDM!=='undefined'&&RDM){try{RDM.remove()}catch(e){}RDM=null}const map=pg==='analysis'||pg==='sites'||pg==='brief'||pg==='env';document.body.classList.toggle('brief',pg==='brief');if(!map){$('#map').style.display='none';$('#lmap').style.visibility='hidden'}else $('#lmap').style.visibility='';
+  const navKey=({sites:'',analysis:'',brief:'',site:'',scenarios:'',segment:'env',survey:'env',report:'deploy'})[pg]??pg;
   navSet(navKey);
-  const mb=$('#modeBadge');if(mb){const ml=modeLabel();mb.className='mbadge';mb.innerHTML='<b>가상 시연</b><span>업무 지점 가상 · 폭·단차·장애물 샘플</span>';mb.title='보행망과 경사는 공개 데이터(경사는 추정), 보도 폭·단차·장애물은 샘플 데이터, 순찰 필요 지점·기존 대응·출발 지점은 가상 데이터입니다.'}
+  const mb=$('#modeBadge');if(mb){const ml=modeLabel();mb.className='mbadge';mb.innerHTML='<b>가상 분석 사례</b>';mb.title='보행망과 경사는 공개 데이터(경사는 추정), 보도 폭·단차·장애물은 샘플 데이터, 순찰 필요 지점·기존 대응·출발 지점은 가상 데이터입니다.'}
   persistSurvey();
   let h;
   switch(pg){

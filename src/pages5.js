@@ -37,7 +37,7 @@ function pgSiteDetail0(rid){
    <div class="scroll" style="width:812px;display:flex;flex-direction:column;gap:16px;min-height:0;padding-right:4px"><div class="blk" style="padding:14px 15px"><div style="display:flex;justify-content:space-between;padding:4px 8px 8px"><b>후보지 범위</b><span class="sub">밝은 띠 = 후보지 · 흐린 선 = 그 외 구간</span></div>${mp}</div>
     <div class="blk" style="padding:20px 24px;flex:1"><div class="h2">미확인 값은 이렇게 다룹니다</div><ol style="margin:12px 0 0 20px;line-height:1.9;font-size:14px"><li>값이 없는 항목은 <b>통과로 보지 않습니다</b>. 현재 조건 충족 연장에서 뺍니다.</li><li>미확인 구간이 충족으로 확인될 경우의 <b>추가 조건 충족 시 예상 연장</b>을 함께 보여 범위로 판단합니다.</li><li>판정이 바뀔 수 있는 구간을 <b>우선 조사</b>로 추천합니다(최적 순서를 보장하지는 않습니다).</li><li>현장 값이나 조사 CSV를 넣으면 <b>즉시 다시 판정</b>합니다.</li><li>임시 적치물처럼 시기마다 바뀌는 값은 <b>실증 직전 재점검</b> 대상으로 남깁니다.</li></ol></div></div>`);
 }
-function pgSurvey(){
+function pgSurvey0(){
   refreshSL();const rows=[];SL.sites.forEach(si=>si.survey.forEach(v=>rows.push({si,v,need:si.need.includes(v.id)})));
   rows.sort((a,b)=>(b.need-a.need)||(b.v.gain-a.v.gain));
   const needN=rows.filter(r=>r.need).length,len=rows.reduce((a,r)=>a+BYID[r.v.id].len,0);
@@ -45,9 +45,9 @@ function pgSurvey(){
   const tb=rows.length?`<table class="t"><thead><tr><th>구간</th><th>후보지</th><th>비어 있는 값</th><th>연장</th><th>충족 확인 시 예상 증가</th><th>우선</th><th></th></tr></thead><tbody>${rows.slice(0,400).map(r=>`<tr><td class="mono"><b>${r.v.id}</b></td><td><span class="tag ${SCOL[r.si.status]}">${r.si.key}</span> <span class="sub">${esc(r.si.name)}</span></td><td>${r.v.miss.map(k=>KN[k]).join('·')}</td><td class="mono">${fmtN(BYID[r.v.id].len)}m</td><td class="mono">${r.v.gain>0?'+'+(r.v.gain>=1000?km2(r.v.gain)+'km':r.v.gain+'m'):'—'}</td><td>${r.need?'<b style="color:var(--unk)">후보지 우선 조사</b>':'<span class="sub">범위 확장</span>'}</td><td style="text-align:right"><button class="btn sm" data-act="survey" data-arg="${r.v.id}">값 입력</button></td></tr>`).join('')}</tbody></table>`
     :'<div class="ph" style="margin:20px;padding:40px">후보지 안에 확인이 필요한 구간이 없습니다</div>';
   const c=S.setup&&S.setup.csv;
-  return shell([['운행 적합성 분석','#/sites'],['현장 확인']],'현장 확인 목록','값이 비어 판정을 보류한 후보지 안 구간입니다. 충족으로 확인되면 연결망이 크게 늘어나는 구간부터 보여 줍니다.',
+  return shell([['운행 적합성 분석','#/sites'],['현장 확인']],'현장 확인 목록 · 서울 전체','값이 비어 판정을 보류한 후보지 안 구간입니다. 충족으로 확인되면 연결망이 크게 늘어나는 구간부터 보여 줍니다.',
    `<button class="btn" data-act="surveyCsv">조사 목록 내려받기 (CSV)</button><button class="btn solid" data-act="csvPick">조사 결과 올리기 (CSV)</button><input type="file" id="csvIn" accept=".csv,text/csv" style="display:none">`,
-   `<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:16px">${typeof rdSurveyBlk==='function'?rdSurveyBlk():''}<div class="blk" style="padding:18px 26px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px">
+   `<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:16px"><div class="blk" style="padding:18px 26px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px">
     <div><div class="sub">확인 필요 구간 (후보지 내)</div><div class="bigfig" style="font-size:30px">${fmtN(rows.length)}<span style="font-size:16px;color:var(--muted)">구간 · ${kmf(len)}km</span></div></div>
     <div><div class="sub">그중 후보지 우선 조사</div><div class="bigfig" style="font-size:30px;color:var(--unk)">${fmtN(needN)}<span style="font-size:16px;color:var(--muted)">구간</span></div></div>
     <div><div class="sub">현재 조건 충족 후보지</div><div class="bigfig" style="font-size:30px">${go}<span style="font-size:16px;color:var(--muted)">곳</span></div></div>
