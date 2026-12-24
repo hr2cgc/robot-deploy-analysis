@@ -19,10 +19,10 @@ const C={w:1.0,s:6,d:2.0};/* 순찰 시연 기본 운행조건(가정) */
 const stOf=s=>{const v=s.v;if((v.w!=null&&v.w<C.w-1e-9)||(v.s!=null&&v.s>C.s+1e-9)||(v.d!=null&&v.d>C.d+1e-9)||v.o==='있음')return 'bad';if(v.w==null||v.s==null||v.d==null||v.o==null)return 'unk';return 'ok'};
 const TYPES=['야간 취약지점','공중화장실 주변','어린이놀이터','흡연 민원 지점','시설물 점검 지점','출입구','운동시설','쉼터·벤치'];
 /* 후보지 설정: 위치·반경·지점 수·기존 대응 수는 시연 설계값 */
-const CANDS=[
-  {key:'A',c:[37.476,127.1165],r:330,n:12,cov:4,skip:1,seed:'X97'},
-  {key:'B',c:[37.479,127.0535],r:380,n:15,cov:5,skip:1,seed:'X51'},
-  {key:'C',c:[37.506,127.0535],r:330,n:8,cov:8,skip:0,seed:'X39'}
+const CANDS=[/* 강남구청 공원 목록(https://www.gangnam.go.kr/board/gnpark/list.do?mid=ID02_011103)과 OSM leisure=park 이름·위치가 일치하는 공원. 중심=OSM 경계 중심 */
+  {key:'P1',name:'대청공원',dong:'일원동',osm:'way/417981300',c:[37.49256,127.08269],r:210,n:6,cov:2,skip:0,seed:'D2'},
+  {key:'P2',name:'대진공원',dong:'개포동',osm:'way/475128086',c:[37.49558,127.0787],r:230,n:9,cov:3,skip:0,seed:'D3'},
+  {key:'P3',name:'도산공원',dong:'신사동',osm:'way/192743564',c:[37.52428,127.03525],r:200,n:8,cov:3,skip:0,seed:'D1'}
 ];
 const GU=[37.5172,127.0473];/* 강남구청 */
 function where(c){const dy=(c[0]-GU[0])*111,dx=(c[1]-GU[1])*88.2,d=Math.hypot(dx,dy),ang=Math.atan2(dy,dx)*180/Math.PI;
@@ -47,11 +47,11 @@ for(const cf of CANDS){
   /* 기존 대응: 출발 지점(출입부)에서 보행망 거리로 가까운 지점부터(기존 순찰이 주 동선을 돈다는 가정) */
   const Dall=E.dijkstra(E.adj(as,()=>true),depot);
   const order=pick.slice().sort((a,b)=>(Dall.dist.get(a)??1e9)-(Dall.dist.get(b)??1e9));
-  const skipSet=new Set(order.slice(-cf.skip||order.length).slice(0,cf.skip));
+  const skipSet=new Set(cf.skip?order.slice(-cf.skip):[]);
   const needed=order.filter(n=>!skipSet.has(n)),covSet=new Set(needed.slice(0,cf.cov));
   const points=pick.map((n,i)=>{const p=xy.get(n);return {id:`${cf.key}-${String(i+1).padStart(2,'0')}`,node:n,lat:p[0],lng:p[1],type:TYPES[Math.floor(r()*TYPES.length)],need:!skipSet.has(n),covered:covSet.has(n)}});
   const dp=xy.get(depot);
-  res.push({key:cf.key,name:'공원 '+cf.key,where:where(cf.c),c:cf.c,r:cf.r,gu:'강남구',depot,depotXY:dp,points});
+  res.push({key:cf.key,name:cf.name,dong:cf.dong,osm:cf.osm,where:'강남구 '+cf.dong,c:cf.c,r:cf.r,gu:'강남구',depot,depotXY:dp,points});
 }
 const json={v:1,made:'2026-12-24',note:'위치(보행망·노드 좌표)는 OpenStreetMap 공개데이터, 업무 정보(지점 유형·필요 여부·기존 대응 여부·출발 지점 지정)는 시연용 가상값',crit:C,cands:res};
 if(process.argv.includes('--check')){

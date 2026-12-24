@@ -845,6 +845,77 @@ html,body{background:var(--bg)}
 #left.rd-left{bottom:auto;max-height:calc(100% - 116px)}
 .rd-row{padding:40px 18px}
 #modal{backdrop-filter:none!important}
+/* 화면 1: 높이 900~1200 어디서나 카드 안에 맞춤(행이 남는 높이를 나눠 가짐) */
+.rd-cmpw{padding:20px 28px 24px;overflow:hidden}
+.rd-tbl2{flex:1;min-height:0;display:flex;flex-direction:column}
+.rd-rows{flex:1;min-height:0;display:flex;flex-direction:column;gap:4px;padding-top:6px}
+.rd-row{flex:1 1 0;min-height:76px;max-height:150px;padding:12px 18px;margin-top:0}
+.rd-row.on::before{top:16px;bottom:16px}
+.rd-note{margin-top:10px}
+.rd-selx{margin-top:14px;padding:18px 18px 0;flex:none}
+.rd-facts{margin-top:12px}
+.rd-cta{margin-top:18px}
+.rd-colL{min-height:0}
+.rd-maps{min-height:200px}
+/* ---------- 시작 화면 ---------- */
+.rd-start{align-items:center;justify-content:center}
+.rd-st-w{width:1120px;margin:auto;padding-bottom:40px}
+.rd-st-w h1{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1.25}
+.rd-st-p{font-size:18px;color:var(--muted);line-height:1.6;margin-top:14px;max-width:820px}
+.rd-st-c{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.rd-opt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:10px;padding:30px 32px;border-radius:20px;background:var(--panel-solid);border:1px solid var(--line);transition:border-color .15s,transform .15s,box-shadow .15s}
+.rd-opt:hover{border-color:var(--text);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.rd-opt:focus-visible{outline:2px solid var(--rb);outline-offset:2px}
+.rd-ok{font-size:15px;font-weight:700;color:var(--rb)}
+.rd-opt b{font-size:24px;font-weight:700;letter-spacing:-.02em}
+.rd-od{font-size:16px;color:var(--muted);line-height:1.6;min-height:52px}
+.rd-opt i{font-style:normal;font-size:16px;font-weight:700;margin-top:10px}
+.rd-cont{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;width:100%;margin-top:14px;padding:18px 24px;border-radius:14px;background:var(--chip)}
+.rd-cont span{font-size:15px;color:var(--muted)}.rd-cont b{font-size:16px;flex:1}.rd-cont i{font-style:normal;font-weight:700}
+.rd-cont:hover{background:var(--line)}
+.rd-st-u{display:flex;gap:28px;align-items:center;margin-top:40px;font-size:15px;color:var(--muted);flex-wrap:wrap}
+.rd-st-u b{color:var(--text);font-weight:700}
+.rd-st-u span{display:inline-flex;align-items:center;gap:8px}
+.rd-st-u em{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--chip);display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--text)}
+/* ---------- 분석 설정 ---------- */
+#left.rd-setup{width:440px;bottom:24px;max-height:none;display:flex;flex-direction:column}
+.rd-sth{padding:20px 24px 10px}.rd-sth b{display:block;font-size:20px;font-weight:700}.rd-sth span{font-size:14px;color:var(--muted)}
+#rdSet{flex:1;min-height:0;overflow:auto;padding:0 24px}
+.rd-sg{padding:16px 0;border-top:1px solid var(--line2)}
+.rd-sg:first-child{border-top:0}
+.rd-sg.off{opacity:.55}
+.rd-sgh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.rd-sgh em{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--text);color:var(--panel-solid);display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.rd-sgh b{font-size:16px;font-weight:700}
+.rd-si{display:grid;grid-template-columns:1fr auto 28px;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;cursor:pointer;margin-bottom:4px}
+.rd-si:hover{background:var(--hover)}.rd-si.on{background:var(--chip)}
+.rd-sn{font-weight:700;font-size:15px}
+.rd-si .gd-x,.rd-pr2 .gd-x{width:26px;height:26px;font-size:12px}
+.cp-wide{width:100%;margin-top:6px}
+.rd-se{display:flex;flex-direction:column;gap:10px;margin-top:12px;padding:14px;border-radius:12px;background:var(--chip)}
+.rd-se label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
+.rd-se label b{color:var(--text)}
+.rd-se input[type=range]{width:100%;accent-color:var(--text)}
+.rd-pk{display:flex;gap:6px;flex-wrap:wrap}
+.rd-plist{margin-top:10px;max-height:220px;overflow:auto}
+.rd-pr2{display:grid;grid-template-columns:56px 1fr auto 28px;align-items:center;gap:8px;height:38px;font-size:14px;border-bottom:1px solid var(--line2)}
+.rd-pr2 .id{font-weight:700}
+.rd-tg{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer}
+.rd-rc .nrow{margin-top:6px}
+.rd-stf{padding:14px 24px 20px;border-top:1px solid var(--line2)}
+.rd-stf .btn{width:100%}
+.rd-stf .btn[disabled]{opacity:.4;cursor:not-allowed}
+.rd-hint{position:absolute;left:50%;top:96px;transform:translateX(-50%);z-index:20;background:var(--text);color:var(--panel-solid);font-size:15px;font-weight:600;padding:10px 18px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.18);pointer-events:none}
+.rd-one{display:flex;justify-content:space-between;align-items:center;padding:6px 4px}.rd-one b{font-size:18px}
+.rd-csel{width:100%}
+.rd-ret{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-top:12px}.rd-ret b{color:var(--text)}.rd-ret.w b{color:var(--unk)}
+.rd-emptyp{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.rd-emptyp b{font-size:22px}.rd-emptyp span{font-size:16px;color:var(--muted);max-width:560px;line-height:1.6}
+.rd-fr{grid-template-columns:20px 96px minmax(0,1fr) auto auto}
+.rd-fr .btn.sm{height:28px;padding:0 8px;font-size:13px}
+.rd-se input[type=range]{-webkit-appearance:none;appearance:none;height:6px;border-radius:3px;background:var(--line);border:0;padding:0;margin:8px 0 4px}
+.rd-se input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--text);border:3px solid var(--panel-solid);box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.rd-se input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--text);border:3px solid var(--panel-solid)}
 </style></head><body data-theme="light">
 <div id="fit"><div id="stage"><div id="lmap"></div><div id="map"></div><div id="page"></div><div id="boot"></div>
 <header id="top"><div class="brand" id="brand"><span class="bmark" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32"><path d="M16 4.8v4" stroke="#c3ccd8" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="4.2" r="2.1" fill="#FF8A3D"/><rect x="2.5" y="14" width="3" height="7" rx="1.5" fill="#8a96a6"/><rect x="26.5" y="14" width="3" height="7" rx="1.5" fill="#8a96a6"/><rect x="5" y="8.5" width="22" height="18" rx="6.5" fill="#EEF2F6"/><rect x="8" y="12" width="16" height="9.5" rx="4" fill="#1b2533"/><circle cx="12.6" cy="16.6" r="1.9" fill="#5AC8FA"/><circle cx="19.4" cy="16.6" r="1.9" fill="#5AC8FA"/><path d="M13.8 23.4h4.4" stroke="#8a96a6" stroke-width="1.4" stroke-linecap="round"/></svg></span><b>공공서비스 로봇 도입 분석</b><span class="rd-case">강남구 공원 순찰로봇 추가 도입 검토<em>가상 분석 사례</em></span></div><nav id="navs"></nav>
@@ -910,7 +981,7 @@ return maplibregl$1;
 }));
 //# sourceMappingURL=maplibre-gl.js.map
 </script>
-<script>const D={"segs": [{"id": "B-05", "k": "h1-1", "a": [1, 1], "b": [2, 1], "len": 500, "role": "H", "w": 1.6, "s": 5.7, "p": "아스팔트", "d": 0.8, "o": "없음", "org": "중구 도로관리과"}, {"id": "D-02", "k": "h2-4", "a": [4, 2], "b": [5, 2], "len": 500, "role": "U2", "w": 1.6, "s": 3.3, "p": "보도블록", "d": null, "o": "없음", "org": "종로구 보행환경팀"}, {"id": "E-04", "k": "v3-3", "a": [3, 3], "b": [3, 4], "len": 500, "role": "ok", "w": 1.5, "s": 3.5, "p": "보도블록", "d": 0.8, "o": "없음", "org": "중구 시설관리공단"}, {"id": "C-05", "k": "h2-1", "a": [1, 2], "b": [2, 2], "len": 1400, "role": "I", "w": 2.0, "s": 3.9, "p": "아스팔트", "d": 2.8, "o": "없음", "org": "종로구 도로관리과"}, {"id": "A-07", "k": "h0-3", "a": [3, 0], "b": [4, 0], "len": 1140, "role": "ok", "w": 1.6, "s": 4.2, "p": "보도블록", "d": 1.4, "o": "없음", "org": "중구 도로관리과"}, {"id": "F-08", "k": "h4-3", "a": [3, 4], "b": [4, 4], "len": 380, "role": "F-08", "w": 1.3, "s": 3.8, "p": "아스팔트", "d": 1.7, "o": "없음", "org": "중구 도로관리과"}, {"id": "F-01", "k": "v5-3", "a": [5, 3], "b": [5, 4], "len": 1390, "role": "ok", "w": 1.7, "s": 2.4, "p": "콘크리트", "d": 1.3, "o": "없음", "org": "종로구 보행환경팀"}, {"id": "D-01", "k": "h2-2", "a": [2, 2], "b": [3, 2], "len": 500, "role": "ok", "w": 1.5, "s": 4.4, "p": "보도블록", "d": 0.6, "o": "없음", "org": "종로구 도로관리과"}, {"id": "A-01", "k": "h0-0", "a": [0, 0], "b": [1, 0], "len": 420, "role": "A-01", "w": 1.8, "s": 1.8, "p": "투수블록", "d": 1.2, "o": "없음", "org": "중구 도로관리과"}, {"id": "B-04", "k": "h1-0", "a": [0, 1], "b": [1, 1], "len": 1390, "role": "ok", "w": 1.8, "s": 4.3, "p": "콘크리트", "d": 0.7, "o": "없음", "org": "종로구 도로관리과"}, {"id": "A-04", "k": "v1-0", "a": [1, 0], "b": [1, 1], "len": 1390, "role": "ok", "w": 2.0, "s": 2.5, "p": "아스팔트", "d": 1.8, "o": "없음", "org": "종로구 도로관리과"}, {"id": "E-02", "k": "h3-3", "a": [3, 3], "b": [4, 3], "len": 510, "role": "E-02", "w": 1.6, "s": 2.9, "p": "콘크리트", "d": 1.1, "o": "없음", "org": "종로구 도로관리과"}, {"id": "C-02", "k": "h1-3", "a": [3, 1], "b": [4, 1], "len": 1390, "role": "ok", "w": 1.3, "s": 1.1, "p": "투수블록", "d": 1.5, "o": "없음", "org": "종로구 보행환경팀"}, {"id": "F-03", "k": "h4-2", "a": [2, 4], "b": [3, 4], "len": 300, "role": "K", "w": 2.1, "s": 3.1, "p": "아스팔트", "d": 0.9, "o": "있음", "org": "중구 도로관리과"}, {"id": "C-01", "k": "h3-0", "a": [0, 3], "b": [1, 3], "len": 270, "role": "C-01", "w": null, "s": null, "p": "보도블록", "d": null, "o": null, "org": "종로구 보행환경팀"}, {"id": "E-11", "k": "v3-1", "a": [3, 1], "b": [3, 2], "len": 360, "role": "E-11", "w": 1.4, "s": 6.4, "p": "블록", "d": 1.3, "o": "없음", "org": "중구 도로관리과"}, {"id": "A-05", "k": "h0-1", "a": [1, 0], "b": [2, 0], "len": 490, "role": "Q", "w": 1.0, "s": 2.8, "p": "아스팔트", "d": 1.8, "o": "있음", "org": "중구 도로관리과"}, {"id": "D-04", "k": "h2-3", "a": [3, 2], "b": [4, 2], "len": 350, "role": "D-04", "w": 0.9, "s": 2.1, "p": "아스팔트", "d": 1.4, "o": "없음", "org": "중구 시설관리공단"}, {"id": "F-05", "k": "h4-1", "a": [1, 4], "b": [2, 4], "len": 440, "role": "F-05", "w": 2.0, "s": 1.5, "p": "투수블록", "d": 0.6, "o": "없음", "org": "종로구 보행환경팀"}, {"id": "B-03", "k": "v5-0", "a": [5, 0], "b": [5, 1], "len": 500, "role": "J", "w": 1.7, "s": 2.9, "p": "아스팔트", "d": 2.9, "o": "없음", "org": "종로구 보행환경팀"}, {"id": "C-04", "k": "h2-0", "a": [0, 2], "b": [1, 2], "len": 560, "role": "ok", "w": 1.4, "s": 3.9, "p": "보도블록", "d": 1.6, "o": "없음", "org": "종로구 도로관리과"}, {"id": "B-07", "k": "h1-2", "a": [2, 1], "b": [3, 1], "len": 320, "role": "B-07", "w": 1.1, "s": 3.2, "p": "블록", "d": null, "o": null, "org": "중구 시설관리공단"}, {"id": "F-02", "k": "h4-0", "a": [0, 4], "b": [1, 4], "len": 510, "role": "G", "w": 1.0, "s": 6.1, "p": "콘크리트", "d": 0.7, "o": "없음", "org": "종로구 도로관리과"}, {"id": "A-06", "k": "v2-0", "a": [2, 0], "b": [2, 1], "len": 1330, "role": "U1", "w": 2.1, "s": 2.1, "p": "투수블록", "d": null, "o": "없음", "org": "중구 시설관리공단"}, {"id": "D-09", "k": "v4-2", "a": [4, 2], "b": [4, 3], "len": 410, "role": "D-09", "w": null, "s": null, "p": "콘크리트", "d": null, "o": null, "org": "중구 시설관리공단"}, {"id": "E-01", "k": "h3-2", "a": [2, 3], "b": [3, 3], "len": 500, "role": "U3", "w": 1.4, "s": 3.8, "p": "아스팔트", "d": null, "o": "없음", "org": "중구 시설관리공단"}, {"id": "E-05", "k": "h3-4", "a": [4, 3], "b": [5, 3], "len": 500, "role": "ok", "w": 1.3, "s": 3.8, "p": "콘크리트", "d": 0.8, "o": "없음", "org": "종로구 보행환경팀"}, {"id": "B-01", "k": "v3-0", "a": [3, 0], "b": [3, 1], "len": 1400, "role": "P1", "w": 1.0, "s": 3.8, "p": "투수블록", "d": 1.1, "o": "없음", "org": "중구 시설관리공단"}, {"id": "A-03", "k": "h0-2", "a": [2, 0], "b": [3, 0], "len": 580, "role": "A-03", "w": 2.2, "s": 2.4, "p": "아스팔트", "d": 0.8, "o": "없음", "org": "종로구 도로관리과"}, {"id": "E-06", "k": "v4-3", "a": [4, 3], "b": [4, 4], "len": 500, "role": "ok", "w": 1.5, "s": 1.1, "p": "콘크리트", "d": 1.5, "o": "없음", "org": "종로구 보행환경팀"}, {"id": "C-12", "k": "v2-2", "a": [2, 2], "b": [2, 3], "len": 460, "role": "C-12", "w": 1.5, "s": null, "p": "보도블록", "d": null, "o": "없음", "org": "종로구 보행환경팀"}, {"id": "B-12", "k": "v1-1", "a": [1, 1], "b": [1, 2], "len": 390, "role": "B-12", "w": 1.0, "s": 2.7, "p": "블록", "d": 1.0, "o": "없음", "org": "종로구 도로관리과"}, {"id": "D-05", "k": "h3-1", "a": [1, 3], "b": [2, 3], "len": 1390, "role": "ok", "w": 2.0, "s": 1.8, "p": "아스팔트", "d": 1.4, "o": "없음", "org": "중구 시설관리공단"}, {"id": "D-03", "k": "v0-3", "a": [0, 3], "b": [0, 4], "len": 1030, "role": "P2", "w": 1.0, "s": 3.3, "p": "콘크리트", "d": 0.8, "o": "없음", "org": "종로구 도로관리과"}, {"id": "D-06", "k": "v1-3", "a": [1, 3], "b": [1, 4], "len": 1130, "role": "ok", "w": 1.7, "s": 4.3, "p": "투수블록", "d": 1.1, "o": "없음", "org": "중구 시설관리공단"}, {"id": "B-02", "k": "h0-4", "a": [4, 0], "b": [5, 0], "len": 500, "role": "ok", "w": 1.4, "s": 2.0, "p": "콘크리트", "d": 1.6, "o": "없음", "org": "종로구 도로관리과"}, {"id": "F-04", "k": "h4-4", "a": [4, 4], "b": [5, 4], "len": 500, "role": "ok", "w": 2.1, "s": 1.9, "p": "콘크리트", "d": 1.1, "o": "없음", "org": "종로구 도로관리과"}, {"id": "A-02", "k": "v0-0", "a": [0, 0], "b": [0, 1], "len": 1390, "role": "ok", "w": 1.6, "s": 3.3, "p": "보도블록", "d": 1.7, "o": "없음", "org": "종로구 보행환경팀"}, {"id": "E-03", "k": "v2-3", "a": [2, 3], "b": [2, 4], "len": 500, "role": "ok", "w": 1.5, "s": 2.1, "p": "아스팔트", "d": 1.0, "o": "없음", "org": "중구 시설관리공단"}, {"id": "C-03", "k": "h1-4", "a": [4, 1], "b": [5, 1], "len": 1400, "role": "ok", "w": 1.9, "s": 4.3, "p": "아스팔트", "d": 1.7, "o": "없음", "org": "종로구 도로관리과"}], "neutral": [{"k": "v1-2", "a": [1, 2], "b": [1, 3]}, {"k": "v2-1", "a": [2, 1], "b": [2, 2]}, {"k": "v3-2", "a": [3, 2], "b": [3, 3]}, {"k": "v4-0", "a": [4, 0], "b": [4, 1]}, {"k": "v4-1", "a": [4, 1], "b": [4, 2]}, {"k": "v0-1", "a": [0, 1], "b": [0, 2]}, {"k": "v0-2", "a": [0, 2], "b": [0, 3]}, {"k": "v5-1", "a": [5, 1], "b": [5, 2]}, {"k": "v5-2", "a": [5, 2], "b": [5, 3]}], "scen": {"width": ["A-05", "D-04", "B-07", "F-02", "B-01", "B-12", "D-03"], "step": ["D-02", "C-05", "B-03", "A-06", "E-01"], "slope": ["B-05", "E-11", "F-02"], "obstacle": ["F-03", "A-05"]}, "notes": {"B-05": "진입 경사로가 포함된 구간", "D-02": "단차·장애물 현장조사 전", "E-04": "특이사항 없음", "C-05": "도로 점용 공사 복구 후 단차 발생", "A-07": "특이사항 없음", "F-08": "특이사항 없음", "F-01": "특이사항 없음", "D-01": "특이사항 없음", "A-01": "특이사항 없음", "B-04": "특이사항 없음", "A-04": "특이사항 없음", "E-02": "특이사항 없음", "C-02": "특이사항 없음", "F-03": "전신주·지장물이 통로를 막음", "C-01": "공개 자료에 해당 구간이 없어 조사 필요", "E-11": "하천 방향으로 종단 경사가 이어짐", "A-05": "상가 간판·입간판이 보도를 점용 · 상가 앞 임시 적치물(동절기)", "D-04": "설계 폭 대비 가로등·표지판 점용", "F-05": "특이사항 없음", "B-03": "가로수 뿌리 융기로 블록이 솟음", "C-04": "특이사항 없음", "B-07": "가로수 보호판과 노상 시설물로 유효 폭이 줄어듦 · 단차·장애물 현장조사 전", "F-02": "상가 간판·입간판이 보도를 점용 · 진입 경사로가 포함된 구간", "A-06": "단차·장애물 현장조사 전", "D-09": "공개 자료에 해당 구간이 없어 조사 필요", "E-01": "단차·장애물 현장조사 전", "E-05": "특이사항 없음", "B-01": "가로수 보호판과 노상 시설물로 유효 폭이 줄어듦", "A-03": "특이사항 없음", "E-06": "특이사항 없음", "C-12": "단차·장애물 현장조사 전", "B-12": "상가 간판·입간판이 보도를 점용", "D-05": "특이사항 없음", "D-03": "가로수 보호판과 노상 시설물로 유효 폭이 줄어듦", "D-06": "특이사항 없음", "B-02": "특이사항 없음", "F-04": "특이사항 없음", "A-02": "특이사항 없음", "E-03": "특이사항 없음", "C-03": "특이사항 없음"}};const RDA_SCEN={"v":1,"made":"2026-12-24","note":"위치(보행망·노드 좌표)는 OpenStreetMap 공개데이터, 업무 정보(지점 유형·필요 여부·기존 대응 여부·출발 지점 지정)는 시연용 가상값","crit":{"w":1,"s":6,"d":2},"cands":[{"key":"A","name":"공원 A","where":"구청 남동쪽 7.6km","c":[37.476,127.1165],"r":330,"gu":"강남구","depot":"n8748078878","depotXY":[37.47491,127.11457],"points":[{"id":"A-01","node":"n8748078844","lat":37.47544,"lng":127.11496,"type":"어린이놀이터","need":true,"covered":true},{"id":"A-02","node":"n12032083546","lat":37.47453,"lng":127.11665,"type":"흡연 민원 지점","need":true,"covered":false},{"id":"A-03","node":"n8748078716","lat":37.47704,"lng":127.11495,"type":"시설물 점검 지점","need":true,"covered":false},{"id":"A-04","node":"n13439952418","lat":37.4741,"lng":127.11568,"type":"출입구","need":false,"covered":false},{"id":"A-05","node":"n8748078772","lat":37.47633,"lng":127.1144,"type":"출입구","need":true,"covered":false},{"id":"A-06","node":"n8748078811","lat":37.4751,"lng":127.11603,"type":"운동시설","need":true,"covered":false},{"id":"A-07","node":"n8748078787","lat":37.47503,"lng":127.11365,"type":"출입구","need":true,"covered":true},{"id":"A-08","node":"n8748078773","lat":37.47571,"lng":127.11425,"type":"야간 취약지점","need":true,"covered":false},{"id":"A-09","node":"n8748078795","lat":37.47448,"lng":127.11515,"type":"흡연 민원 지점","need":true,"covered":true},{"id":"A-10","node":"n8748078815","lat":37.47586,"lng":127.11529,"type":"쉼터·벤치","need":true,"covered":false},{"id":"A-11","node":"n8748078765","lat":37.4761,"lng":127.11487,"type":"어린이놀이터","need":true,"covered":false},{"id":"A-12","node":"n8748078806","lat":37.47515,"lng":127.11554,"type":"흡연 민원 지점","need":true,"covered":false},{"id":"A-13","node":"n8748078794","lat":37.47458,"lng":127.1144,"type":"쉼터·벤치","need":true,"covered":true}]},{"key":"B","name":"공원 B","where":"구청 남쪽 4.3km","c":[37.479,127.0535],"r":380,"gu":"강남구","depot":"n3684209452","depotXY":[37.47726,127.05072],"points":[{"id":"B-01","node":"n3684204903","lat":37.47849,"lng":127.05219,"type":"시설물 점검 지점","need":true,"covered":false},{"id":"B-02","node":"n8256551258","lat":37.47608,"lng":127.05454,"type":"운동시설","need":true,"covered":false},{"id":"B-03","node":"n7506138970","lat":37.47968,"lng":127.05021,"type":"어린이놀이터","need":false,"covered":false},{"id":"B-04","node":"n3684204922","lat":37.47715,"lng":127.05259,"type":"운동시설","need":true,"covered":true},{"id":"B-05","node":"n3684204901","lat":37.47947,"lng":127.05142,"type":"시설물 점검 지점","need":true,"covered":false},{"id":"B-06","node":"n3684204883","lat":37.4782,"lng":127.05322,"type":"흡연 민원 지점","need":true,"covered":false},{"id":"B-07","node":"n3684204908","lat":37.47611,"lng":127.0538,"type":"출입구","need":true,"covered":false},{"id":"B-08","node":"n3684209426","lat":37.47766,"lng":127.05246,"type":"야간 취약지점","need":true,"covered":true},{"id":"B-09","node":"n3684209437","lat":37.47944,"lng":127.05207,"type":"출입구","need":true,"covered":false},{"id":"B-10","node":"n3684209439","lat":37.47898,"lng":127.05237,"type":"출입구","need":true,"covered":false},{"id":"B-11","node":"n8256547444","lat":37.47656,"lng":127.05464,"type":"야간 취약지점","need":true,"covered":false},{"id":"B-12","node":"n2509345479","lat":37.4768,"lng":127.05226,"type":"공중화장실 주변","need":true,"covered":true},{"id":"B-13","node":"n3684204889","lat":37.47868,"lng":127.05273,"type":"공중화장실 주변","need":true,"covered":true},{"id":"B-14","node":"n436814253","lat":37.47944,"lng":127.0509,"type":"운동시설","need":true,"covered":false},{"id":"B-15","node":"n3684209432","lat":37.47932,"lng":127.05173,"type":"어린이놀이터","need":true,"covered":false},{"id":"B-16","node":"n3684204923","lat":37.47728,"lng":127.05283,"type":"공중화장실 주변","need":true,"covered":true}]},{"key":"C","name":"공원 C","where":"구청 남동쪽 1.4km","c":[37.506,127.0535],"r":330,"gu":"강남구","depot":"n3734588692","depotXY":[37.50823,127.05271],"points":[{"id":"C-01","node":"n3852027233","lat":37.50749,"lng":127.05294,"type":"어린이놀이터","need":true,"covered":true},{"id":"C-02","node":"n11492300211","lat":37.50809,"lng":127.055,"type":"야간 취약지점","need":true,"covered":true},{"id":"C-03","node":"n2477254546","lat":37.50778,"lng":127.05128,"type":"야간 취약지점","need":true,"covered":true},{"id":"C-04","node":"n4631791324","lat":37.50687,"lng":127.05207,"type":"야간 취약지점","need":true,"covered":true},{"id":"C-05","node":"n11492300212","lat":37.50779,"lng":127.05423,"type":"시설물 점검 지점","need":true,"covered":true},{"id":"C-06","node":"n11492300213","lat":37.5075,"lng":127.05352,"type":"공중화장실 주변","need":true,"covered":true},{"id":"C-07","node":"n2477254469","lat":37.50809,"lng":127.05222,"type":"운동시설","need":true,"covered":true},{"id":"C-08","node":"n3852037789","lat":37.50845,"lng":127.05241,"type":"출입구","need":true,"covered":true}]}]};</script>
+<script>const D={"segs": [{"id": "B-05", "k": "h1-1", "a": [1, 1], "b": [2, 1], "len": 500, "role": "H", "w": 1.6, "s": 5.7, "p": "아스팔트", "d": 0.8, "o": "없음", "org": "중구 도로관리과"}, {"id": "D-02", "k": "h2-4", "a": [4, 2], "b": [5, 2], "len": 500, "role": "U2", "w": 1.6, "s": 3.3, "p": "보도블록", "d": null, "o": "없음", "org": "종로구 보행환경팀"}, {"id": "E-04", "k": "v3-3", "a": [3, 3], "b": [3, 4], "len": 500, "role": "ok", "w": 1.5, "s": 3.5, "p": "보도블록", "d": 0.8, "o": "없음", "org": "중구 시설관리공단"}, {"id": "C-05", "k": "h2-1", "a": [1, 2], "b": [2, 2], "len": 1400, "role": "I", "w": 2.0, "s": 3.9, "p": "아스팔트", "d": 2.8, "o": "없음", "org": "종로구 도로관리과"}, {"id": "A-07", "k": "h0-3", "a": [3, 0], "b": [4, 0], "len": 1140, "role": "ok", "w": 1.6, "s": 4.2, "p": "보도블록", "d": 1.4, "o": "없음", "org": "중구 도로관리과"}, {"id": "F-08", "k": "h4-3", "a": [3, 4], "b": [4, 4], "len": 380, "role": "F-08", "w": 1.3, "s": 3.8, "p": "아스팔트", "d": 1.7, "o": "없음", "org": "중구 도로관리과"}, {"id": "F-01", "k": "v5-3", "a": [5, 3], "b": [5, 4], "len": 1390, "role": "ok", "w": 1.7, "s": 2.4, "p": "콘크리트", "d": 1.3, "o": "없음", "org": "종로구 보행환경팀"}, {"id": "D-01", "k": "h2-2", "a": [2, 2], "b": [3, 2], "len": 500, "role": "ok", "w": 1.5, "s": 4.4, "p": "보도블록", "d": 0.6, "o": "없음", "org": "종로구 도로관리과"}, {"id": "A-01", "k": "h0-0", "a": [0, 0], "b": [1, 0], "len": 420, "role": "A-01", "w": 1.8, "s": 1.8, "p": "투수블록", "d": 1.2, "o": "없음", "org": "중구 도로관리과"}, {"id": "B-04", "k": "h1-0", "a": [0, 1], "b": [1, 1], "len": 1390, "role": "ok", "w": 1.8, "s": 4.3, "p": "콘크리트", "d": 0.7, "o": "없음", "org": "종로구 도로관리과"}, {"id": "A-04", "k": "v1-0", "a": [1, 0], "b": [1, 1], "len": 1390, "role": "ok", "w": 2.0, "s": 2.5, "p": "아스팔트", "d": 1.8, "o": "없음", "org": "종로구 도로관리과"}, {"id": "E-02", "k": "h3-3", "a": [3, 3], "b": [4, 3], "len": 510, "role": "E-02", "w": 1.6, "s": 2.9, "p": "콘크리트", "d": 1.1, "o": "없음", "org": "종로구 도로관리과"}, {"id": "C-02", "k": "h1-3", "a": [3, 1], "b": [4, 1], "len": 1390, "role": "ok", "w": 1.3, "s": 1.1, "p": "투수블록", "d": 1.5, "o": "없음", "org": "종로구 보행환경팀"}, {"id": "F-03", "k": "h4-2", "a": [2, 4], "b": [3, 4], "len": 300, "role": "K", "w": 2.1, "s": 3.1, "p": "아스팔트", "d": 0.9, "o": "있음", "org": "중구 도로관리과"}, {"id": "C-01", "k": "h3-0", "a": [0, 3], "b": [1, 3], "len": 270, "role": "C-01", "w": null, "s": null, "p": "보도블록", "d": null, "o": null, "org": "종로구 보행환경팀"}, {"id": "E-11", "k": "v3-1", "a": [3, 1], "b": [3, 2], "len": 360, "role": "E-11", "w": 1.4, "s": 6.4, "p": "블록", "d": 1.3, "o": "없음", "org": "중구 도로관리과"}, {"id": "A-05", "k": "h0-1", "a": [1, 0], "b": [2, 0], "len": 490, "role": "Q", "w": 1.0, "s": 2.8, "p": "아스팔트", "d": 1.8, "o": "있음", "org": "중구 도로관리과"}, {"id": "D-04", "k": "h2-3", "a": [3, 2], "b": [4, 2], "len": 350, "role": "D-04", "w": 0.9, "s": 2.1, "p": "아스팔트", "d": 1.4, "o": "없음", "org": "중구 시설관리공단"}, {"id": "F-05", "k": "h4-1", "a": [1, 4], "b": [2, 4], "len": 440, "role": "F-05", "w": 2.0, "s": 1.5, "p": "투수블록", "d": 0.6, "o": "없음", "org": "종로구 보행환경팀"}, {"id": "B-03", "k": "v5-0", "a": [5, 0], "b": [5, 1], "len": 500, "role": "J", "w": 1.7, "s": 2.9, "p": "아스팔트", "d": 2.9, "o": "없음", "org": "종로구 보행환경팀"}, {"id": "C-04", "k": "h2-0", "a": [0, 2], "b": [1, 2], "len": 560, "role": "ok", "w": 1.4, "s": 3.9, "p": "보도블록", "d": 1.6, "o": "없음", "org": "종로구 도로관리과"}, {"id": "B-07", "k": "h1-2", "a": [2, 1], "b": [3, 1], "len": 320, "role": "B-07", "w": 1.1, "s": 3.2, "p": "블록", "d": null, "o": null, "org": "중구 시설관리공단"}, {"id": "F-02", "k": "h4-0", "a": [0, 4], "b": [1, 4], "len": 510, "role": "G", "w": 1.0, "s": 6.1, "p": "콘크리트", "d": 0.7, "o": "없음", "org": "종로구 도로관리과"}, {"id": "A-06", "k": "v2-0", "a": [2, 0], "b": [2, 1], "len": 1330, "role": "U1", "w": 2.1, "s": 2.1, "p": "투수블록", "d": null, "o": "없음", "org": "중구 시설관리공단"}, {"id": "D-09", "k": "v4-2", "a": [4, 2], "b": [4, 3], "len": 410, "role": "D-09", "w": null, "s": null, "p": "콘크리트", "d": null, "o": null, "org": "중구 시설관리공단"}, {"id": "E-01", "k": "h3-2", "a": [2, 3], "b": [3, 3], "len": 500, "role": "U3", "w": 1.4, "s": 3.8, "p": "아스팔트", "d": null, "o": "없음", "org": "중구 시설관리공단"}, {"id": "E-05", "k": "h3-4", "a": [4, 3], "b": [5, 3], "len": 500, "role": "ok", "w": 1.3, "s": 3.8, "p": "콘크리트", "d": 0.8, "o": "없음", "org": "종로구 보행환경팀"}, {"id": "B-01", "k": "v3-0", "a": [3, 0], "b": [3, 1], "len": 1400, "role": "P1", "w": 1.0, "s": 3.8, "p": "투수블록", "d": 1.1, "o": "없음", "org": "중구 시설관리공단"}, {"id": "A-03", "k": "h0-2", "a": [2, 0], "b": [3, 0], "len": 580, "role": "A-03", "w": 2.2, "s": 2.4, "p": "아스팔트", "d": 0.8, "o": "없음", "org": "종로구 도로관리과"}, {"id": "E-06", "k": "v4-3", "a": [4, 3], "b": [4, 4], "len": 500, "role": "ok", "w": 1.5, "s": 1.1, "p": "콘크리트", "d": 1.5, "o": "없음", "org": "종로구 보행환경팀"}, {"id": "C-12", "k": "v2-2", "a": [2, 2], "b": [2, 3], "len": 460, "role": "C-12", "w": 1.5, "s": null, "p": "보도블록", "d": null, "o": "없음", "org": "종로구 보행환경팀"}, {"id": "B-12", "k": "v1-1", "a": [1, 1], "b": [1, 2], "len": 390, "role": "B-12", "w": 1.0, "s": 2.7, "p": "블록", "d": 1.0, "o": "없음", "org": "종로구 도로관리과"}, {"id": "D-05", "k": "h3-1", "a": [1, 3], "b": [2, 3], "len": 1390, "role": "ok", "w": 2.0, "s": 1.8, "p": "아스팔트", "d": 1.4, "o": "없음", "org": "중구 시설관리공단"}, {"id": "D-03", "k": "v0-3", "a": [0, 3], "b": [0, 4], "len": 1030, "role": "P2", "w": 1.0, "s": 3.3, "p": "콘크리트", "d": 0.8, "o": "없음", "org": "종로구 도로관리과"}, {"id": "D-06", "k": "v1-3", "a": [1, 3], "b": [1, 4], "len": 1130, "role": "ok", "w": 1.7, "s": 4.3, "p": "투수블록", "d": 1.1, "o": "없음", "org": "중구 시설관리공단"}, {"id": "B-02", "k": "h0-4", "a": [4, 0], "b": [5, 0], "len": 500, "role": "ok", "w": 1.4, "s": 2.0, "p": "콘크리트", "d": 1.6, "o": "없음", "org": "종로구 도로관리과"}, {"id": "F-04", "k": "h4-4", "a": [4, 4], "b": [5, 4], "len": 500, "role": "ok", "w": 2.1, "s": 1.9, "p": "콘크리트", "d": 1.1, "o": "없음", "org": "종로구 도로관리과"}, {"id": "A-02", "k": "v0-0", "a": [0, 0], "b": [0, 1], "len": 1390, "role": "ok", "w": 1.6, "s": 3.3, "p": "보도블록", "d": 1.7, "o": "없음", "org": "종로구 보행환경팀"}, {"id": "E-03", "k": "v2-3", "a": [2, 3], "b": [2, 4], "len": 500, "role": "ok", "w": 1.5, "s": 2.1, "p": "아스팔트", "d": 1.0, "o": "없음", "org": "중구 시설관리공단"}, {"id": "C-03", "k": "h1-4", "a": [4, 1], "b": [5, 1], "len": 1400, "role": "ok", "w": 1.9, "s": 4.3, "p": "아스팔트", "d": 1.7, "o": "없음", "org": "종로구 도로관리과"}], "neutral": [{"k": "v1-2", "a": [1, 2], "b": [1, 3]}, {"k": "v2-1", "a": [2, 1], "b": [2, 2]}, {"k": "v3-2", "a": [3, 2], "b": [3, 3]}, {"k": "v4-0", "a": [4, 0], "b": [4, 1]}, {"k": "v4-1", "a": [4, 1], "b": [4, 2]}, {"k": "v0-1", "a": [0, 1], "b": [0, 2]}, {"k": "v0-2", "a": [0, 2], "b": [0, 3]}, {"k": "v5-1", "a": [5, 1], "b": [5, 2]}, {"k": "v5-2", "a": [5, 2], "b": [5, 3]}], "scen": {"width": ["A-05", "D-04", "B-07", "F-02", "B-01", "B-12", "D-03"], "step": ["D-02", "C-05", "B-03", "A-06", "E-01"], "slope": ["B-05", "E-11", "F-02"], "obstacle": ["F-03", "A-05"]}, "notes": {"B-05": "진입 경사로가 포함된 구간", "D-02": "단차·장애물 현장조사 전", "E-04": "특이사항 없음", "C-05": "도로 점용 공사 복구 후 단차 발생", "A-07": "특이사항 없음", "F-08": "특이사항 없음", "F-01": "특이사항 없음", "D-01": "특이사항 없음", "A-01": "특이사항 없음", "B-04": "특이사항 없음", "A-04": "특이사항 없음", "E-02": "특이사항 없음", "C-02": "특이사항 없음", "F-03": "전신주·지장물이 통로를 막음", "C-01": "공개 자료에 해당 구간이 없어 조사 필요", "E-11": "하천 방향으로 종단 경사가 이어짐", "A-05": "상가 간판·입간판이 보도를 점용 · 상가 앞 임시 적치물(동절기)", "D-04": "설계 폭 대비 가로등·표지판 점용", "F-05": "특이사항 없음", "B-03": "가로수 뿌리 융기로 블록이 솟음", "C-04": "특이사항 없음", "B-07": "가로수 보호판과 노상 시설물로 유효 폭이 줄어듦 · 단차·장애물 현장조사 전", "F-02": "상가 간판·입간판이 보도를 점용 · 진입 경사로가 포함된 구간", "A-06": "단차·장애물 현장조사 전", "D-09": "공개 자료에 해당 구간이 없어 조사 필요", "E-01": "단차·장애물 현장조사 전", "E-05": "특이사항 없음", "B-01": "가로수 보호판과 노상 시설물로 유효 폭이 줄어듦", "A-03": "특이사항 없음", "E-06": "특이사항 없음", "C-12": "단차·장애물 현장조사 전", "B-12": "상가 간판·입간판이 보도를 점용", "D-05": "특이사항 없음", "D-03": "가로수 보호판과 노상 시설물로 유효 폭이 줄어듦", "D-06": "특이사항 없음", "B-02": "특이사항 없음", "F-04": "특이사항 없음", "A-02": "특이사항 없음", "E-03": "특이사항 없음", "C-03": "특이사항 없음"}};const RDA_SCEN={"v":1,"made":"2026-12-24","note":"위치(보행망·노드 좌표)는 OpenStreetMap 공개데이터, 업무 정보(지점 유형·필요 여부·기존 대응 여부·출발 지점 지정)는 시연용 가상값","crit":{"w":1,"s":6,"d":2},"cands":[{"key":"P1","name":"대청공원","dong":"일원동","osm":"way/417981300","where":"강남구 일원동","c":[37.49256,127.08269],"r":210,"gu":"강남구","depot":"n13362049092","depotXY":[37.49178,127.08231],"points":[{"id":"P1-01","node":"n13362049095","lat":37.49331,"lng":127.08312,"type":"공중화장실 주변","need":true,"covered":false},{"id":"P1-02","node":"n13362049097","lat":37.49235,"lng":127.08354,"type":"흡연 민원 지점","need":true,"covered":false},{"id":"P1-03","node":"n13362049108","lat":37.49287,"lng":127.08229,"type":"운동시설","need":true,"covered":false},{"id":"P1-04","node":"n13362049102","lat":37.49206,"lng":127.08292,"type":"시설물 점검 지점","need":true,"covered":true},{"id":"P1-05","node":"n13362049114","lat":37.49294,"lng":127.08319,"type":"쉼터·벤치","need":true,"covered":false},{"id":"P1-06","node":"n13362049104","lat":37.49211,"lng":127.08238,"type":"시설물 점검 지점","need":true,"covered":true}]},{"key":"P2","name":"대진공원","dong":"개포동","osm":"way/475128086","where":"강남구 개포동","c":[37.49558,127.0787],"r":230,"gu":"강남구","depot":"n3489572942","depotXY":[37.49624,127.08055],"points":[{"id":"P2-01","node":"n4892671728","lat":37.49613,"lng":127.08078,"type":"공중화장실 주변","need":true,"covered":false},{"id":"P2-02","node":"n3489572919","lat":37.49675,"lng":127.07984,"type":"흡연 민원 지점","need":true,"covered":false},{"id":"P2-03","node":"n12873424788","lat":37.4957,"lng":127.08019,"type":"어린이놀이터","need":true,"covered":false},{"id":"P2-04","node":"n4892671729","lat":37.49563,"lng":127.08102,"type":"어린이놀이터","need":true,"covered":false},{"id":"P2-05","node":"n3489572939","lat":37.49634,"lng":127.07994,"type":"흡연 민원 지점","need":true,"covered":false},{"id":"P2-06","node":"n3489572917","lat":37.49658,"lng":127.08026,"type":"출입구","need":true,"covered":true},{"id":"P2-07","node":"n3489572927","lat":37.49575,"lng":127.08066,"type":"쉼터·벤치","need":true,"covered":false},{"id":"P2-08","node":"n3489572941","lat":37.49611,"lng":127.08018,"type":"야간 취약지점","need":true,"covered":true},{"id":"P2-09","node":"n3489572923","lat":37.49586,"lng":127.0804,"type":"시설물 점검 지점","need":true,"covered":true}]},{"key":"P3","name":"도산공원","dong":"신사동","osm":"way/192743564","where":"강남구 신사동","c":[37.52428,127.03525],"r":200,"gu":"강남구","depot":"n8577408865","depotXY":[37.52502,127.03568],"points":[{"id":"P3-01","node":"n5761152209","lat":37.52446,"lng":127.03543,"type":"야간 취약지점","need":true,"covered":false},{"id":"P3-02","node":"n8577408877","lat":37.52408,"lng":127.0341,"type":"출입구","need":true,"covered":false},{"id":"P3-03","node":"n8577408875","lat":37.52355,"lng":127.03494,"type":"운동시설","need":true,"covered":false},{"id":"P3-04","node":"n8577408857","lat":37.52411,"lng":127.03609,"type":"야간 취약지점","need":true,"covered":true},{"id":"P3-05","node":"n5761152202","lat":37.52474,"lng":127.03474,"type":"어린이놀이터","need":true,"covered":false},{"id":"P3-06","node":"n11101015270","lat":37.52467,"lng":127.03611,"type":"쉼터·벤치","need":true,"covered":true},{"id":"P3-07","node":"n5761152207","lat":37.52392,"lng":127.03513,"type":"공중화장실 주변","need":true,"covered":false},{"id":"P3-08","node":"n5761152208","lat":37.52408,"lng":127.03561,"type":"출입구","need":true,"covered":true}]}]};</script>
 <script>
 const SOURCE_HTML='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 /* ============ core ============ */
@@ -1988,8 +2059,9 @@ function siteWhere(si){const s0=BYID[si.ids[0]];const g=GU.find(x=>x[0]===s0.gu)
 function guideModal(){
   modal(`<div class="gd-h"><h3>이용 안내</h3><button class="gd-x" data-act="closeModal" aria-label="닫기">✕</button></div>
   <div class="gd">
-   <section><h4>서비스 안내</h4><p>공공서비스 로봇의 도입 후보지를 데이터로 검토하는 행정 지원 분석 모델입니다. 후보지별 업무 필요 지점·기존 대응 현황에<br>로봇 운행조건·운행시간·보행환경을 결합해, 기존 대응에서 빠진 지점을 로봇이 추가로 방문할 수 있는지 비교합니다.<br>현재는 <b>강남구 공원 순찰로봇 추가 도입</b>을 대표 사례로 구현했습니다. 청소·배송·제설 로봇은 같은 구조로 확장할 수 있으나 아직 구현하지 않았습니다.</p></section>
-   <section><h4>사용 순서</h4><p>① 후보지 비교에서 후보지를 고릅니다 → ② 운행환경 분석에서 방문 가능·불가 지점과 원인 구간을 확인합니다<br>→ ③ 도입 대안 비교에서 보완 가정에 따른 변화를 봅니다 → ④ 검토서를 만듭니다.</p></section>
+   <section><h4>서비스 안내</h4><p>기존 보행환경 분석(로봇 운행조건)에 업무가 필요한 위치·현재 순찰 현황·로봇 운행시간을 더해, 공공업무에 로봇을 얼마나 활용할 수 있는지 검토합니다.<br>서울 25개 자치구 보행망 데이터에서 대상지를 직접 정할 수 있고, 강남구 공원 순찰로봇 분석 예시를 바로 불러올 수 있습니다.<br>현재 구현한 로봇 사례는 순찰로봇입니다. 청소·배송·제설 로봇은 같은 구조로 확장할 수 있으나 아직 구현하지 않았습니다.</p></section>
+   <section><h4>사용 순서</h4><p>① 분석 설정: 자치구 → 지도에서 대상지 → 순찰 필요 위치·현재 순찰·출발 위치 → 로봇 조건<br>② 로봇 활용 분석: 추가 방문 가능 지점, 경로, 운행시간 내 복귀, 못 가는 지점과 이유 ③ 후보지 비교(대상지 2곳 이상)<br>④ 개선 시뮬레이션: 제약 구간 정비·미확인 구간 충족 가정 시 변화 → 검토서 만들기</p></section>
+   <section><h4>분석 예시 데이터</h4><p>대청공원(일원동)·대진공원(개포동)·도산공원(신사동)은 강남구청 공원 목록과 OpenStreetMap에서 이름과 위치가 일치하는 공원입니다.<br>순찰 필요 지점·현재 순찰 지점·출발 위치·로봇 조건은 시연용 가상값이며, 실제 로봇 도입 후보지로 정해졌다는 뜻이 아닙니다.</p></section>
    <section><h4>분석 방법</h4><p>후보지마다 로봇 1대를 각각 투입한다고 가정한 별개 대안입니다. 후보지 결과는 합산하지 않고, 자동 순위·추천을 하지 않습니다.<br>경로는 입력조건 충족 구간만 이용하고 출발 지점으로 돌아올 수 있을 때만 지점을 더하는 근사 탐색입니다(최적해 아님).<br>미확인 구간은 방문 범위에 넣지 않고, 기존 대응 지점은 추가 방문 수에 넣지 않습니다.</p></section>
    <section><h4>기존 분석 기능</h4><p>서울 전체 보행망의 운행 적합 구간 분석과 개선 시뮬레이션은 별도 화면으로 유지합니다. <a class="lnk" data-go="#/sites" data-act="closeModal">서울 전체 보행망 분석</a> · <a class="lnk" data-go="#/scenarios" data-act="closeModal">개선 시뮬레이션</a></p></section>
    <section><h4>활용 데이터</h4><dl class="gdl">
@@ -2196,9 +2268,9 @@ function bfAll(){S._bfFocus=false;$$('.bf-site').forEach(e=>e.classList.remove('
   if(!LM)return;const b=new maplibregl.LngLatBounds();SEGS.forEach(s=>s.geo.forEach(p=>b.extend([p[1],p[0]])));LM.fitBounds(b,{padding:{left:540,right:540,top:170,bottom:40},pitch:S.pitch,bearing:S.pitch?-20:0,duration:900})}
 
 /* ============ shell / router ============ */
-const NAV=[['deploy','후보지 비교','#/deploy'],['env','운행환경 분석','#/env'],['effect','도입 대안 비교','#/effect']];
-const GONE={compare:'#/analysis',scenario:'#/scenarios',bench:'#/sites',data:'#/sites',reports:'#/sites',states:'#/sites',setup:'#/sites'};
-function route(){const h=(location.hash.slice(1)||'/deploy').split('?');const p=h[0].split('/').filter(Boolean).map(x=>{try{return decodeURIComponent(x)}catch(e){return x}});const q=new URLSearchParams(h[1]||'');return {p,q}}
+const NAV=[['setup','분석 설정','#/setup'],['env','로봇 활용 분석','#/env'],['deploy','후보지 비교','#/deploy'],['effect','개선 시뮬레이션','#/effect']];
+const GONE={compare:'#/analysis',scenario:'#/scenarios',bench:'#/sites',data:'#/sites',reports:'#/sites',states:'#/sites'};
+function route(){const h=(location.hash.slice(1)||'/start').split('?');const p=h[0].split('/').filter(Boolean).map(x=>{try{return decodeURIComponent(x)}catch(e){return x}});const q=new URLSearchParams(h[1]||'');return {p,q}}
 function navSet(k){const nv=$('#navs');if(!nv.querySelector('a')){nv.innerHTML=NAV.map(n=>`<a data-k="${n[0]}" data-t="${n[1]}" data-go="${n[2]}">${n[1]}</a>`).join('')+'<i class="nav-ind"></i>'}
   const on=nv.querySelector(`a[data-k="${k}"]`),ind=nv.querySelector('.nav-ind');nv.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a===on));
   if(!on){ind.style.opacity=0;return}const place=()=>{ind.style.opacity=1;ind.style.width=(on.offsetWidth-28)+'px';ind.style.transform=`translateX(${on.offsetLeft+14}px)`};
@@ -2206,15 +2278,17 @@ function navSet(k){const nv=$('#navs');if(!nv.querySelector('a')){nv.innerHTML=N
   if(!ind.dataset.ready){ind.style.transition='none';place();void ind.offsetWidth;ind.style.transition='';ind.dataset.ready=1}else place()}
 function render(){
   miniReset();
-  const {p,q}=route(),pg=p[0]||'deploy',$pg=$('#page');if(!RD_PAGES.includes(pg))rdClear();R.pick=R.pick&&pg==='env';if(RD_PAGES.includes(pg)&&DS.key==='seoul:all'&&S.scope){S.scope=null;S.areaKey='scope:all';applySpace();BASE=compute({w:1.2,s:5,d:2.0},[])}
+  const {p,q}=route(),pg=p[0]||'start',$pg=$('#page');if(['env','deploy','effect','survey','setup'].includes(pg)&&!R.sites.length&&!(pg==='setup'&&R.kind==='custom')){location.replace('#/start');return}if(R.cand&&!R.sites.some(x=>x.key===R.cand))R.cand=R.sites[0]?R.sites[0].key:'';if(!R.cand&&R.sites.length)R.cand=R.sites[0].key;const cs=$('#top .rd-case');if(cs){cs.innerHTML=rdCaseLine();cs.style.display=R.sites.length?'':'none'}if(!RD_PAGES.includes(pg))rdClear();R.pick=(pg==='env'&&R.pick===true)||(pg==='setup'&&typeof R.pick==='string')?R.pick:false;if(RD_PAGES.includes(pg)&&DS.key==='seoul:all'&&S.scope){S.scope=null;S.areaKey='scope:all';applySpace();BASE=compute({w:1.2,s:5,d:2.0},[])}
   if(GONE[pg]){location.replace(GONE[pg]);if(pg==='data'||pg==='bench')setTimeout(guideModal,300);return}
-  if(pg!=='deploy'&&typeof RDM!=='undefined'&&RDM){try{RDM.remove()}catch(e){}RDM=null}const map=pg==='analysis'||pg==='sites'||pg==='brief'||pg==='env';document.body.classList.toggle('brief',pg==='brief');if(!map){$('#map').style.display='none';$('#lmap').style.visibility='hidden'}else $('#lmap').style.visibility='';
-  const navKey=({sites:'',analysis:'',brief:'',site:'',scenarios:'',segment:'env',survey:'env',report:'deploy'})[pg]??pg;
+  if(pg!=='deploy'&&typeof RDM!=='undefined'&&RDM){try{RDM.remove()}catch(e){}RDM=null}const map=pg==='analysis'||pg==='sites'||pg==='brief'||pg==='env'||pg==='setup';document.body.classList.toggle('brief',pg==='brief');if(!map){$('#map').style.display='none';$('#lmap').style.visibility='hidden'}else $('#lmap').style.visibility='';
+  const navKey=({start:'',sites:'',analysis:'',brief:'',site:'',scenarios:'',segment:'env',survey:'env',report:''})[pg]??pg;
   navSet(navKey);
   const mb=$('#modeBadge');if(mb){const ml=modeLabel();mb.className='mbadge';mb.innerHTML='<b>가상 분석 사례</b>';mb.title='보행망과 경사는 공개 데이터(경사는 추정), 보도 폭·단차·장애물은 샘플 데이터, 순찰 필요 지점·기존 대응·출발 지점은 가상 데이터입니다.'}
   persistSurvey();
   let h;
   switch(pg){
+    case 'start':h=pgStart();break;
+    case 'setup':h=pgSetup();break;
     case 'deploy':h=pgDeploy();break;
     case 'env':h=pgEnv();break;
     case 'effect':h=pgEffect();break;
@@ -2232,6 +2306,7 @@ function render(){
   $pg.innerHTML=h;$pg.classList.toggle('mapmode',map);if(pgChanged){$pg.classList.remove('pgin');void $pg.offsetWidth;$pg.classList.add('pgin')}
   if(pg==='deploy'){S._rdFit=null;updDeploy()}
   else if(pg==='env'){S._rdFit=null;updEnv()}
+  else if(pg==='setup'){S._rdSetFit=null;updSetup()}
   else if(pg==='brief'){S._briefFit=null;S._bfFocus=false;updBrief()}
   else if(pg==='sites'){S._flySite=null;updSites();searchBind()}
   else if(map){updAnalysis();searchBind();const sl=$('#sortSel');sl.onchange=()=>{S.sort=sl.value;updAnalysis()};
@@ -2336,7 +2411,7 @@ async function boot(){
   });
   $('#settingsBtn').onclick=e=>{e.stopPropagation();$('#pop').classList.toggle('on')};
   document.addEventListener('click',e=>{if(!e.target.closest('#settingsBtn')&&!e.target.closest('#pop')&&!e.target.closest('[data-act="theme"]'))$('#pop').classList.remove('on')});
-  addEventListener('keydown',e=>{if(e.key==='Escape'&&route().p[0]==='brief'){location.hash='#/sites';return}if(e.key==='Escape'&&R.pick){R.pick=false;render();return}if(e.key==='Escape'){closeModal();$('#pop').classList.remove('on')}});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&route().p[0]==='brief'){location.hash='#/sites';return}if(e.key==='Escape'&&R.pick){R.pick=false;route().p[0]==='setup'?updSetup():updEnv();return}if(e.key==='Escape'){closeModal();$('#pop').classList.remove('on')}});
   document.addEventListener('change',e=>{
     if(e.target.dataset&&e.target.dataset.crit){setCrit(e.target.dataset.crit,parseFloat(e.target.value));return}
     if(e.target.dataset&&e.target.dataset.rda){rdSet(e.target.dataset.rda,parseFloat(e.target.value));return}
@@ -2350,15 +2425,15 @@ async function boot(){
         REAL[key]=ds;S._loadTok++;S.areaKey=key;S.view='map';useDataset(ds);location.hash='#/sites';render();initLeaflet();applyBase();fitData();toast(`${o.name} 데이터를 불러왔습니다 (${o.segs.length.toLocaleString()}개 구간)`)}catch(err){toast('불러오지 못했습니다: '+err.message)}};rd.readAsText(f)}
     if(e.target.id==='csvIn'&&e.target.files[0]){const f=e.target.files[0],rd=new FileReader();rd.onload=()=>{S.setup.csv=analyzeCSV(String(rd.result),f.name);render()};rd.readAsText(f);e.target.value=''}
     if(e.target.dataset&&e.target.dataset.bind){const k=e.target.dataset.bind,v=parseFloat(e.target.value);if(!isNaN(v)){S[k]=v;S.preset=['snow','patrol','clean'].find(p=>PRESETS[p].w===S.w&&PRESETS[p].s===S.s&&PRESETS[p].d===S.d)||'custom';render()}}});
-  $('#brand').onclick=()=>{location.hash='#/deploy'};
+  $('#brand').onclick=()=>{location.hash='#/start'};
   loadUi();
   const emb=embedded();
   if(emb.length){try{Object.entries(window.EMBED.surveyBy||{}).forEach(([k,v])=>{if(!S.surveyBy[k])S.surveyBy[k]=v})}catch(e){}
     S.areaKey=AREAS[S.areaKey]&&emb.some(o=>o.key===S.areaKey)?S.areaKey:window.EMBED.first||emb[0].key;if(window.EMBED.base)S.base=window.EMBED.base;
     const ds=await loadArea(S.areaKey);S.view='map';useDataset(ds);$('#boot').style.display='none';if(!location.hash)location.hash=window.EMBED.start==='brief'?'#/brief':'#/sites';render();initLeaflet();applyBase();fitData();return}
-  if(canStatic()){if(!location.hash)history.replaceState(null,'','#/deploy');S.view='iso';useDataset(DEMO);$('#boot').style.display='none';render();const tok=++S._loadTok;
+  if(canStatic()){if(!location.hash)history.replaceState(null,'','#/start');S.view='iso';useDataset(DEMO);$('#boot').style.display='none';render();const tok=++S._loadTok;
     try{const ds=await loadSeoul((d,n)=>{if(tok===S._loadTok)pill(`<span class="spin sm"></span><b>서울 25개 구 데이터</b><span class="mono">${d}/${n}</span>`)});
-      if(tok===S._loadTok){pill(null);S.view='map';useDataset(ds);S.scope=null;S.areaKey='scope:all';applySpace();BASE=compute({w:1.2,s:5,d:2.0},[]);if(!location.hash)location.hash='#/deploy';render();initLeaflet();applyBase();fitData()}
+      if(tok===S._loadTok){pill(null);S.view='map';useDataset(ds);S.scope=null;S.areaKey='scope:all';applySpace();BASE=compute({w:1.2,s:5,d:2.0},[]);if(!location.hash)location.hash='#/start';render();initLeaflet();applyBase();fitData()}
       return}catch(e){pill(null);S.staticFailed=true;if(route().p[0]==='brief')render()}}
   const wantMap=S.view==='map';S.view='iso';useDataset(DEMO);$('#boot').style.display='none';render();
   if(wantMap)flow(S.areaKey,false,true);
@@ -2430,23 +2505,24 @@ const RDA_ENGINE=(()=>{
 if(typeof module!=='undefined')module.exports=RDA_ENGINE;
 
 /* ============ 로봇 도입·배치 분석: 상태 · 계산 · 화면 1(도입 대상지 분석) · 화면 2(운행환경 분석) · 화면 3(도입 효과 비교) ============ */
-const RD_TYPES_NOTE='업무 지점·기존 대응·출발 지점은 시연용 가상 데이터입니다. 위치는 OpenStreetMap 보행망 노드입니다.';
-const R={cand:'A',speed:3,budget:60,work:3,fix:{},edit:{},depot:{},pick:false,tab:'pts',ptSel:null,lay:{visit:true,covered:true,gap:true,route:true,seg:true}};
-try{const x=JSON.parse(localStorage.getItem('re-rda')||'null');if(x&&x.v===1){['speed','budget','work'].forEach(k=>{if(typeof x[k]==='number')R[k]=x[k]});R.fix=x.fix||{};R.edit=x.edit||{};R.depot=x.depot||{}}}catch(e){}
-function rdSave(){try{localStorage.setItem('re-rda',JSON.stringify({v:1,speed:R.speed,budget:R.budget,work:R.work,fix:R.fix,edit:R.edit,depot:R.depot}))}catch(e){}}
-const RD_PAGES=['deploy','env','effect'];
+const RD_TYPES_NOTE='순찰 필요 지점·현재 순찰 지점·출발 위치는 분석 설정에서 정한 값입니다(분석 예시는 가상). 위치는 OpenStreetMap 보행망 노드입니다.';
+const R={sites:[],kind:null,gu:'강남구',seq:0,cand:'',speed:3,budget:60,work:3,fix:{},edit:{},depot:{},pick:false,tab:'pts',ptSel:null,lay:{visit:true,covered:true,gap:true,route:true,seg:true}};
+try{const x=JSON.parse(localStorage.getItem('re-rda2')||'null');if(x&&x.v===2){['speed','budget','work','seq'].forEach(k=>{if(typeof x[k]==='number')R[k]=x[k]});R.fix=x.fix||{};R.edit=x.edit||{};R.depot=x.depot||{};R.sites=x.sites||[];R.kind=x.kind||null;R.gu=x.gu||'강남구';R.cand=x.cand||''}}catch(e){}
+function rdSave(){try{localStorage.setItem('re-rda2',JSON.stringify({v:2,speed:R.speed,budget:R.budget,work:R.work,fix:R.fix,edit:R.edit,depot:R.depot,sites:R.sites,kind:R.kind,gu:R.gu,seq:R.seq,cand:R.cand}))}catch(e){}}
+const rdSites=()=>R.sites;
+const RD_PAGES=['deploy','env','effect','setup'];
 const rdPage=()=>RD_PAGES.includes(route().p[0]);
 const rdReady=()=>DS&&DS.key==='seoul:all';
 const RD_PARAM={speed:['이동속도','km/h',0.5,8,0.5,1],budget:['운행시간','분',10,240,10,0],work:['지점당 작업시간','분',0,15,1,0]};
 const RCLS={visit:['추가 방문(가정)','rv'],covered:['기존 대응','cov'],unk:['미확인 구간 경유','unk'],blocked:['제약 구간으로 단절','bad'],nonet:['보행망 미연결','bad'],time:['운행시간 초과','dim'],reach:['조건 충족 경로 있음','dim'],skip:['순찰 불필요','skip']};
-function rdCand(k){const c=RDA_SCEN.cands.find(x=>x.key===k);if(!c)return null;
+function rdCand(k){const c=R.sites.find(x=>x.key===k);if(!c)return null;
   return {...c,depot:R.depot[k]||c.depot,points:c.points.map(p=>({...p,...(R.edit[p.id]||{})}))}}
 const rdFix=k=>new Set(R.fix[k]||[]);
 const RMEMO=new Map();
 function rdRun(k,mode){/* mode: keep(기존 유지) | robot(로봇 1대, 현재 조건) | fix(보완 가정 + 로봇 1대) */
-  const cd=rdCand(k);if(!cd||!rdReady())return null;
+  const cd=rdCand(k);if(!cd||!rdReady())return null;if(!cd.depot){const base=R.sites.find(x=>x.key===k);base.depot=rdAutoDepot(base);cd.depot=base.depot}
   const fix=mode==='fix'?rdFix(k):new Set();
-  const key=[k,mode,SEGS.length,JSON.stringify(S.spaceTypes),JSON.stringify(crit()),JSON.stringify(S.survey),R.speed,R.budget,R.work,JSON.stringify(R.edit),cd.depot,[...fix].join(',')].join('|');
+  const key=[k,mode,SEGS.length,JSON.stringify(S.spaceTypes),JSON.stringify(crit()),JSON.stringify(S.survey),R.speed,R.budget,R.work,JSON.stringify(cd.points),cd.c.join(','),cd.r,cd.gu,cd.depot,[...fix].join(',')].join('|');
   if(RMEMO.has(key))return RMEMO.get(key);
   const c=crit(),res=RDA_ENGINE.analyze(cd,{all:SEGS,stOf:s=>judge(s,c,[]).st,fix,speed:R.speed*1000/60,budget:R.budget,work:R.work,robots:mode==='keep'?0:1});
   res.cand=cd;res.mode=mode;res.dir=RDA_ENGINE.direction(res.cnt);
@@ -2468,33 +2544,33 @@ function rdNum(k){const [lab,u,a,b,st,dec]=RD_PARAM[k];return `<div class="nrow"
 function rdCondBar(){return `<div class="rd-cb"><span class="rd-cbl">분석 조건</span><span class="rd-cbs" id="rdCondSum">${rdCondSum()}</span><button class="btn sm" data-act="rcondOpen" aria-expanded="false">변경</button>
   <div class="rd-pop" id="rdPop" hidden><div class="rd-pop-g"><div class="cp-l"><span>로봇 운행조건</span><button class="lnk" data-act="rresetCrit">기본값</button></div>${numRow('w')}${numRow('s')}${numRow('d')}<div class="cp-n">장애물은 ‘없음’일 때만 통과합니다. 순찰 시연용 가정값이며 제조사 제원이나 법정 기준이 아닙니다.</div></div>
    <div class="rd-pop-g"><div class="cp-l"><span>운행·작업시간 가정</span><button class="lnk" data-act="rresetTime">기본값</button></div>${rdNum('speed')}${rdNum('budget')}${rdNum('work')}</div></div></div>`}
-function rdSegCtl(scope){return `<div class="seg2 rd-cs" role="tablist" aria-label="후보지">${RDA_SCEN.cands.map(c=>`<button class="${R.cand===c.key?'on':''}" data-act="rcand" data-arg="${c.key}" role="tab" aria-selected="${R.cand===c.key}">${c.name}</button>`).join('')}</div>`}
-function rdLoading(){return `<div class="rd-load"><span class="spin"></span><b>강남구 보행망을 불러오는 중입니다</b><span>서울 보행망 데이터를 받은 뒤 바로 계산합니다.</span>${S.staticFailed?'<button class="btn sm" data-act="retry">다시 시도</button>':''}</div>`}
+function rdSegCtl(scope){if(R.sites.length===1)return `<div class="rd-one"><b>${esc(R.sites[0].name)}</b><a class="lnk" data-act="raddSite">+ 대상지 추가</a></div>`;if(R.sites.length>4)return `<select class="field rd-csel" data-rsel="cand" aria-label="대상지">${R.sites.map(c=>`<option value="${c.key}" ${R.cand===c.key?'selected':''}>${esc(c.name)}</option>`).join('')}</select>`;return `<div class="seg2 rd-cs" role="tablist" aria-label="후보지">${R.sites.map(c=>`<button class="${R.cand===c.key?'on':''}" data-act="rcand" data-arg="${c.key}" role="tab" aria-selected="${R.cand===c.key}">${c.name}</button>`).join('')}</div>`}
+function rdLoading(){return `<div class="rd-load"><span class="spin"></span><b>서울 보행망을 불러오는 중입니다</b><span>서울 보행망 데이터를 받은 뒤 바로 계산합니다.</span>${S.staticFailed?'<button class="btn sm" data-act="retry">다시 시도</button>':''}</div>`}
 const rdMapFail=`<div class="rd-mapfail">배경 지도를 불러오지 못했습니다. 분석 결과는 표와 목록에서 확인할 수 있습니다.</div>`;
 
 /* ---------- 화면 1. 후보지 비교 ---------- */
-function pgDeploy(){
-  return `<div class="pg rd-pg"><div class="rd-head"><div><h1>후보지 비교</h1><p>강남구 공원 후보지 3곳에 순찰로봇 1대를 <b>각각</b> 추가한다고 가정하고, 기존 순찰에서 빠진 지점을 얼마나 더 방문할 수 있는지 비교합니다.</p></div>${rdCondBar()}</div>
+function pgDeploy(){if(R.sites.length<2)return `<div class="pg rd-pg"><div class="rd-head"><div><h1>후보지 비교</h1><p>대상지를 2곳 이상 정하면 같은 로봇 조건으로 방문 범위를 비교합니다.</p></div></div><div class="rd-body"><section class="rd-surf rd-emptyp"><b>지금은 대상지가 ${R.sites.length}곳입니다</b><span>비교할 대상지를 분석 설정에서 더하세요. 대상지 한 곳만 볼 때는 로봇 활용 분석에서 바로 확인할 수 있습니다.</span><div class="rd-cta"><button class="btn solid lg" data-act="raddSite">대상지 추가하기</button>${R.sites.length?'<button class="btn lg" data-go="#/env">로봇 활용 분석 보기</button>':''}</div></section></div></div>`;
+  return `<div class="pg rd-pg"><div class="rd-head"><div><h1>후보지 비교</h1><p>대상지 ${R.sites.length}곳에 로봇 1대를 <b>각각</b> 추가한다고 가정하고, 같은 로봇 조건에서 현재 순찰에서 빠진 지점을 얼마나 더 방문할 수 있는지 비교합니다.</p></div>${rdCondBar()}</div>
    <div class="rd-body"><section class="rd-surf rd-cmpw"><div id="rdCmp">${rdLoading()}</div></section>
    <section class="rd-surf rd-mapw"><div class="rd-maph"><b>후보지 위치</b><span class="rd-mleg"><span><i class="rlp cov"></i>기존 대응</span><span><i class="rlp rv"></i>추가 방문(가정)</span><span><i class="rlp gp"></i>남는 공백</span></span></div><div id="rdMapD" class="rd-mapbox"></div></section></div></div>`}
 function rdCmpBar(c,max){const w=x=>(x/max*100).toFixed(2)+'%';
   return `<div class="rd-bar" role="img" aria-label="순찰 필요 ${c.need}곳 중 기존 대응 ${c.covered}, 추가 방문 가정 ${c.visit}, 남는 공백 ${c.left}"><div class="rd-bt" style="width:${w(c.need)}"><i class="cov" style="width:${(c.covered/Math.max(1,c.need)*100).toFixed(2)}%"></i><i class="rv" style="width:${(c.visit/Math.max(1,c.need)*100).toFixed(2)}%"></i><i class="gp" style="width:${(c.left/Math.max(1,c.need)*100).toFixed(2)}%"></i></div></div>`}
 function updDeploy(){const box=$('#rdCmp');if(!box)return;if(!rdReady()){box.innerHTML=rdLoading();return}
-  const rows=RDA_SCEN.cands.map(c=>rdRun(c.key,'robot')),max=Math.max(...rows.map(a=>a.cnt.need)),sel=rows.find(a=>a.cand.key===R.cand)||rows[0];
+  const rows=R.sites.map(c=>rdRun(c.key,'robot')),max=Math.max(...rows.map(a=>a.cnt.need)),sel=rows.find(a=>a.cand.key===R.cand)||rows[0];
   const head=`<div class="rd-tr rd-th"><span>후보지</span><span>순찰 필요</span><span>기존 대응</span><span>대응 공백</span><span class="rbc">추가 방문<small>가정</small></span><span>남는 공백</span><span>방문 범위<small>순찰 필요 지점 기준</small></span></div>`;
   const body=rows.map(a=>{const c=a.cnt,on=a.cand.key===R.cand;return `<div class="rd-tr rd-row ${on?'on':''}" data-act="rcand" data-arg="${a.cand.key}" role="radio" aria-checked="${on}" tabindex="0">
     <span class="rd-nm"><b>${esc(a.cand.name)}</b><small>${esc(a.cand.where)}</small></span><span class="n">${c.need}</span><span class="n">${c.covered}</span><span class="n">${c.gap}</span><span class="n rbc">${c.visit}</span><span class="n">${c.left}</span>
     <span>${rdCmpBar(c,max)}${c.gap===0?'<small class="rd-bn">가상 조건에서 기존 대응 공백 없음</small>':''}</span></div>`}).join('');
   const c=sel.cnt,g=rdGroups(sel),mv=sel.move/(R.speed*1000/60);
   const why=[['unk','현장 확인 필요',g.unk],['blocked','운행 제약',g.blocked],['etc','기타 원인',g.etc]].filter(x=>x[2]);
-  box.innerHTML=`<div class="rd-tbl2">${head}${body}</div>
+  box.innerHTML=`<div class="rd-tbl2">${head}<div class="rd-rows">${body}</div></div>
    <p class="rd-note">후보지마다 로봇 1대를 따로 투입하는 별개 대안이라 결과를 더하지 않습니다. 자동 순위나 추천은 하지 않습니다.</p>
    <div class="rd-selx"><div class="rd-selh"><span class="rd-k">선택한 후보지</span><b>${esc(sel.cand.name)}</b></div>
     <div class="rd-facts">
      <div><small>대응 공백 중 추가 방문(가정)</small><b class="num"><em class="rbc">${c.visit}</em> / ${c.gap}<u>곳</u></b></div>
      <div><small>남는 공백의 원인</small>${c.left?`<div class="rd-why">${why.map(([k,n,v])=>`<span><i class="rlp ${RG.find(x=>x[0]===k)[2]}"></i>${n} <b>${v}</b></span>`).join('')}</div>`:'<b class="num">없음</b>'}</div>
      <div><small>검토용 방문 경로</small><b class="num">${sel.order.length?fmtM(sel.len):'—'}</b><span class="sub">${sel.order.length?`이동 ${fmtMin(mv)} + 작업 ${fmtMin(sel.workT)} / ${R.budget}분`:'추가 방문 지점 없음'}</span></div></div>
-    <div class="rd-cta"><button class="btn solid lg" data-go="#/env">운행환경 분석</button><button class="btn lg" data-go="#/effect">도입 대안 비교</button><button class="btn lg ghost" data-act="rreport">검토서 만들기</button></div></div>`;
+    <div class="rd-cta"><button class="btn solid lg" data-go="#/env">로봇 활용 분석</button><button class="btn lg" data-go="#/effect">개선 시뮬레이션</button><button class="btn lg ghost" data-act="rreport">검토서 만들기</button><button class="btn lg ghost" data-act="raddSite">+ 대상지 추가</button></div></div>`;
   rdDeployMap()}
 /* 화면 1 지도: 세 후보지 위치·범위를 한 화면에(평면, 같은 축척) */
 let RDM=null;
@@ -2502,10 +2578,10 @@ function rdDeployMap(){const el=$('#rdMapD');if(!el||!rdReady())return;
   if(typeof maplibregl==='undefined'){el.innerHTML=rdMapFail;return}
   if(!RDM||RDM._el!==el){try{RDM&&RDM.remove()}catch(e){}RDM=null;try{RDM=mkMap(el,curBase(),{pitch:0,bearing:0})}catch(e){el.innerHTML=rdMapFail;return}RDM._el=el;RDM._mk=[];
     RDM.on('error',e=>{if(!RDM._ready&&!RDM._failNote){RDM._failNote=1}});
-    RDM.on('style.load',()=>{RDM._ready=1;rdMiniLayers(RDM);rdDeployPaint();const b=new maplibregl.LngLatBounds();RDA_SCEN.cands.forEach(c=>rdCircle(c.c,c.r,24).forEach(p=>b.extend(p)));RDM.fitBounds(b,{padding:{top:90,bottom:60,left:110,right:110},duration:0})});
+    RDM.on('style.load',()=>{RDM._ready=1;rdMiniLayers(RDM);rdDeployPaint();const b=new maplibregl.LngLatBounds();R.sites.forEach(c=>rdCircle(c.c,c.r,24).forEach(p=>b.extend(p)));RDM.fitBounds(b,{padding:{top:90,bottom:60,left:110,right:110},duration:0})});
     RDM.on('click','rd-pt',()=>{});RDM.on('click',e=>{const f=RDM.queryRenderedFeatures([[e.point.x-30,e.point.y-30],[e.point.x+30,e.point.y+30]],{layers:['rd-pt','rd-range-f']});const k=f.length&&(f[0].properties.k||f[0].properties.id&&f[0].properties.id.split('-')[0]);if(k&&k!==R.cand)ACT.rcand(k)})}
   else if(RDM._ready)rdDeployPaint()}
-function rdDeployPaint(){const m=RDM,c=crit();if(!m||!m.getSource('rd-route'))return;const all=RDA_SCEN.cands.map(x=>rdRun(x.key,'robot'));
+function rdDeployPaint(){const m=RDM,c=crit();if(!m||!m.getSource('rd-route'))return;const all=R.sites.map(x=>rdRun(x.key,'robot'));
   m.getSource('segs').setData(segFC(all.flatMap(a=>a.segs.map(s=>({seg:s,st:judge(s,c,[]).st,op:a.cand.key===R.cand?1:.45})))));
   m.getSource('rd-range').setData({type:'FeatureCollection',features:all.map(a=>({type:'Feature',properties:{k:a.cand.key,on:a.cand.key===R.cand?1:0},geometry:{type:'Polygon',coordinates:[rdCircle(a.cand.c,a.cand.r)]}}))});
   const sel=all.find(a=>a.cand.key===R.cand);m.getSource('rd-route').setData(rdRouteFC(sel.routeSegs));
@@ -2518,7 +2594,7 @@ function pgEnv(){return `<div id="tags"></div><div id="mapbar"><div id="mapctl">
   <aside class="panel rd-left" id="left"><div class="rd-lh">${rdSegCtl()}</div><div id="rdLeft"></div></aside>
   <aside class="panel" id="right"><div class="vt" role="tablist">${[['pts','업무 지점'],['seg','보행 구간']].map(([k,n])=>`<a class="${R.tab===k?'on':''}" data-act="rtab" data-arg="${k}" role="tab">${n}</a>`).join('')}</div>
    <div class="rtools" id="rdTools"></div><div class="list" id="rdList"></div>
-   <div class="rfoot2"><button class="btn" data-go="#/survey">현장 확인 목록</button><button class="btn solid" data-go="#/effect">도입 대안 비교</button></div></aside>
+   <div class="rfoot2"><button class="btn" data-act="rreport">검토서 만들기</button><button class="btn solid" data-go="#/effect">개선 시뮬레이션</button></div></aside>
   <div id="maplegend" class="panel"><div class="lyr" data-act="rlay" data-arg="route" role="checkbox" aria-checked="${R.lay.route!==false}"><span class="cb ${R.lay.route!==false?'on':''}"></span><i class="ll rt"></i><span>검토용 방문 경로</span></div><div class="lyr" data-act="rlay" data-arg="seg" role="checkbox" aria-checked="${R.lay.seg!==false}"><span class="cb ${R.lay.seg!==false?'on':''}"></span><span class="rd-sl"><i class="ok"></i>충족 <i class="bad"></i>제약 <i class="unk"></i>미확인</span><span>보행 구간</span></div></div>`}
 function rdSegsSorted(a){const c=crit(),ord={bad:0,unk:1,ok:2};return a.segs.map(s=>judge(s,c,[])).sort((x,y)=>ord[x.st]-ord[y.st]||x.id.localeCompare(y.id))}
 function rdFacts(r){const v=r.v,f=(k,lab,val,unit)=>{const fl=r.fails.find(x=>x.k===k),un=r.unks.includes(k);return `<div class="fact"><small><span>${lab}</span>${pv(v.src[k])}</small><b class="${fl?'bad':un?'unk':'ok'}">${k==='o'?(val==null?'미확인':val):val==null?'미확인':(+val).toFixed(1)+`<span class="u">${unit}</span>`}</b></div>`};
@@ -2530,9 +2606,10 @@ function updEnv(){const L=$('#rdLeft');if(!L)return;
     <div class="rd-glist">${RG.map(([k,n,cl])=>`<div class="${g[k]?'':'z'}"><i class="rlp ${cl}"></i><span>${n}</span><b class="num">${g[k]}</b></div>`).join('')}</div></div>
    <div class="cp-g"><div class="cp-l"><span>검토용 방문 경로</span></div><div class="rd-route"><b class="num">${a.order.length?fmtM(a.len):'—'}</b><span>${a.order.length?`이동 ${fmtMin(mv)} + 작업 ${fmtMin(a.workT)}`:'추가 방문 지점 없음'}</span></div>
     <div class="rd-tbar"><i style="width:${Math.min(100,mv/R.budget*100)}%"></i><i class="w" style="width:${Math.min(100,a.workT/R.budget*100)}%"></i></div><div class="rd-tcap"><span>0</span><span>운행시간 ${R.budget}분</span></div>
-    <div class="rd-dep"><span>출발·복귀 지점 · ${chg?'직접 지정':'시연 초기값'}</span><span><button class="lnk" data-act="rpick">${R.pick?'지정 취소':'지도에서 지정'}</button>${chg?' <button class="lnk" data-act="rdepotReset">초기값</button>':''}</span></div></div>
+    <div class="rd-ret"><span>운행시간 안에 출발 위치로 복귀</span><b>${a.order.length?`가능 · ${fmtMin(a.time)} / ${R.budget}분`:'방문할 지점 없음'}</b></div>${cn.time?`<div class="rd-ret w"><span>운행시간이 모자라 못 가는 지점</span><b>${cn.time}곳</b></div>`:''}
+    <div class="rd-dep"><span>출발·복귀 위치 · ${chg?'직접 지정':'설정값'}</span><span><button class="lnk" data-act="rpick">${R.pick?'지정 취소':'지도에서 지정'}</button>${chg?' <button class="lnk" data-act="rdepotReset">초기값</button>':''}</span></div></div>
    <div class="cp-g rd-cg">${rdCondBar()}</div>
-   <div class="cp-g" style="border-bottom:0"><div class="cp-l"><span>업무 데이터 <span class="rd-v">가상</span></span><button class="lnk" data-act="rpts">지점 편집</button></div></div>`;
+   <div class="cp-g" style="border-bottom:0"><div class="cp-l"><span>업무 위치 ${a.cand.example?'<span class="rd-v">가상</span>':''}</span><span><button class="lnk" data-act="rpts">현재 순찰 수정</button> · <button class="lnk" data-go="#/setup">분석 설정</button> · <button class="lnk" data-go="#/survey">현장 확인 목록</button></span></div></div>`;
   const tools=$('#rdTools'),list=$('#rdList');
   if(R.tab==='pts'){tools.innerHTML='';tools.style.display='none';const W=rdBlockOf(a);
     list.innerHTML=RG.map(([k,n,cl])=>{const pts=a.cand.points.filter(p=>rgOf(a.cls[p.id])===k).sort((x,y)=>k==='visit'?a.order.indexOf(x.id)-a.order.indexOf(y.id):x.id.localeCompare(y.id));if(!pts.length)return '';
@@ -2553,7 +2630,7 @@ function rdItem(r){const s=r.seg,sel=S.sel===s.id;
 /* ---------- 화면 3. 도입 대안 비교 ---------- */
 function rdFixLabel(st){return st==='unk'?'확인 후 충족 가정':'정비 가정'}
 function pgEffect(){
-  const top=`<div class="rd-head"><div><h1>도입 대안 비교</h1><p>같은 후보지에서 기존 대응 유지, 로봇 1대 추가, 운행환경 보완 가정 후 로봇 1대 추가를 같은 조건으로 비교합니다.</p></div><div class="rd-hr">${rdSegCtl()}${rdCondBar()}</div></div>`;
+  const top=`<div class="rd-head"><div><h1>개선 시뮬레이션</h1><p>운행 제약 구간을 정비하거나 미확인 구간이 조건을 충족한다고 가정하면, 같은 대상지에서 로봇의 방문 범위가 어떻게 달라지는지 비교합니다.</p></div><div class="rd-hr">${rdSegCtl()}${rdCondBar()}</div></div>`;
   if(!rdReady())return `<div class="pg rd-pg">${top}<div class="rd-body">${rdLoading()}</div></div>`;
   const k=R.cand,A0=rdRun(k,'keep'),A1=rdRun(k,'robot'),A2=rdRun(k,'fix'),fx=rdFix(k),nf=fx.size,sp=R.speed*1000/60;
   const cell=(v,u,cls='')=>v==null?'<td class="na">해당 없음</td>':`<td class="${cls}"><b class="num">${v}</b><u>${u}</u></td>`;
@@ -2564,7 +2641,7 @@ function pgEffect(){
    ${row('검토용 경로 연장',(a,i)=>i&&a.order.length?(a.len/1000).toFixed(2):i?'0':null,'km')}${row('이동·작업시간',(a,i)=>i&&a.order.length?Math.round(a.move/sp+a.workT):i?'0':null,'분')}</tbody></table>`;
   /* 보완 후보: 대안 2에서 닿지 못한 공백 지점까지 경로 위의 구간 */
   const rows=A1.blocks.slice();[...fx].forEach(id=>{if(!rows.find(x=>x.id===id)){const s=A1.segs.find(x=>x.id===id);if(s)rows.push({id,seg:s,st:judge(s,crit(),[]).st,pts:[]})}});
-  const grp=(st,t,d)=>{const rs=rows.filter(x=>(x.st||judge(x.seg,crit(),[]).st)===st);if(!rs.length)return '';return `<div class="rd-fg"><div class="rd-fgh"><span class="tag ${st}">${ST[st]}</span><b>${t}</b><small>${d}</small></div>${rs.map(x=>{const on=fx.has(x.id),r=judge(x.seg,crit(),[]);return `<label class="rd-fr ${on?'on':''}"><span class="cb ${on?'on':''}" data-act="rfix" data-arg="${x.id}" role="checkbox" aria-checked="${on}" aria-label="${x.id} ${rdFixLabel(st)}"></span><a class="id" data-go="#/segment/${x.id}">${x.id}</a><span class="rs ${st}" title="${esc(reason(r))}">${esc(reason(r))}</span><span class="ln">공백 ${x.pts.length}곳</span></label>`}).join('')}</div>`};
+  const grp=(st,t,d)=>{const rs=rows.filter(x=>(x.st||judge(x.seg,crit(),[]).st)===st);if(!rs.length)return '';return `<div class="rd-fg"><div class="rd-fgh"><span class="tag ${st}">${ST[st]}</span><b>${t}</b><small>${d}</small></div>${rs.map(x=>{const on=fx.has(x.id),r=judge(x.seg,crit(),[]);return `<label class="rd-fr ${on?'on':''}"><span class="cb ${on?'on':''}" data-act="rfix" data-arg="${x.id}" role="checkbox" aria-checked="${on}" aria-label="${x.id} ${rdFixLabel(st)}"></span><a class="id" data-go="#/segment/${x.id}">${x.id}</a><span class="rs ${st}" title="${esc(reason(r))}">${esc(reason(r))}</span><span class="ln">공백 ${x.pts.length}곳</span><button class="btn sm ghost" data-act="survey" data-arg="${x.id}" title="현장조사 값 입력">값 수정</button></label>`}).join('')}</div>`};
   const changed=nf?A1.cand.points.filter(p=>A1.cls[p.id]!==A2.cls[p.id]):[];
   const side=`<section class="rd-surf rd-fix"><div class="rd-sh2"><b>보완 가정 구간</b><span><button class="btn sm" data-act="rfixTop" title="연결된 공백 지점 수가 많은 순으로 3곳">예시 3곳 선택</button>${nf?'<button class="btn sm ghost" data-act="rfixClear">선택 해제</button>':''}</span></div>
     <p class="rd-note">로봇 1대 추가 시 닿지 못하는 공백 지점으로 가는 길의 구간입니다. 선택하면 해당 구간을 입력조건 충족으로 두고 다시 계산합니다.</p>
@@ -2591,8 +2668,8 @@ function rdLayers(map){if(map.getSource('rd-route'))return;
   map.addLayer({id:'rd-pt',type:'circle',source:'rd-pts',paint:{
     'circle-radius':['interpolate',['linear'],['zoom'],12,['match',['get','c'],'visit',4.5,'skip',1.5,3.5],15,['match',['get','c'],'visit',7,'skip',2.5,5.5],18,['match',['get','c'],'visit',11,'skip',3.5,8]],
     'circle-color':['match',['get','c'],'visit',rv,'covered',cov,bg],
-    'circle-stroke-color':['match',['get','c'],'visit',bg,'covered',bg,'unk',unk,'blocked',bad,dim],
-    'circle-stroke-width':['match',['get','c'],'visit',1.5,'covered',1.5,2]}});
+    'circle-stroke-color':['match',['get','c'],'visit',bg,'covered',bg,'unk',unk,'blocked',bad,'need',fg,dim],
+    'circle-stroke-width':['match',['get','c'],'visit',1.5,'covered',1.5,'need',2.5,2]}});
   map.addLayer({id:'rd-dep',type:'circle',source:'rd-dep',paint:{'circle-radius':Z(5,9),'circle-color':fg,'circle-stroke-color':bg,'circle-stroke-width':2.5}});
   if(glyph)map.addLayer({id:'rd-pt-n',type:'symbol',source:'rd-ptn',filter:['==',['get','c'],'visit'],minzoom:14.5,layout:{'text-field':['to-string',['get','o']],'text-font':['Noto Sans Bold'],'text-size':Z(9,12),'text-allow-overlap':true,'text-ignore-placement':true},paint:{'text-color':'#ffffff'}});
   try{lblTop(map)}catch(e){}
@@ -2611,7 +2688,7 @@ const rdPtsFC=list=>({type:'FeatureCollection',features:list.map(([p,c,o,sel])=>
 const rdPtFC=xy=>({type:'FeatureCollection',features:xy?[{type:'Feature',properties:{},geometry:{type:'Point',coordinates:[xy[1],xy[0]]}}]:[]});
 /* 화면 2 전체 지도 */
 function rdMapUpdate(){
-  if(route().p[0]!=='env'||!rdReady())return;
+  if(route().p[0]==='setup'){rdSetupMap();return}if(route().p[0]!=='env'||!rdReady())return;
   $('#map').style.display='none';const lm=$('#lmap');if(lm.style.display!=='block'){lm.style.display='block';initLeaflet();LM&&LM.resize();applyBase()}ctlRender();$('#attr').style.display='block';
   if(!LM||!LREADY||!LM.getSource('segs'))return;rdLayers(LM);rdPaint(LM,true);
   const c=crit(),a=rdRun(R.cand,'robot'),W=rdBlockOf(a),hl=new Set();
@@ -2631,7 +2708,7 @@ function rdCallout(m){const co=$('#callout');if(!LM||!co)return;const f=$('#fit'
 function rdFit(){if(!LM)return;const c=rdCand(R.cand),b=new maplibregl.LngLatBounds();rdCircle(c.c,c.r,24).forEach(p=>b.extend(p));
   LM.fitBounds(b,{padding:{left:440,right:470,top:130,bottom:110},pitch:S.pitch,bearing:S.pitch?-25:0,maxZoom:16.8,duration:900})}
 function rdFocusPt(id){const p=rdCand(R.cand).points.find(x=>x.id===id);if(!p||!LM)return;const q=LM.project([p.lng,p.lat]);if(q.x<470||q.x>1430||q.y<160||q.y>940)LM.easeTo({center:[p.lng,p.lat],duration:600})}
-function rdMapClick(e){if(route().p[0]!=='env')return false;if(!rdReady())return true;
+function rdMapClick(e){if(route().p[0]==='setup')return rdSetupClick(e);if(route().p[0]!=='env')return false;if(!rdReady())return true;
   if(R.pick){const a=rdRun(R.cand,'robot');let best=null,bd=1e9;a.xy.forEach((xy,n)=>{const p=LM.project([xy[1],xy[0]]),d=Math.hypot(p.x-e.point.x,p.y-e.point.y);if(d<bd){bd=d;best=n}});
     if(best&&bd<40){R.depot[R.cand]=best;R.pick=false;rdSave();toast('출발·복귀 지점을 바꿨습니다. 경로를 다시 계산했습니다');updEnv()}else toast('보행망 지점 가까이를 눌러 주세요');return true}
   const box=[[e.point.x-7,e.point.y-7],[e.point.x+7,e.point.y+7]],fp=LM.getLayer('rd-pt')?LM.queryRenderedFeatures(box,{layers:['rd-pt']}):[];
@@ -2650,27 +2727,27 @@ function rdMiniInit(){RMINI.forEach(m=>{try{m.remove()}catch(e){}});RMINI=[];if(
 function rdPtsModal(){const cd=rdCand(R.cand),a=rdReady()?rdRun(R.cand,'robot'):null;
   modal(`<div class="gd-h"><h3>업무 지점 · ${esc(cd.name)}</h3><button class="gd-x" data-act="closeModal" aria-label="닫기">✕</button></div>
    <p class="sub" style="margin:4px 0 12px">${RD_TYPES_NOTE} 값을 바꾸면 모든 화면이 다시 계산됩니다.</p>
-   <div class="seg2 rd-cs" style="margin-bottom:12px">${RDA_SCEN.cands.map(c=>`<button class="${R.cand===c.key?'on':''}" data-act="rptsCand" data-arg="${c.key}">${c.name}</button>`).join('')}</div>
+   <div class="seg2 rd-cs" style="margin-bottom:12px">${R.sites.map(c=>`<button class="${R.cand===c.key?'on':''}" data-act="rptsCand" data-arg="${c.key}">${c.name}</button>`).join('')}</div>
    <div class="rd-tbl"><div class="rd-th"><span>지점</span><span>유형(가상)</span><span>순찰 필요</span><span>기존 대응</span><span>현재 결과</span></div>
    ${cd.points.map(p=>{const k=a?a.cls[p.id]:null;return `<div class="rd-tr"><span class="id">${p.id}</span><span>${esc(p.type)}</span><span><button class="sw ${p.need?'on':''}" data-act="redit" data-arg="${p.id}:need" role="switch" aria-checked="${p.need}" aria-label="${p.id} 순찰 필요"></button></span><span><button class="sw ${p.covered?'on':''}" data-act="redit" data-arg="${p.id}:covered" role="switch" aria-checked="${p.covered}" aria-label="${p.id} 기존 대응" ${p.need?'':'disabled'}></button></span><span>${k?`<span class="rd-ptc ${RCLS[k][1]}">${RCLS[k][0]}</span>`:''}</span></div>`}).join('')}</div>
-   <div style="display:flex;justify-content:space-between;margin-top:14px"><button class="btn sm ghost" data-act="reditReset">가상 초기값으로</button><button class="btn sm solid" data-act="closeModal">닫기</button></div>`)}
+   <div style="display:flex;justify-content:space-between;margin-top:14px">${cd.example?'<button class="btn sm ghost" data-act="reditReset">예시 초기값으로</button>':'<span></span>'}<button class="btn sm solid" data-act="closeModal">닫기</button></div>`)}
 /* ---------- 검토서 스냅샷 ---------- */
-function rdSnap(){const c=crit();return {crit:c,cond:rdCondLine(),speed:R.speed,budget:R.budget,work:R.work,cand:R.cand,
-  cands:RDA_SCEN.cands.map(x=>{const a1=rdRun(x.key,'robot'),a2=rdRun(x.key,'fix'),nf=(R.fix[x.key]||[]).length;
+function rdSnap(){const c=crit();return {example:R.kind==='example',crit:c,cond:rdCondLine(),speed:R.speed,budget:R.budget,work:R.work,cand:R.cand,
+  cands:R.sites.map(x=>{const a1=rdRun(x.key,'robot'),a2=rdRun(x.key,'fix'),nf=(R.fix[x.key]||[]).length;
     return {key:x.key,name:x.name,where:x.where,r:x.r,depot:rdCand(x.key).depot,custom:!!R.depot[x.key],cnt:a1.cnt,dir:a1.dir,len:a1.len,time:a1.time,move:a1.move,workT:a1.workT,order:a1.order.slice(),
       pts:a1.cand.points.map(p=>({id:p.id,type:p.type,need:p.need,covered:p.covered,cls:a1.cls[p.id],cls2:a2.cls[p.id]})),
       blocks:a1.blocks.map(b=>({id:b.id,st:b.st,why:reason(judge(b.seg,c,[])),len:b.seg.len,pts:b.pts.length,fix:rdFix(x.key).has(b.id)})),
       fix:nf?{n:nf,ids:[...rdFix(x.key)],cnt:a2.cnt,len:a2.len,time:a2.time}:null,
       edited:x.points.some(p=>R.edit[p.id])}}),
-  srcMix:(()=>{const m={obs:0,est:0,demo:0,field:0,none:0};const ids=new Set();RDA_SCEN.cands.forEach(x=>rdRun(x.key,'robot').segs.forEach(s=>ids.add(s.id)));
+  srcMix:(()=>{const m={obs:0,est:0,demo:0,field:0,none:0};const ids=new Set();R.sites.forEach(x=>rdRun(x.key,'robot').segs.forEach(s=>ids.add(s.id)));
     ids.forEach(id=>{const s=BYID[id]||DS.segs.find(x=>x.id===id),v=judge(s,c,[]).v;['w','s','d','o'].forEach(k=>{m[v.src[k]||'none']=(m[v.src[k]||'none']||0)+1})});return {...m,segs:ids.size}})()}}
 function rdReportHTML(r){const sp=r.rda,ST2=k=>RCLS[k]?RCLS[k][0]:'';
   const tbl=(h,rows)=>`<table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(rw=>`<tr>${rw.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   const sel=sp.cands.find(x=>x.key===sp.cand)||sp.cands[0];
   const doc=`<div class="paper"><div style="display:flex;justify-content:space-between;color:#51627A;font-size:14px"><span>${r.id}</span><span>가상 시나리오 · 시연용 검토 자료</span></div>
-   <h1 style="margin-top:22px">${esc(r.title)}</h1><div class="meta" style="margin-top:12px;flex-wrap:wrap"><span>작성일 ${r.date}</span><span>작성 ${esc(r.by)}</span><span>강남구 후보지역 ${sp.cands.length}곳</span></div>
+   <h1 style="margin-top:22px">${esc(r.title)}</h1><div class="meta" style="margin-top:12px;flex-wrap:wrap"><span>작성일 ${r.date}</span><span>작성 ${esc(r.by)}</span><span>대상지 ${sp.cands.length}곳</span></div>
    <div style="border:1.5px dashed #B45309;color:#7C3A00;border-radius:6px;padding:10px 14px;margin:10px 0 4px;line-height:1.6">이 문서는 서울형 빅데이터 표준분석모델 신규 분석 기능을 시연하기 위한 검토 자료입니다. 업무 지점·기존 대응·출발 지점은 가상 데이터, 보도 폭·단차·장애물은 대부분 샘플 데이터이며, 행정기관의 승인 문서나 안전성 검토서가 아닙니다. 결과의 ‘입력조건 충족’은 실제 운행 가능이나 안전성을 뜻하지 않습니다.</div>
-   <h2>1. 분석 목적 및 후보지역</h2><p>공공서비스 로봇(순찰·배송·청소·제설 등) 도입 대상지 검토 모델의 대표 사례로 강남구 공원 순찰로봇을 다룹니다. 후보지마다 로봇 1대를 각각 투입한다고 가정한 대안 비교이며(동시 투입 아님) 후보지 결과를 합산하지 않습니다. 후보지역별로 기존 순찰에서 빠진 지점 중 로봇이 추가로 방문할 수 있다고 계산되는 지점을 비교합니다. 후보지 위치는 OpenStreetMap 보행망의 실제 위치이고 업무 정보는 가상입니다.</p>
+   <h2>1. 분석 목적 및 후보지역</h2><p>공공서비스 로봇(순찰·배송·청소·제설 등) 도입 검토 모델로 ${sp.example?'강남구 공원 순찰로봇 분석 예시(업무 데이터 가상)':'분석 설정에서 정한 대상지와 업무 위치'}를 다룹니다. 후보지마다 로봇 1대를 각각 투입한다고 가정한 대안 비교이며(동시 투입 아님) 후보지 결과를 합산하지 않습니다. 후보지역별로 기존 순찰에서 빠진 지점 중 로봇이 추가로 방문할 수 있다고 계산되는 지점을 비교합니다. 후보지 위치는 OpenStreetMap 보행망의 실제 위치이고 업무 정보는 가상입니다.</p>
    ${tbl(['후보지','위치','분석 반경','출발·복귀 지점'],sp.cands.map(x=>[`<b>${x.name}</b>`,esc(x.where),x.r+'m',(x.custom?'직접 지정 ':'시연 초기값 ')+'노드 '+x.depot.replace(/^n/,'')]))}
    <h2>2. 적용한 로봇 조건과 시간 가정</h2><p>${esc(sp.cond)}. 경로는 입력조건 충족 구간만 이용하고 출발 지점으로 돌아올 수 있을 때만 지점을 추가하는 근사 탐색이며 최적해를 보장하지 않습니다. 미확인 구간은 방문 범위에 넣지 않았습니다.</p>
    <h2>3. 업무 수요와 기존 대응 현황 · 후보지 비교</h2>
@@ -2710,10 +2787,10 @@ Object.assign(ACT,{
   rdepotReset:()=>{delete R.depot[R.cand];rdSave();updEnv()},
   rpts:()=>rdPtsModal(),rptsCand:k=>{R.cand=k;rdPtsModal();rdRefresh()},
   redit:a=>{const [id,f]=a.split(':'),p=rdCand(id.split('-')[0]).points.find(x=>x.id===id);if(!p)return;const e=R.edit[id]||(R.edit[id]={});e[f]=!p[f];if(f==='need'&&!e.need)e.covered=false;
-    const base=RDA_SCEN.cands.find(c=>c.key===id.split('-')[0]).points.find(x=>x.id===id);Object.keys(e).forEach(k=>{if(e[k]===base[k])delete e[k]});if(!Object.keys(e).length)delete R.edit[id];rdSave();rdPtsModal();rdRefresh()},
-  reditReset:()=>{RDA_SCEN.cands.find(c=>c.key===R.cand).points.forEach(p=>delete R.edit[p.id]);rdSave();rdPtsModal();rdRefresh()},
+    const base=R.sites.find(c=>c.key===id.split('-')[0]).points.find(x=>x.id===id);Object.keys(e).forEach(k=>{if(e[k]===base[k])delete e[k]});if(!Object.keys(e).length)delete R.edit[id];rdSave();rdPtsModal();rdRefresh()},
+  reditReset:()=>{R.sites.find(c=>c.key===R.cand).points.forEach(p=>delete R.edit[p.id]);rdSave();rdPtsModal();rdRefresh()},
   rreport:()=>{if(!rdReady()){toast('데이터를 불러온 뒤 만들 수 있습니다');return}modal(`<div class="gd-h"><h3>도입 검토서 만들기</h3><button class="gd-x" data-act="closeModal" aria-label="닫기">✕</button></div><div style="height:14px"></div>
-    <label class="sub" for="rTitle">제목</label><input class="field" id="rTitle" value="공공서비스 로봇 도입 검토서 — 강남구 공원 순찰로봇(가상 분석 사례)" style="width:100%;margin:6px 0 12px">
+    <label class="sub" for="rTitle">제목</label><input class="field" id="rTitle" value="공공서비스 로봇 도입 검토서 — ${esc(R.sites.map(x=>x.name).join('·'))}${R.kind==='example'?'(분석 예시)':''}" style="width:100%;margin:6px 0 12px">
     <div class="sub" style="line-height:1.6">작성 시점의 후보지 비교, 업무 지점, 운행조건·시간 가정, 검토용 경로, 보완 가정과 데이터 출처를 그대로 기록합니다. 이후 조건을 바꿔도 검토서는 바뀌지 않습니다.</div>
     <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px"><button class="btn sm ghost" data-act="closeModal">취소</button><button class="btn sm solid" data-act="rmkReport">만들기</button></div>`)},
   rmkReport:()=>{const n=15+S.reports.length,id='RDA-2026-'+String(n).padStart(3,'0');const r={id,kind:'rda',title:$('#rTitle').value||'로봇 도입 검토서',date:today,by:'담당자(가상)',rda:rdSnap()};S.reports.unshift(r);closeModal();location.hash='#/report/'+id;toast('도입 검토서를 만들었습니다')}
@@ -2724,13 +2801,13 @@ let _rdT=null;function rdRefresh(){clearTimeout(_rdT);_rdT=setTimeout(()=>{const
   if(pg==='deploy')updDeploy();else if(pg==='env'){const open=$('#rdPop')&&!$('#rdPop').hidden;updEnv();if(open){$('#rdPop').hidden=false}}else if(pg==='effect'){const open=$('#rdPop')&&!$('#rdPop').hidden;render();if(open){const p=$('#rdPop');p&&(p.hidden=false)}}},120)}
 
 /* ---------- 기존 상세 화면 연결 ---------- */
-function rdSegCands(id){if(!rdReady())return [];return RDA_SCEN.cands.filter(c=>rdRun(c.key,'robot').segs.some(s=>s.id===id)).map(c=>{const a=rdRun(c.key,'robot'),b=a.blocks.find(x=>x.id===id);return {c,pts:b?b.pts.length:0}})}
+function rdSegCands(id){if(!rdReady())return [];return R.sites.filter(c=>rdRun(c.key,'robot').segs.some(s=>s.id===id)).map(c=>{const a=rdRun(c.key,'robot'),b=a.blocks.find(x=>x.id===id);return {c,pts:b?b.pts.length:0}})}
 function pgSegment(id,tab){let h=pgSegment0(id,tab);const cs=rdSegCands(id);if(!cs.length)return h;
   const fx=cs.some(x=>rdFix(x.c.key).has(id)),r=BYID[id]&&judge(BYID[id],crit(),[]);
   const chip=`<span class="rd-segin">도입 후보지 ${cs.map(x=>esc(x.c.name)+(x.pts?` · 공백 지점 ${x.pts}곳과 연결`:'')).join(' / ')}</span>${r&&r.st!=='ok'?`<button class="btn ${fx?'solid':''}" data-act="rsegfix" data-arg="${id}">${fx?'보완 가정 해제':'보완 가정'}</button>`:''}`;
   return h.replace('<div style="display:flex;gap:10px">','<div style="display:flex;gap:10px;align-items:center">'+chip)}
 function pgSiteDetail(rid){let h=pgSiteDetail0(rid);if(!rdReady())return h;refreshSL();const si=siteByRid(rid);if(!si)return h;const ids=new Set(si.ids);
-  const cs=RDA_SCEN.cands.filter(c=>rdRun(c.key,'robot').segs.some(s=>ids.has(s.id)));if(!cs.length)return h;
+  const cs=R.sites.filter(c=>rdRun(c.key,'robot').segs.some(s=>ids.has(s.id)));if(!cs.length)return h;
   const chip=`<span class="rd-segin">도입 후보지역 ${cs.map(c=>{const a=rdRun(c.key,'robot');return `${esc(c.name)}(추가 방문 가정 ${a.cnt.visit}/공백 ${a.cnt.gap})`}).join(' · ')}와 겹침</span><button class="btn" data-act="rcandGo" data-arg="${cs[0].key}">도입 대상지 분석</button>`;
   return h.replace('<div style="display:flex;gap:10px">','<div style="display:flex;gap:10px;align-items:center">'+chip)}
 /* 현장 확인 목록: 선택한 후보지 구간이 기본, 서울 전체는 별도 주소(#/survey?all=1) */
@@ -2750,6 +2827,90 @@ Object.assign(ACT,{rsurveyCsv:()=>{const a=rdRun(R.cand,'robot'),c=crit(),bl=new
   a.segs.forEach(s=>{const r=judge(s,c,[]);if(r.st==='ok')return;const e=effVals(s),b=bl.get(s.id);L.push([s.id,a.cand.name,ST[r.st],b?b.pts.join(' '):'',s.len,e.w??'',e.s??'',e.d??'',e.o??'','',''].join(','))});dl(`robot-survey-${a.cand.key}.csv`,L.join('\n'))},
   rsegfix:id=>{const cs=rdSegCands(id);cs.forEach(x=>{const a=R.fix[x.c.key]||(R.fix[x.c.key]=[]);const i=a.indexOf(id);if(i>=0)a.splice(i,1);else a.push(id)});rdSave();render()},
   rcandGo:k=>{R.cand=k;location.hash='#/deploy'}});
+/* ============ 시작 · 분석 설정 ============ */
+const RD_EX_NOTE='공원 위치와 이름은 강남구청 공원 목록과 OpenStreetMap에서 확인한 실제 정보입니다. 순찰 필요 지점·현재 순찰 지점·출발 위치·로봇 조건은 시연용 가상값이며, 이 공원들이 실제 로봇 도입 후보지로 정해졌다는 뜻은 아닙니다.';
+function rdHasRun(){return R.sites.some(s=>s.points.some(p=>p.need))}
+function rdCaseLine(){if(!R.sites.length)return '';if(R.kind==='example')return `분석 예시 · 강남구 공원 순찰로봇<em>업무 데이터 가상</em>`;
+  const gus=[...new Set(R.sites.map(s=>s.gu))].join('·');return `${esc(gus)} · 대상지 ${R.sites.length}곳<em>직접 설정</em>`}
+function pgStart(){const cont=R.sites.length?`<button class="rd-cont" data-go="#/env"><span>이어서 분석하기</span><b>${R.kind==='example'?'분석 예시':'직접 설정한 분석'} · ${R.sites.map(s=>esc(s.name)).join(', ')}</b><i>→</i></button>`:'';
+  return `<div class="pg rd-pg rd-start"><div class="rd-st-w">
+   <h1>공공업무에 로봇을 얼마나 활용할 수 있을까요?</h1>
+   <p class="rd-st-p">업무가 필요한 위치와 현재 순찰 현황, 로봇 운행조건·운행시간을 서울 보행망 데이터에 겹쳐 로봇이 추가로 방문할 수 있는 곳과 못 가는 이유를 보여줍니다.</p>
+   <div class="rd-st-c">
+    <button class="rd-opt" data-act="rnew"><span class="rd-ok">새로운 분석</span><b>지역과 대상지를 직접 정합니다</b><span class="rd-od">자치구를 고르고, 지도에서 대상지와 순찰이 필요한 위치, 출발 위치를 찍은 뒤 로봇 조건을 입력합니다. 대상지 한 곳만으로도 분석할 수 있습니다.</span><i>시작하기 →</i></button>
+    <button class="rd-opt" data-act="rexample"><span class="rd-ok">분석 예시</span><b>강남구 공원 순찰로봇 사례 불러오기</b><span class="rd-od">${RDA_SCEN.cands.map(c=>esc(c.name)).join(' · ')} 3곳에 순찰로봇 1대를 각각 추가하는 경우를 바로 볼 수 있습니다. 업무 데이터는 가상입니다.</span><i>불러오기 →</i></button>
+   </div>${cont}
+   <div class="rd-st-u"><b>이럴 때 씁니다</b><span><em>1</em>한 지역에 로봇을 처음 도입할 때 — 로봇 활용 분석</span><span><em>2</em>여러 지역에 추가 도입하는 방안을 비교할 때 — 후보지 비교</span><span><em>3</em>한 지역에서 방문 범위를 넓히려 할 때 — 개선 시뮬레이션</span></div>
+  </div></div>`}
+function rdLoadExample(){R.sites=JSON.parse(JSON.stringify(RDA_SCEN.cands)).map(c=>({...c,example:true}));R.kind='example';R.gu='강남구';R.edit={};R.depot={};R.fix={};R.cand=R.sites[0].key;rdSave();RMEMO.clear()}
+/* 대상지 영역의 보행망 노드 */
+function rdArea(site){if(!rdReady())return {segs:[],xy:new Map()};const segs=RDA_ENGINE.areaSegs(SEGS,{c:site.c,r:site.r,gu:site.gu});return {segs,xy:RDA_ENGINE.nodeXY(segs)}}
+function rdAutoDepot(site){const {segs,xy}=rdArea(site);if(!xy.size)return null;
+  const par={},f=x=>{while((par[x]??=x)!==x){par[x]=par[par[x]];x=par[x]}return x};segs.forEach(s=>{const A=f(s.a.join(',')),B=f(s.b.join(','));if(A!==B)par[A]=B});
+  const L={};segs.forEach(s=>{const r=f(s.a.join(','));L[r]=(L[r]||0)+s.len});const top=Object.entries(L).sort((a,b)=>b[1]-a[1])[0][0];
+  return [...xy.keys()].filter(n=>f(n)===top).map(n=>[n,RDA_ENGINE.hv(xy.get(n),site.c)]).sort((a,b)=>b[1]-a[1])[0][0]}
+function rdNewSite(lat,lng){const gu=R.gu,k='T'+(++R.seq);const site={key:k,name:`대상지 ${R.seq}`,where:gu,gu,c:[+lat.toFixed(5),+lng.toFixed(5)],r:250,depot:null,points:[]};
+  const {segs}=rdArea(site);if(!segs.length){R.seq--;toast(`${gu} 보행망 데이터에서 이 위치 반경 250m 안에 분석할 수 있는 보행 구간이 없습니다`);return null}
+  site.depot=rdAutoDepot(site);const dx=site.depot&&rdArea(site).xy.get(site.depot);site.depotXY=dx||null;if(R.kind!=='custom'){if(R.kind==='example'){/* 예시에 대상지를 더하면 직접 설정으로 바뀜 */}R.kind='custom'}
+  R.sites.push(site);R.cand=k;rdSave();return site}
+function rdSnapNode(site,e,map){const {xy}=rdArea(site);let best=null,bd=1e9;xy.forEach((p,n)=>{const q=map.project([p[1],p[0]]),d=Math.hypot(q.x-e.point.x,q.y-e.point.y);if(d<bd){bd=d;best=n}});return bd<40?[best,xy.get(best)]:null}
+function rdAutoPts(site,n=8){const {xy}=rdArea(site);const dep=site.depot,used=new Set(site.points.map(p=>p.node).concat([dep]));
+  const cands=[...xy.keys()].filter(x=>!used.has(x)&&RDA_ENGINE.hv(xy.get(x),site.c)<site.r*0.92);if(!cands.length){toast('더 놓을 수 있는 보행망 위치가 없습니다');return}
+  const pick=[];while(pick.length<n&&pick.length<cands.length){let best=null,bd=-1;cands.forEach(x=>{if(pick.includes(x))return;const d=Math.min(...pick.concat(site.points.map(p=>p.node)).map(p=>RDA_ENGINE.hv(xy.get(p),xy.get(x))).concat([dep?RDA_ENGINE.hv(xy.get(dep)||site.c,xy.get(x)):1e9]));if(d>bd){bd=d;best=x}});pick.push(best)}
+  const dp=xy.get(dep)||site.c;pick.sort((a,b)=>RDA_ENGINE.hv(xy.get(a),dp)-RDA_ENGINE.hv(xy.get(b),dp));const nc=Math.round(pick.length/3);
+  pick.forEach((x,i)=>{const p=xy.get(x);site.points.push({id:rdPid(site),node:x,lat:p[0],lng:p[1],type:'순찰 지점(가상)',need:true,covered:i<nc})})}
+function rdPid(site){let i=site.points.length+1,id;do{id=`${site.key}-${String(i).padStart(2,'0')}`;i++}while(site.points.some(p=>p.id===id));return id}
+function pgSetup(){return `<div id="tags"></div><div id="mapbar"><div id="mapctl"></div></div><div id="mapload"></div><div id="attr"></div><div id="rdHint" class="rd-hint" hidden></div>
+  <aside class="panel rd-left rd-setup" id="left"><div class="rd-sth"><b>분석 설정</b><span>지도에서 대상지와 위치를 정하고 조건을 입력하세요</span></div><div id="rdSet"></div>
+   <div class="rd-stf"><button class="btn solid lg" data-act="rgoRun" ${rdHasRun()?'':'disabled'}>로봇 활용 분석 보기</button></div></aside>`}
+function updSetup(){const box=$('#rdSet');if(!box)return;if(!rdReady()){box.innerHTML=rdLoading();return}
+  const cd=rdCand(R.cand),pk=R.pick;
+  const step=(n,t,body,on)=>`<section class="rd-sg ${on?'':'off'}"><div class="rd-sgh"><em>${n}</em><b>${t}</b></div>${body}</section>`;
+  const s1=step(1,'분석 지역',`<select class="field" data-rsel="gu" aria-label="자치구">${GU.map(([n])=>`<option ${R.gu===n?'selected':''}>${n}</option>`).join('')}</select>`,true);
+  const list=R.sites.map(x=>{const a=rdRun(x.key,'robot'),on=x.key===R.cand;return `<div class="rd-si ${on?'on':''}" data-act="rsiteSel" data-arg="${x.key}"><span class="rd-sn">${esc(x.name)}</span><span class="sub">${esc(x.gu)} · 반경 ${x.r}m · 지점 ${x.points.filter(p=>p.need).length}</span><button class="gd-x" data-act="rsiteDel" data-arg="${x.key}" aria-label="${esc(x.name)} 삭제" title="삭제">✕</button></div>`}).join('');
+  const s2=step(2,'대상지',`${list||'<p class="rd-note" style="margin:0 0 8px">아직 대상지가 없습니다. 지도에 보이는 보행망(옅은 선) 위에서 공원이나 분석할 지역의 가운데를 누르세요.</p>'}
+    <button class="btn ${pk==='site'?'solid':''} cp-wide" data-act="rpickMode" data-arg="site">${pk==='site'?'지도를 눌러 대상지 가운데를 정하세요 (Esc 취소)':'+ 지도에서 대상지 추가'}</button>
+    ${cd?`<div class="rd-se"><label>이름<input class="field" data-rsite="name" value="${esc(cd.name)}"></label><label>분석 반경 <b id="rdRv">${cd.r}m</b><input type="range" min="100" max="700" step="10" value="${cd.r}" data-rsite="r"></label>${cd.example?`<p class="rd-note" style="margin:0">${esc(cd.dong||'')} · OSM ${esc(cd.osm||'')} · 강남구청 공원 목록 등재</p>`:''}</div>`:''}`,true);
+  const ptsList=cd?cd.points.map(p=>`<div class="rd-pr2"><span class="id">${p.id}</span><span class="sub">${esc(p.type)}</span><label class="rd-tg" title="현재 순찰하는 지점"><span class="sw ${p.covered?'on':''}" data-act="redit" data-arg="${p.id}:covered" role="switch" aria-checked="${p.covered}"></span>현재 순찰</label><button class="gd-x" data-act="rptDel" data-arg="${p.id}" aria-label="${p.id} 삭제">✕</button></div>`).join(''):'';
+  const s3=step(3,'업무 위치',cd?`<div class="rd-pk"><button class="btn sm ${pk==='pt'?'solid':''}" data-act="rpickMode" data-arg="pt">${pk==='pt'?'찍는 중 · Esc 종료':'순찰 필요 위치 찍기'}</button><button class="btn sm ${pk==='depot'?'solid':''}" data-act="rpickMode" data-arg="depot">${pk==='depot'?'지도에서 선택':'출발·복귀 위치'}</button><button class="btn sm ghost" data-act="rautoPts" title="보행망 위에 고르게 가상 지점 8곳을 놓습니다">가상 지점 8곳</button></div>
+    <div class="rd-plist">${ptsList||'<p class="rd-note" style="margin:6px 0">순찰이 필요한 위치를 지도에서 누르면 가장 가까운 보행망 위치에 놓입니다. 현재 순찰하는 곳은 ‘현재 순찰’을 켜세요.</p>'}</div>`:'<p class="rd-note" style="margin:0">대상지를 먼저 정하세요.</p>',!!cd);
+  const s4=step(4,'로봇 조건',`<div class="rd-rc">${numRow('w')}${numRow('s')}${numRow('d')}${rdNum('speed')}${rdNum('budget')}${rdNum('work')}</div><p class="rd-note" style="margin:6px 0 0">순찰 시연용 가정값입니다. 장애물은 ‘없음’일 때만 통과합니다.</p>`,true);
+  box.innerHTML=s1+s2+s3+s4;
+  const b=$('[data-act="rgoRun"]');b&&(b.disabled=!rdHasRun());
+  const h=$('#rdHint');if(h){h.hidden=!pk;h.innerHTML=pk==='site'?'지도에서 대상지 가운데를 누르세요 · Esc 취소':pk==='pt'?`${cd?esc(cd.name):''} 안에서 순찰이 필요한 위치를 누르세요 · 다시 누르면 계속 추가 · Esc 종료`:pk==='depot'?'출발·복귀 위치를 누르세요 · Esc 취소':''}
+  rdSetupMap()}
+function rdSetupMap(){if(route().p[0]!=='setup'||!rdReady())return;
+  $('#map').style.display='none';const lm=$('#lmap');if(lm.style.display!=='block'){lm.style.display='block';initLeaflet();LM&&LM.resize();applyBase()}ctlRender();$('#attr').style.display='block';
+  if(!LM||!LREADY||!LM.getSource('segs'))return;rdLayers(LM);rdPaint(LM,true);const c=crit(),cd=rdCand(R.cand);
+  const inA=new Set(cd?rdArea(cd).segs.map(x=>x.id):[]);const segs=SEGS.filter(x=>x.gu===R.gu||inA.has(x.id));LM.getSource('segs').setData(segFC(segs.map(x=>({seg:x,st:judge(x,c,[]).st,op:inA.has(x.id)?1:.3}))));LM._segHash=null;LM.getSource('excl').setData(EMPTY);
+  LM.getSource('range').setData({type:'FeatureCollection',features:R.sites.map(x=>({type:'Feature',properties:{on:x.key===R.cand?1:0},geometry:{type:'LineString',coordinates:rdCircle(x.c,x.r)}}))});
+  LM.getSource('rd-route').setData(EMPTY);
+  const pf=rdPtsFC(R.sites.flatMap(x=>rdCand(x.key).points.map(p=>[p,p.need?(p.covered?'covered':'need'):'skip',-1,false])));LM.getSource('rd-pts').setData(pf);LM.getSource('rd-ptn').setData(EMPTY);
+  const dx=cd&&cd.depot&&rdArea(cd).xy.get(cd.depot);LM.getSource('rd-dep').setData(rdPtFC(dx||null));
+  LM.getCanvas().style.cursor=R.pick?'crosshair':'';
+  if(S._rdSetFit!==R.cand+'|'+(cd?cd.r:'')){S._rdSetFit=R.cand+'|'+(cd?cd.r:'');if(cd){const b=new maplibregl.LngLatBounds();rdCircle(cd.c,cd.r,24).forEach(p=>b.extend(p));LM.fitBounds(b,{padding:{left:500,right:120,top:140,bottom:110},pitch:0,bearing:0,maxZoom:17.2,duration:800})}else{const g=GU.find(x=>x[0]===R.gu);g&&LM.flyTo({center:[g[2],g[1]],zoom:13.6,pitch:0,bearing:0,duration:800})}}}
+function rdSetupClick(e){if(!rdReady())return true;const cd=rdCand(R.cand);
+  if(R.pick==='site'){const s=rdNewSite(e.lngLat.lat,e.lngLat.lng);if(s){R.pick='pt';toast(`${s.name}을 만들었습니다. 이제 순찰이 필요한 위치를 누르세요`)}updSetup();return true}
+  if(R.pick==='pt'&&cd){const sn=rdSnapNode(cd,e,LM);if(!sn){toast('대상지 반경 안의 보행망 가까이를 눌러 주세요');return true}if(cd.points.some(p=>p.node===sn[0])){toast('이미 지점이 있는 위치입니다');return true}
+    const base=R.sites.find(x=>x.key===cd.key);base.points.push({id:rdPid(base),node:sn[0],lat:sn[1][0],lng:sn[1][1],type:'순찰 지점',need:true,covered:false});rdSave();updSetup();return true}
+  if(R.pick==='depot'&&cd){const sn=rdSnapNode(cd,e,LM);if(!sn){toast('대상지 반경 안의 보행망 가까이를 눌러 주세요');return true}delete R.depot[cd.key];const base=R.sites.find(x=>x.key===cd.key);base.depot=sn[0];base.depotXY=sn[1];R.pick=false;rdSave();updSetup();return true}
+  /* 다른 대상지 범위를 누르면 선택 */
+  const hit=R.sites.find(x=>RDA_ENGINE.hv([e.lngLat.lat,e.lngLat.lng],x.c)<=x.r);if(hit&&hit.key!==R.cand){R.cand=hit.key;rdSave();updSetup()}return true}
+Object.assign(ACT,{
+  raddSite:()=>{R.pick='site';location.hash='#/setup'},
+  rnew:()=>{R.sites=[];R.kind='custom';R.edit={};R.depot={};R.fix={};R.cand='';R.seq=0;R.pick='site';rdSave();RMEMO.clear();location.hash='#/setup'},
+  rexample:()=>{rdLoadExample();toast('분석 예시를 불러왔습니다');location.hash='#/env'},
+  rpickMode:k=>{R.pick=R.pick===k?false:k;updSetup()},
+  rsiteSel:k=>{R.cand=k;R.pick=false;rdSave();updSetup()},
+  rsiteDel:k=>{const s=R.sites.find(x=>x.key===k);if(!s)return;R.sites=R.sites.filter(x=>x.key!==k);delete R.fix[k];delete R.depot[k];s.points.forEach(p=>delete R.edit[p.id]);if(R.cand===k)R.cand=R.sites[0]?R.sites[0].key:'';if(!R.sites.length)R.kind='custom';rdSave();toast(`${s.name}을 삭제했습니다`);updSetup()},
+  rptDel:id=>{const s=R.sites.find(x=>x.key===id.split('-')[0]);if(!s)return;s.points=s.points.filter(p=>p.id!==id);delete R.edit[id];rdSave();updSetup()},
+  rautoPts:()=>{const s=R.sites.find(x=>x.key===R.cand);if(!s)return;if(!s.depot){s.depot=rdAutoDepot(s)}rdAutoPts(s,8);rdSave();updSetup();toast('가상 지점을 놓았습니다. 위치·현재 순찰 여부는 바꿀 수 있습니다')},
+  rgoRun:()=>{if(!rdHasRun()){toast('순찰이 필요한 위치를 하나 이상 정하세요');return}const c=R.sites.find(x=>x.key===R.cand&&x.points.some(p=>p.need))||R.sites.find(x=>x.points.some(p=>p.need));R.cand=c.key;R.pick=false;rdSave();location.hash='#/env'}
+});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.rsel==='cand'){ACT.rcand(t.value);return}if(t.dataset.rsel==='gu'){R.gu=t.value;R.pick=R.pick==='site'?'site':false;S._rdSetFit=null;const g=GU.find(x=>x[0]===R.gu);rdSave();if(g&&LM&&!R.sites.some(x=>x.gu===R.gu&&x.key===R.cand)){S._rdSetFit='gu';LM.flyTo({center:[g[2],g[1]],zoom:13.6,pitch:0,bearing:0,duration:800})}updSetup()}
+  if(t.dataset.rsite==='name'){const s=R.sites.find(x=>x.key===R.cand);if(s){s.name=t.value.trim()||s.name;rdSave();updSetup()}}
+  if(t.dataset.rsite==='r'){const s=R.sites.find(x=>x.key===R.cand);if(s){s.r=+t.value;rdSave();RMEMO.clear();updSetup()}}});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.rsite==='r'){const v=$('#rdRv');v&&(v.textContent=t.value+'m')}});
 
 boot().catch(e=>{document.title='ERR '+e.message;console.error(e);setTimeout(()=>{throw e});document.getElementById('boot').innerHTML='<div class=card><b>오류</b><p>'+e.message+'</p></div>'});
 </script></body></html>

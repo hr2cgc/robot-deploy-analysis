@@ -1,7 +1,7 @@
 /* ============ shell / router ============ */
-const NAV=[['deploy','후보지 비교','#/deploy'],['env','운행환경 분석','#/env'],['effect','도입 대안 비교','#/effect']];
-const GONE={compare:'#/analysis',scenario:'#/scenarios',bench:'#/sites',data:'#/sites',reports:'#/sites',states:'#/sites',setup:'#/sites'};
-function route(){const h=(location.hash.slice(1)||'/deploy').split('?');const p=h[0].split('/').filter(Boolean).map(x=>{try{return decodeURIComponent(x)}catch(e){return x}});const q=new URLSearchParams(h[1]||'');return {p,q}}
+const NAV=[['setup','분석 설정','#/setup'],['env','로봇 활용 분석','#/env'],['deploy','후보지 비교','#/deploy'],['effect','개선 시뮬레이션','#/effect']];
+const GONE={compare:'#/analysis',scenario:'#/scenarios',bench:'#/sites',data:'#/sites',reports:'#/sites',states:'#/sites'};
+function route(){const h=(location.hash.slice(1)||'/start').split('?');const p=h[0].split('/').filter(Boolean).map(x=>{try{return decodeURIComponent(x)}catch(e){return x}});const q=new URLSearchParams(h[1]||'');return {p,q}}
 function navSet(k){const nv=$('#navs');if(!nv.querySelector('a')){nv.innerHTML=NAV.map(n=>`<a data-k="${n[0]}" data-t="${n[1]}" data-go="${n[2]}">${n[1]}</a>`).join('')+'<i class="nav-ind"></i>'}
   const on=nv.querySelector(`a[data-k="${k}"]`),ind=nv.querySelector('.nav-ind');nv.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a===on));
   if(!on){ind.style.opacity=0;return}const place=()=>{ind.style.opacity=1;ind.style.width=(on.offsetWidth-28)+'px';ind.style.transform=`translateX(${on.offsetLeft+14}px)`};
@@ -9,15 +9,17 @@ function navSet(k){const nv=$('#navs');if(!nv.querySelector('a')){nv.innerHTML=N
   if(!ind.dataset.ready){ind.style.transition='none';place();void ind.offsetWidth;ind.style.transition='';ind.dataset.ready=1}else place()}
 function render(){
   miniReset();
-  const {p,q}=route(),pg=p[0]||'deploy',$pg=$('#page');if(!RD_PAGES.includes(pg))rdClear();R.pick=R.pick&&pg==='env';if(RD_PAGES.includes(pg)&&DS.key==='seoul:all'&&S.scope){S.scope=null;S.areaKey='scope:all';applySpace();BASE=compute({w:1.2,s:5,d:2.0},[])}
+  const {p,q}=route(),pg=p[0]||'start',$pg=$('#page');if(['env','deploy','effect','survey','setup'].includes(pg)&&!R.sites.length&&!(pg==='setup'&&R.kind==='custom')){location.replace('#/start');return}if(R.cand&&!R.sites.some(x=>x.key===R.cand))R.cand=R.sites[0]?R.sites[0].key:'';if(!R.cand&&R.sites.length)R.cand=R.sites[0].key;const cs=$('#top .rd-case');if(cs){cs.innerHTML=rdCaseLine();cs.style.display=R.sites.length?'':'none'}if(!RD_PAGES.includes(pg))rdClear();R.pick=(pg==='env'&&R.pick===true)||(pg==='setup'&&typeof R.pick==='string')?R.pick:false;if(RD_PAGES.includes(pg)&&DS.key==='seoul:all'&&S.scope){S.scope=null;S.areaKey='scope:all';applySpace();BASE=compute({w:1.2,s:5,d:2.0},[])}
   if(GONE[pg]){location.replace(GONE[pg]);if(pg==='data'||pg==='bench')setTimeout(guideModal,300);return}
-  if(pg!=='deploy'&&typeof RDM!=='undefined'&&RDM){try{RDM.remove()}catch(e){}RDM=null}const map=pg==='analysis'||pg==='sites'||pg==='brief'||pg==='env';document.body.classList.toggle('brief',pg==='brief');if(!map){$('#map').style.display='none';$('#lmap').style.visibility='hidden'}else $('#lmap').style.visibility='';
-  const navKey=({sites:'',analysis:'',brief:'',site:'',scenarios:'',segment:'env',survey:'env',report:'deploy'})[pg]??pg;
+  if(pg!=='deploy'&&typeof RDM!=='undefined'&&RDM){try{RDM.remove()}catch(e){}RDM=null}const map=pg==='analysis'||pg==='sites'||pg==='brief'||pg==='env'||pg==='setup';document.body.classList.toggle('brief',pg==='brief');if(!map){$('#map').style.display='none';$('#lmap').style.visibility='hidden'}else $('#lmap').style.visibility='';
+  const navKey=({start:'',sites:'',analysis:'',brief:'',site:'',scenarios:'',segment:'env',survey:'env',report:''})[pg]??pg;
   navSet(navKey);
   const mb=$('#modeBadge');if(mb){const ml=modeLabel();mb.className='mbadge';mb.innerHTML='<b>가상 분석 사례</b>';mb.title='보행망과 경사는 공개 데이터(경사는 추정), 보도 폭·단차·장애물은 샘플 데이터, 순찰 필요 지점·기존 대응·출발 지점은 가상 데이터입니다.'}
   persistSurvey();
   let h;
   switch(pg){
+    case 'start':h=pgStart();break;
+    case 'setup':h=pgSetup();break;
     case 'deploy':h=pgDeploy();break;
     case 'env':h=pgEnv();break;
     case 'effect':h=pgEffect();break;
@@ -35,6 +37,7 @@ function render(){
   $pg.innerHTML=h;$pg.classList.toggle('mapmode',map);if(pgChanged){$pg.classList.remove('pgin');void $pg.offsetWidth;$pg.classList.add('pgin')}
   if(pg==='deploy'){S._rdFit=null;updDeploy()}
   else if(pg==='env'){S._rdFit=null;updEnv()}
+  else if(pg==='setup'){S._rdSetFit=null;updSetup()}
   else if(pg==='brief'){S._briefFit=null;S._bfFocus=false;updBrief()}
   else if(pg==='sites'){S._flySite=null;updSites();searchBind()}
   else if(map){updAnalysis();searchBind();const sl=$('#sortSel');sl.onchange=()=>{S.sort=sl.value;updAnalysis()};
@@ -139,7 +142,7 @@ async function boot(){
   });
   $('#settingsBtn').onclick=e=>{e.stopPropagation();$('#pop').classList.toggle('on')};
   document.addEventListener('click',e=>{if(!e.target.closest('#settingsBtn')&&!e.target.closest('#pop')&&!e.target.closest('[data-act="theme"]'))$('#pop').classList.remove('on')});
-  addEventListener('keydown',e=>{if(e.key==='Escape'&&route().p[0]==='brief'){location.hash='#/sites';return}if(e.key==='Escape'&&R.pick){R.pick=false;render();return}if(e.key==='Escape'){closeModal();$('#pop').classList.remove('on')}});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&route().p[0]==='brief'){location.hash='#/sites';return}if(e.key==='Escape'&&R.pick){R.pick=false;route().p[0]==='setup'?updSetup():updEnv();return}if(e.key==='Escape'){closeModal();$('#pop').classList.remove('on')}});
   document.addEventListener('change',e=>{
     if(e.target.dataset&&e.target.dataset.crit){setCrit(e.target.dataset.crit,parseFloat(e.target.value));return}
     if(e.target.dataset&&e.target.dataset.rda){rdSet(e.target.dataset.rda,parseFloat(e.target.value));return}
@@ -153,15 +156,15 @@ async function boot(){
         REAL[key]=ds;S._loadTok++;S.areaKey=key;S.view='map';useDataset(ds);location.hash='#/sites';render();initLeaflet();applyBase();fitData();toast(`${o.name} 데이터를 불러왔습니다 (${o.segs.length.toLocaleString()}개 구간)`)}catch(err){toast('불러오지 못했습니다: '+err.message)}};rd.readAsText(f)}
     if(e.target.id==='csvIn'&&e.target.files[0]){const f=e.target.files[0],rd=new FileReader();rd.onload=()=>{S.setup.csv=analyzeCSV(String(rd.result),f.name);render()};rd.readAsText(f);e.target.value=''}
     if(e.target.dataset&&e.target.dataset.bind){const k=e.target.dataset.bind,v=parseFloat(e.target.value);if(!isNaN(v)){S[k]=v;S.preset=['snow','patrol','clean'].find(p=>PRESETS[p].w===S.w&&PRESETS[p].s===S.s&&PRESETS[p].d===S.d)||'custom';render()}}});
-  $('#brand').onclick=()=>{location.hash='#/deploy'};
+  $('#brand').onclick=()=>{location.hash='#/start'};
   loadUi();
   const emb=embedded();
   if(emb.length){try{Object.entries(window.EMBED.surveyBy||{}).forEach(([k,v])=>{if(!S.surveyBy[k])S.surveyBy[k]=v})}catch(e){}
     S.areaKey=AREAS[S.areaKey]&&emb.some(o=>o.key===S.areaKey)?S.areaKey:window.EMBED.first||emb[0].key;if(window.EMBED.base)S.base=window.EMBED.base;
     const ds=await loadArea(S.areaKey);S.view='map';useDataset(ds);$('#boot').style.display='none';if(!location.hash)location.hash=window.EMBED.start==='brief'?'#/brief':'#/sites';render();initLeaflet();applyBase();fitData();return}
-  if(canStatic()){if(!location.hash)history.replaceState(null,'','#/deploy');S.view='iso';useDataset(DEMO);$('#boot').style.display='none';render();const tok=++S._loadTok;
+  if(canStatic()){if(!location.hash)history.replaceState(null,'','#/start');S.view='iso';useDataset(DEMO);$('#boot').style.display='none';render();const tok=++S._loadTok;
     try{const ds=await loadSeoul((d,n)=>{if(tok===S._loadTok)pill(`<span class="spin sm"></span><b>서울 25개 구 데이터</b><span class="mono">${d}/${n}</span>`)});
-      if(tok===S._loadTok){pill(null);S.view='map';useDataset(ds);S.scope=null;S.areaKey='scope:all';applySpace();BASE=compute({w:1.2,s:5,d:2.0},[]);if(!location.hash)location.hash='#/deploy';render();initLeaflet();applyBase();fitData()}
+      if(tok===S._loadTok){pill(null);S.view='map';useDataset(ds);S.scope=null;S.areaKey='scope:all';applySpace();BASE=compute({w:1.2,s:5,d:2.0},[]);if(!location.hash)location.hash='#/start';render();initLeaflet();applyBase();fitData()}
       return}catch(e){pill(null);S.staticFailed=true;if(route().p[0]==='brief')render()}}
   const wantMap=S.view==='map';S.view='iso';useDataset(DEMO);$('#boot').style.display='none';render();
   if(wantMap)flow(S.areaKey,false,true);
