@@ -71,3 +71,4 @@
 #right .rsum .rs-note{margin-top:6px}
 .rb-steps{display:flex;justify-content:space-between;gap:6px;padding:2px 22px 10px}
 .rb-steps li{font-size:12.5px;gap:4px}
+.rb-steps{padding:2px 18px 10px;gap:4px}.rb-steps li{font-size:12px;gap:3px}.rb-steps li em{width:16px;height:16px;font-size:10.5px}

@@ -79,7 +79,7 @@ function updRobot(){if(!$('#ruList'))return;['w','s','d'].forEach(k=>{const e=$(
        <span>${fx.nBad?`정비 가정 ${fx.nBad}구간`:''}${fx.nBad&&fx.nUnk?' · ':''}${fx.nUnk?`현장 확인 후 충족 가정 ${fx.nUnk}구간`:''} · 5구간 이하 조합 중 계산</span>
        <button class="btn sm ${FO?'':'solid'}" data-act="ruFix">${FO?'원래대로 보기':'지도에서 보기'}</button></div>`:done&&R0.n.o&&!stale?`<div class="rb-fix z">길 5구간 이하 개선으로는 순찰하지 못하는 곳이 줄지 않습니다. 운행시간이나 출발 위치를 함께 검토해야 합니다.</div>`:''}`})():'';
   $('#ruSum').innerHTML=`${hl}<div class="rs-leg rb-leg">${leg}${FO?`<span><i class="rb-fl"></i>개선 가정 구간</span>`:''}</div>
-   <p class="rs-note">${done?`<b>${p.name}</b> 검토용 방문 경로 <b>${R0.a.order.length?(R0.a.len>=1000?(R0.a.len/1000).toFixed(2)+'km':Math.round(R0.a.len)+'m'):'없음'}</b>${R0.a.order.length?` · 이동과 순찰 <b>${Math.round(R0.a.time)}분</b> / 운행시간 ${RU.ran.budget}분 안에 출발 지점으로 돌아옵니다.`:' · 운행조건에 맞는 길로 다녀올 수 있는 곳이 없습니다.'}${stale?' <span class="rb-st">조건이 바뀌었습니다. 다시 실행하면 결과가 바뀝니다.</span>':''}`:`왼쪽 조건을 확인하고 <b>분석 실행</b>을 누르면, 현재 순찰하지 못하는 곳 중 로봇이 맡을 수 있는 곳을 계산합니다.`}</p>`;
+   <p class="rs-note">${done?(AA=>`<b>${p.name}</b> ${FO?'개선 가정 시 ':''}검토용 방문 경로 <b>${AA.order.length?(AA.len>=1000?(AA.len/1000).toFixed(2)+'km':Math.round(AA.len)+'m'):'없음'}</b>${AA.order.length?` · 이동과 순찰 <b>${Math.round(AA.time)}분</b> / 운행시간 ${RU.ran.budget}분 안에 출발 지점으로 돌아옵니다.`:' · 운행조건에 맞는 길로 다녀올 수 있는 곳이 없습니다.'}`)(FO?fx.a:R0.a)+`${stale?' <span class="rb-st">조건이 바뀌었습니다. 다시 실행하면 결과가 바뀝니다.</span>':''}`:`왼쪽 조건을 확인하고 <b>분석 실행</b>을 누르면, 현재 순찰하지 못하는 곳 중 로봇이 맡을 수 있는 곳을 계산합니다.`}</p>`;
   $('#ruList').innerHTML=RBX.parks.map(pk=>ruRow(pk)).join('')+`<p class="rb-note">${RB_NOTE}</p>`;
   ruMap()}
 function ruRow(pk){const done=!!RU.ran,R0=done?RU.res[pk.key]:null,total=pk.points.length,ng=pk.points.filter(x=>x.covered).length,sel=pk.key===RU.park;
@@ -100,7 +100,7 @@ function ruLayers(map){if(map.getSource('rb-path'))return;const C=ruColors(),Z=(
   ['rb-path','rb-dep','rb-sel','rb-why','rb-route-0','rb-route-1','rb-pt-0','rb-pt-1'].forEach(k=>map.addSource(k,{type:'geojson',data:RB_EMPTY}));
   map.addLayer({id:'rb-path',type:'line',source:'rb-path',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':C.path,'line-width':Z(1.6,6),'line-opacity':.75}});
   map.addSource('rb-fix',{type:'geojson',data:RB_EMPTY});
-  map.addLayer({id:'rb-fix',type:'line',source:'rb-fix',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':C.f,'line-width':Z(5,14),'line-opacity':.9,'line-blur':1}});
+  map.addLayer({id:'rb-fix',type:'line',source:'rb-fix',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':C.f,'line-width':Z(6,16),'line-opacity':.95}});
   map.addLayer({id:'rb-why',type:'line',source:'rb-why',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':C.o,'line-width':Z(2.5,8),'line-dasharray':[1.5,1.2],'line-opacity':.95}});
   [0,1].forEach(i=>{map.addLayer({id:'rb-route-case-'+i,type:'line',source:'rb-route-'+i,layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':C.bg,'line-width':Z(6,14),'line-opacity':0,'line-opacity-transition':{duration:650}}});
     map.addLayer({id:'rb-route-'+i,type:'line',source:'rb-route-'+i,layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':C.b,'line-width':Z(3,8),'line-opacity':0,'line-opacity-transition':{duration:650}}})});
@@ -110,6 +110,7 @@ function ruLayers(map){if(map.getSource('rb-path'))return;const C=ruColors(),Z=(
     'circle-stroke-color':['match',['get','k'],'o',C.o,'u',C.u,C.bg],
     'circle-stroke-width':['match',['get','k'],'o',3,'u',2.5,2],
     'circle-opacity':0,'circle-stroke-opacity':0,'circle-opacity-transition':{duration:650},'circle-stroke-opacity-transition':{duration:650}}}));
+  try{map.moveLayer('rb-fix','rb-pt-0')}catch(e){}
   map.addLayer({id:'rb-sel',type:'circle',source:'rb-sel',paint:{'circle-radius':['interpolate',['linear'],['zoom'],14,12,19,22],'circle-color':'rgba(0,0,0,0)','circle-stroke-color':C.fg,'circle-stroke-width':2}});
   map.addLayer({id:'rb-dep',type:'circle',source:'rb-dep',paint:{'circle-radius':['interpolate',['linear'],['zoom'],14,6,19,11],'circle-color':C.fg,'circle-stroke-color':C.bg,'circle-stroke-width':3}});
   try{lblTop(map)}catch(e){}
