@@ -6,7 +6,7 @@ const SEGS=[],BYID={};
 let DS={kind:'demo',name:'서울 중구·종로구 일대(가상)',notes:D.notes,segs:D.segs,scen:D.scen};
 function setSegs(a){SEGS.length=0;a.forEach(s=>SEGS.push(s));Object.keys(BYID).forEach(k=>delete BYID[k]);SEGS.forEach(s=>BYID[s.id]=s)}
 setSegs(D.segs);
-const ST={ok:'입력조건 충족',bad:'제약',unk:'미확인'};
+const ST={ok:'충족',bad:'제약',unk:'미확인'};
 const PRESETS={
   snow:{name:'제설',w:1.2,s:5,d:2.0,why:'눈·결빙 노면과 적설 시 유효 폭 감소를 고려한 보수적 가정'},
   patrol:{name:'순찰',w:1.0,s:6,d:2.0,why:'소형 차체 기반, 상대적으로 좁은 보도·완만한 경사 대응 가정'},
@@ -18,10 +18,10 @@ const SCEN=[
   {key:'slope',name:'경사 완화',short:'경사 완화',desc:'경사가 기준을 넘는 구간을 정비해 종단경사를 ‘기준 − 0.5%p’ 계획값으로 낮춘다고 가정합니다. 기존 값보다 나빠지지 않습니다.',check:'완화 공법·공사 가능 여부는 별도 검토가 필요합니다.',item:'s'},
   {key:'obstacle',name:'장애물 정리',short:'장애물 정리',desc:'장애물이 있는 구간의 볼라드·적치물 등을 정리해 장애물이 없는 상태로 가정합니다.',check:'동절기 임시 적치물은 시기별로 달라 현장 점검을 병행해야 합니다.',item:'o'}
 ];
-const S={preset:'patrol',w:1.0,s:6,d:2.0,filter:'all',sel:'B-07',sort:'id',
+const S={preset:'snow',w:1.2,s:5,d:2.0,filter:'all',sel:'B-07',sort:'id',
   scen:{width:true,step:true,slope:false,obstacle:false},cmp:['A-01','B-07','C-12'],
-  survey:{},memos:{},extraHist:{},reports:[],cart:[],theme:'light',size:'base',simError:false,layers:{ok:true,bad:true,unk:true,flow:true},view:'map',base:'basic',pitch:55,spaceTypes:{sidewalk:true,plaza:true,park:true,trail:false},dataMode:'demo',_loadTok:0,areaKey:'fav:cgc',vkey:'',saved:null,page:null};
-try{const t=localStorage.getItem('re-theme2'),z=localStorage.getItem('re-size');if(t)S.theme=t;if(z)S.size=z}catch(e){}
+  survey:{},memos:{},extraHist:{},reports:[],cart:[],theme:'dark',size:'base',simError:false,layers:{ok:true,bad:true,unk:true,flow:true},view:'map',base:'basic',pitch:55,spaceTypes:{sidewalk:true,plaza:true,park:true,trail:false},dataMode:'demo',_loadTok:0,areaKey:'fav:cgc',vkey:'',saved:null,page:null};
+try{const t=localStorage.getItem('re-theme'),z=localStorage.getItem('re-size');if(t)S.theme=t;if(z)S.size=z}catch(e){}
 const crit=()=>({w:S.w,s:S.s,d:S.d});
 const activeMods=(m=S.scen)=>Object.keys(m).filter(k=>m[k]);
 function setTargets(){}
@@ -92,7 +92,7 @@ let toastT;function toast(msg){if(document.body.classList.contains('brief'))retu
 function modal(html,after){const m=$('#modal');m.innerHTML=`<div class="dlg">${html}</div>`;m.classList.add('on');if(after)after();m.onclick=e=>{if(e.target===m)closeModal()}}
 function closeModal(){$('#modal').classList.remove('on');$('#modal').innerHTML=''}
 function applyTheme(){if(typeof applyBase==='function')setTimeout(()=>{try{applyBase(curBase()==='gray')}catch(e){}},0);document.body.dataset.theme=S.theme;document.documentElement.dataset.theme=S.theme;document.documentElement.dataset.size=S.size;
-  try{localStorage.setItem('re-theme2',S.theme);localStorage.setItem('re-size',S.size)}catch(e){}}
+  try{localStorage.setItem('re-theme',S.theme);localStorage.setItem('re-size',S.size)}catch(e){}}
 function fit(){/* 화면을 꽉 채움: 기준 폭 1920(최소 높이 900) 비율로 축소·확대하고 남는 높이/폭은 레이아웃이 늘어나 채운다 */const s=Math.min(innerWidth/1920,innerHeight/900);const f=$('#fit');f.style.width=(innerWidth/s)+'px';f.style.height=(innerHeight/s)+'px';f.style.transform=`scale(${s})`;f.style.left='0px';f.style.top='0px';if(typeof LM!=='undefined'&&LM)LM.resize()}
 const fmtV=(v,u,dec=1)=>v==null?'<span style="color:var(--unk)">미확인</span>':`${(+v).toFixed(dec)}<small style="font-size:.7em;color:var(--muted);margin-left:2px">${u}</small>`;
 const today='2026.12.13';
