@@ -1,0 +1,39 @@
+/* ============ 로봇 활용 분석 — 원본 디자인 위에 필요한 것만 ============ */
+:root,[data-theme=dark]{--rb-g:#8E9AAB;--rb-b:#3D8BFF;--rb-o:#FFA51F;--rb-u:#C7D0DB;--rb-path:#5E6D80}
+[data-theme=light]{--rb-g:#7A8799;--rb-b:#2F7BF6;--rb-o:#E58A00;--rb-u:#8493A8;--rb-path:#B4BFCC}
+[data-theme=contrast]{--rb-g:#555;--rb-b:#0040C0;--rb-o:#B25B00;--rb-u:#333;--rb-path:#999}
+/* 분석모델 표시줄 */
+.rb-model{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:12px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--shadow);font-size:14px;white-space:nowrap}
+.rb-model span{color:var(--muted)}.rb-model b{font-weight:700}.rb-model i{width:1px;height:14px;background:var(--line);margin:0 6px}
+.rb-model em{font-style:normal;font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.rb-ex{display:inline-flex;align-items:center;font-size:13px!important;font-weight:700;color:#7C4A00!important;background:#FFE7B8;border-radius:999px;padding:3px 10px;margin-left:6px}
+[data-theme=dark] .rb-ex{color:#FFD58A!important;background:rgba(255,165,31,.16)}
+/* 왼쪽 */
+.rb-run{height:46px;margin-top:14px;font-size:16px;transition:background .2s,color .2s,box-shadow .2s}
+.rb-run.rb-again{box-shadow:0 0 0 3px rgba(255,165,31,.35)}
+.rb-run.rb-done{opacity:.85}
+.rb-run[disabled]{opacity:.4;cursor:wait}
+.rb-data{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;line-height:1.5}
+.rb-data span{color:var(--muted)}.rb-data b{font-weight:500}
+/* 오른쪽 */
+.rb-q{padding:4px 22px 10px}.rb-q .rb-ex{margin:0 0 10px}.rb-q b{display:block;font-size:18px;font-weight:700;line-height:1.4;letter-spacing:-.01em}
+.rb-steps{list-style:none;margin:0;padding:4px 22px 12px;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;border-bottom:1px solid var(--line)}
+.rb-steps li{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.4;color:var(--dim);transition:color .3s}
+.rb-steps li em{font-style:normal;flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--dim);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;transition:all .3s}
+.rb-steps li.on{color:var(--text)}.rb-steps li.on em{background:var(--rb-b);border-color:var(--rb-b);color:#fff}
+.rb-leg{flex-wrap:wrap;gap:6px 14px}
+.rb-leg span{display:inline-flex;align-items:center;gap:6px}
+.rb-st{display:block;margin-top:6px;color:var(--unk);font-weight:600}
+/* 칸(사각형) 범례·막대 공통 */
+.rq{display:inline-block;width:12px;height:12px;border-radius:3px;box-sizing:border-box;flex:none;transition:background-color .45s ease,border-color .45s ease,transform .45s ease}
+.rq.g{background:var(--rb-g);border:2px solid var(--rb-g)}.rq.b{background:var(--rb-b);border:2px solid var(--rb-b)}
+.rq.o{background:transparent;border:2px solid var(--rb-o)}.rq.u{background:transparent;border:2px dashed var(--rb-u)}
+.rb-card{cursor:pointer}
+.rb-ch{display:flex;align-items:baseline;gap:10px}.rb-ch b{font-size:18px;font-weight:700}.rb-ch span{font-size:14px;color:var(--muted)}.rb-ch strong{color:var(--text);font-weight:700}
+.rb-n{display:flex;gap:16px;margin-top:10px;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.rb-n span{display:inline-flex;align-items:center;gap:6px}.rb-n .b{color:var(--rb-b)}.rb-n .o{color:var(--rb-o)}.rb-n .g{color:var(--text)}.rb-n .u{color:var(--muted)}
+.rb-chips{display:grid;grid-template-columns:repeat(15,1fr);gap:4px;margin-top:12px}
+.rb-chips .rq{width:auto;height:18px;border-radius:4px}
+.rb-note{font-size:13.5px;color:var(--muted);line-height:1.6;padding:12px 6px 4px}
+.rb-tag{font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:999px;border:1.5px solid}
+.rb-tag.g{color:var(--rb-g);border-color:var(--rb-g)}.rb-tag.b{color:var(--rb-b);border-color:var(--rb-b)}.rb-tag.o{color:var(--rb-o);border-color:var(--rb-o)}.rb-tag.u{color:var(--muted);border-color:var(--rb-u);border-style:dashed}

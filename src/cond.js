@@ -35,7 +35,7 @@ function updCond(){if(!$('#cpSpace'))return;
   const kc={};DS.segs.forEach(s=>{if(!inScope(s))return;const k=s.kind||'sidewalk';kc[k]=(kc[k]||0)+1});
   $('#cpSpace').innerHTML=['sidewalk','plaza','park','trail'].filter(k=>kc[k]||k==='sidewalk').map(k=>{const on=S.spaceTypes[k]!==false;return `<button class="ck ${on?'on':''}" data-act="spaceType" data-arg="${k}" role="checkbox" aria-checked="${on}"><span class="cb ${on?'on':''}"></span>${KIND[k]}<b>${fmtN(kc[k]||0)}</b></button>`}).join('');}
 let _rc=null;
-function recalc(){clearTimeout(_rc);_rc=setTimeout(()=>{const p=route().p[0];if(p==='sites')updSites();else if(p==='analysis')updAnalysis()},260)}
+function recalc(){clearTimeout(_rc);_rc=setTimeout(()=>{const p=route().p[0];if(p==='robot'){updRobot();return}if(p==='sites')updSites();else if(p==='analysis')updAnalysis()},260)}
 function setCrit(k,v){const [,,a,b]=CRIT_UI[k];if(isNaN(v))return;v=Math.min(b,Math.max(a,Math.round(v*10)/10));if(k==='minLen')S.minLen=Math.round(v*1000);else S[k]=v;updCond();recalc()}
 function resTabs(on){return `<div class="vt" role="tablist"><a class="${on==='sites'?'on':''}" data-go="#/sites" role="tab">후보지</a><a class="${on==='analysis'?'on':''}" data-go="#/analysis" role="tab">구간</a></div>`}
 const rFoot=()=>`<div class="rfoot2"><button class="btn" data-go="#/survey">현장 확인 목록</button><button class="btn solid" data-act="newReport">보고서 만들기</button></div>`;
